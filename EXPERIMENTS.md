@@ -162,3 +162,79 @@ glyphs. Capitals reach 11 of 26 and punctuation 2 of 12 (full stop and colon). N
 
 **Neural synthesis: not started.** A model would have only a few crops of this hand to learn capitals from, so more pages are
 the better next source. No Slurm job was submitted.
+
+## E3. Whole workflow, scan to English page (2026-12-26)
+
+**Result.** A page goes from scan to finished PNG in the app. On text pages from three other manuscripts, opened for the
+first time in the app, regions, reading order and protected areas came out usable without correction once the faults below
+were fixed; on the page finished by hand, one region edge had to be moved. Text still needs a person.
+
+All judgments of appearance and all readings are by an AI agent. No palaeographer or translator has checked them.
+
+### Letter spacing
+
+Mean distance between where a rule puts the next letter and where the scribe put it, over 113 pairs on fol. 160v. Side
+bearings leave out the pair being tested.
+
+| Rule | Mean error | 90th percentile |
+|---|---|---|
+| First renderer (tightest point within 1 px) | 0.81 px | 2.0 px |
+| Equal white only | 0.79 px | 1.7 px |
+| App: 3 parts usual side bearings, 1 part equal white | 0.54 px | 1.2 px |
+
+### Full W.211 page: fol. 160v
+
+| | |
+|---|---|
+| Regions, order, initial, both rubrics, six blank ruled lines | found automatically, none corrected |
+| Letter size | 77% of the original hand |
+| Original glyphs | 281 of 297 letters; 16 from the font (10 commas, J, L, W, an apostrophe) |
+| Erased area still looking like ink | 0.001% |
+| Pixels changed outside the regions, or in protected areas | 0 and 0 |
+| Remaining warning | 3 px of the word "merit" cut at the region edge |
+
+The transcription and English in the example are an AI agent's, not the machine draft.
+
+### Pages outside the development set
+
+Image numbers were picked blind and roles recorded in `inputs/outside.json` before opening.
+
+**Test 1** (detection as of 5dced4c): W.173/131, W.166/151, W.188/201. All three gave readable drafts, but:
+- part of the vine border on W.173 was erased, because the region reached into it and its whole width was cleared
+- gold parts of initials were not recognised as paint and were damaged
+- one slanted duplicate line made two English lines overprint
+- pen flourishes made one box swallow a line of text
+
+Fixes: erase only along written lines; find painted shapes by thickness, not colour alone; straighten or drop bad lines.
+
+**Test 2** (3bc09e9): W.172/120, W.197/90, W.168/80, W.173/151. No artwork was damaged. Three faults:
+- a catchword at the foot of W.197 was taken for text, so the last English line ran off the page
+- hairlines of capitals were left as specks at line starts
+- names came back without capitals from the translation
+
+All three were fixed, and the pages were run again with no other change. W.173/151 is a blank leaf and was left alone.
+
+**What a user had to do on W.172/120**, after those fixes:
+1. Correct 7 of 19 transcription lines. Four were misreadings (F for f, *fuisti*, *tuis*, *peccatis*), three only different
+   signs for an abbreviation.
+2. Rewrite the English draft: it had missed *seorsum tribus vicibus* (went apart three times) and *tuis* (your own).
+3. Drag the left edge of the region out by 22 px, to take in the tail of one capital. The app had marked the spot.
+
+### Pages that must not change
+
+| Page | Result |
+|---|---|
+| 160r, miniature with four lines of text | three text lines proposed, rubric protected; exported without English, identical to the scan |
+| 161r, blank held-out page | nothing proposed; identical to the scan |
+| W.173/151, blank leaf | nothing proposed; identical to the scan |
+
+### Time
+
+On the laptop CPU: find text 9 to 14 s, read 4 to 5 s, English draft 19 to 26 s (through the claude command), first render
+about 6 s, later text edits 0.6 to 0.8 s.
+
+### Without the OCR extra
+
+The built-in line finder got 160v and W.188/201 right, missed two lines on W.172/120, and drew W.173/131 too wide. On the
+miniature page it reports that it found no text.
+

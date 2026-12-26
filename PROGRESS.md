@@ -1,45 +1,51 @@
 # Progress
 
-**State (2026-12-26):** first milestone done on CPU, plus one coverage extension. Nothing is running.
+**State (2026-12-26):** Motthe runs from this repo alone. Start it with `./run`. Nothing is running in the background.
 
-- Latest commit: see `git log -1`. Milestone: `d11abaa`. Extension bank: `255e2f6` and later.
-- Ran: `fetch`, `build-bank`, `examples`, `compare`, `mockup`, `pytest` (14 passed).
-- Slurm jobs: none submitted. No job IDs.
+## What works
 
-| Result | 160v only | Extended bank |
-|---|---|---|
-| Lowercase letters with an original crop | 20 of 26 | 26 of 26 |
-| Capitals | 4 of 26 | 11 of 26 |
-| Test sentence, original glyphs | 83.6% | 98.2% |
-| Test paragraph, original glyphs | 95.7% | 100% |
+- Open scans or folders, several pages per project. Autosave, undo, reopen.
+- Automatic proposals for regions, reading order, lines, blank ruled lines, painted initials and rubrics, all editable.
+- Transcription drafts on this computer (Kraken), English drafts through the `claude` command, or typed text with neither.
+  Machine drafts, edited text and checked text are marked differently. Uncertain letters and readings are shown.
+- Ink removal that keeps ruling, grain and show-through. English in the scribe's letters, in the ink colour of the page.
+- Warnings for overflow, small letters, cut words, font letters, missing characters and leftover strokes.
+- Full-size PNG export. It is read back and refused if any pixel outside the regions changed.
 
-## Artifacts (not in Git, rebuilt by the commands in README.md)
+Checked by 24 tests (`.venv/bin/python -m pytest -q tests`) and 17 steps in a real browser (`tests/browser_check.py`).
+
+## What still needs a person
+
+- Transcription and English. On the outside test page 4 of 19 lines had misreadings, and the draft lost two details.
+- Shortening. English runs longer than abbreviated Latin, so letters often end up at 75 to 85% of the original size.
+- Some artwork. Small gold initials and line fillers can be boxed only in part. Check the red boxes before exporting.
+- Readings, translations and glyph labels in this repo come from an AI agent. No expert has checked them.
+
+## Known weak spots
+
+- Capitals H M N F W Y J K R and the comma come from the font. H, M and N look unfamiliar to modern readers.
+- i, n, m and u look alike in this hand, so words such as "times" take a moment to read.
+- The letters suit textura pages. On other scripts the workflow runs, but the style will not match. Not tested.
+- Only pages of about 1200 x 1800 px were tested. Much larger scans would enlarge the glyph crops and look soft.
+
+## Where things are
 
 | Path | What |
 |---|---|
-| `out/comparison_sheet.png` | original lines against renders |
-| `out/mockup_160v_region.png`, `out/mockup_160v_region_extended.png` | page mockups; mask in `out/mockup_mask_160v.png` |
-| `out/alphabet_coverage.png`, `out/alphabet_coverage_extended.png` | every letter, digit, mark, alternate and ligature with its status |
-| `out/{sentence,paragraph}_{font,authentic,authentic_scribal,authentic_extended}.png` | one output per method, with `.json` and `_overlay.png` |
-| `out/spacing_failures.png`, `out/bank_contact_sheet.png`, `out/extension_contact_sheet.png` | failure examples, all crops |
-| `reports/coverage.json`, `reports/mockup.json`, `reports/mockup_extended.json` | numbers (in Git) |
+| `out/app/*.png` | scan and facsimile side by side |
+| `projects/w211-160v/exports/`, `projects/w172-120/exports/` | full-page exports with reports |
+| `examples/` | the two example projects (in Git) |
+| `EXPERIMENTS.md`, section E3 | tests, failures, exact manual steps |
+
+`out/` and `projects/` are not in Git. `./run export w211-160v w172-120` writes the exports again.
+`assets/glyphs.zip` (0.5 MB of letter crops) is in Git on purpose: without it the app could not start without the archive.
 
 ## Blockers
 
-- `ssh tiramisu` fails from this machine: the host name does not resolve. Nothing here needed the cluster.
-- The archive server is unreliable (stalls, errors 520 and 525). `fetch` stops on a failed download; run it again.
-
-## Open points for a person
-
-- 161r, the assigned held-out folio, has no text. 162v was added for the held-out comparison.
-- No human has checked the glyph labels, the transcription of 162v or the mockup mask.
-- Is the hand on the extension pages the same as on 160v? It looks so, but a palaeographer should say.
-- Rights: CC0 on the archive page, CC BY-SA 3.0 on the W.211 page.
+- `ssh tiramisu` does not resolve from this machine. No Slurm job was submitted, and nothing needed one.
+- The Walters archive is often down. Examples then cannot fetch their scans on a new machine. The app says what to do.
 
 ## Next
 
-1. A human check of the 188 + 35 labels, using the two contact sheets.
-2. More pages for the capitals B F G H J K M N Q R U W X Y Z, if they are wanted.
-3. Contextual alternates or an OpenType export, only after the check.
-
-Next command: `.venv/bin/python -m scribe fetch && .venv/bin/python -m scribe build-bank && .venv/bin/python -m pytest -q tests`
+**Highest value:** real capitals for H, M, N, F, W and R, found on more W.211 pages. They stand out in almost every sentence.
+Then: complete boxes for small gold initials and line fillers, and a check of the labels and readings by an expert.

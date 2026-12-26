@@ -266,6 +266,37 @@ def _boxes_in(blocks, x0, y0, x1, y1, xh):
     return out
 
 
+def _gold_letters(d, along, off, mark, area, xh):
+    """Small initials in gold leaf. Gold swallows blue and throws back red, which no ink does. Their strokes are as thin as
+    writing, so they are found by colour alone, and the box takes in the coloured pen-work around them."""
+    x0, y0, x1, y1 = (max(0, int(v)) for v in area)
+    w = (slice(y0, y1), slice(x0, x1))
+    warm = d[w][..., 2] - d[w][..., 0]
+    writing = mark[w] & (off[w] < 0.3 * np.abs(along[w]))
+    usual = np.median((warm / np.maximum(along[w], 1))[writing]) if writing.any() else 0
+    gold = (warm - max(0, usual) * np.maximum(along[w], 0) > 24) & (d[w][..., 2] > 24) & (d[w][..., 1] < 0.72 * d[w][..., 2])  # red ink swallows green as well
+    gold = ndi.binary_opening(ndi.gaussian_filter(gold.astype(np.float32), 0.02 * xh) > 0.5, iterations=max(1, round(0.03 * xh)))
+    tinted = mark[w] & (off[w] > 0.33 * np.abs(along[w])) & (off[w] > 7)
+    joined = ndi.binary_closing(np.pad(gold | tinted, 12), iterations=max(2, round(0.1 * xh)))[12:-12, 12:-12]
+    gl, n = ndi.label(ndi.binary_dilation(gold, iterations=max(1, round(0.12 * xh))))
+    jl, _ = ndi.label(joined)
+    out = []
+    for i, o in enumerate(ndi.find_objects(gl), 1):
+        g = (gl[o] == i) & gold[o]
+        yy, xx = np.nonzero(g)
+        if len(yy) < 0.16 * xh * xh or np.ptp(yy) < 0.5 * xh or np.ptp(xx) < 0.45 * xh:
+            continue
+        b = [o[1].start + xx.min(), o[0].start + yy.min(), o[1].start + xx.max() + 1, o[0].start + yy.max() + 1]
+        m = int(0.6 * xh)
+        win = (slice(max(0, b[1] - m), b[3] + m), slice(max(0, b[0] - m), b[2] + m))
+        ids = np.unique(jl[o][g])
+        yy, xx = np.nonzero(np.isin(jl[win], ids[ids > 0]))
+        if len(yy):
+            b = [min(b[0], win[1].start + xx.min()), min(b[1], win[0].start + yy.min()), max(b[2], win[1].start + xx.max() + 1), max(b[3], win[0].start + yy.max() + 1)]
+        out.append([int(b[0] + x0), int(b[1] + y0), int(b[2] + x0), int(b[3] + y0)])
+    return out
+
+
 def _red_touch(red, b, xh):
     """A capital of ordinary size with a red stroke belongs to the writing."""
     w = red[b[1]:b[3], b[0]:b[2]]
@@ -385,7 +416,8 @@ def propose(path, rgb, use_ocr=True):
     closed = ndi.binary_closing(paint | (red & mark), iterations=max(2, round(0.12 * xh)))
     lab, n = ndi.label(closed, np.ones((3, 3)))
     objs = ndi.find_objects(lab)
-    blocks = _blocks(rgb, _off(rgb, bg, drop, mark & bands), float(np.median(drop[mark & bands])) if (mark & bands).any() else 60.0, xh)
+    off_all, along_all, d_all = _off(rgb, bg, drop, mark & bands, True)
+    blocks = _blocks(rgb, off_all, float(np.median(drop[mark & bands])) if (mark & bands).any() else 60.0, xh)
 
     # columns: lines whose horizontal extents overlap
     cols = []
@@ -412,6 +444,16 @@ def propose(path, rgb, use_ocr=True):
         x0, x1 = left - 0.35 * xh, right + 0.5 * xh
         found = [dict(kind="initial", box=b) for b in _boxes_in(blocks, left - 0.12 * xh, top - 0.4 * xh, right + 0.15 * xh, bot + 0.3 * xh, xh)
                  if not _red_touch(red & mark, b, xh)]
+        for b in _gold_letters(d_all, along_all, off_all, mark, (left - 0.12 * xh, top - 0.2 * xh, right + 0.15 * xh, bot + 0.2 * xh), xh):
+            for g in list(found):
+                o = g["box"]
+                if min(b[2], o[2]) > max(b[0], o[0]) and min(b[3], o[3]) > max(b[1], o[1]):
+                    if (o[2] - o[0]) * (o[3] - o[1]) > 0.7 * (b[2] - b[0]) * (b[3] - b[1]):
+                        break  # the painted block already covers it
+                    b = [min(b[0], o[0]), min(b[1], o[1]), max(b[2], o[2]), max(b[3], o[3])]
+                    found.remove(g)
+            else:
+                found.append(dict(kind="initial", box=b))
         nblocks = len(found)
         for i, o in enumerate(objs, 1):
             oy0, oy1, ox0, ox1 = o[0].start, o[0].stop, o[1].start, o[1].stop

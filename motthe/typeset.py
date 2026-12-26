@@ -17,7 +17,8 @@ GAP, GAP_MIN, GAP_MAX = 9.25, 6.5, 16.0  # word gap: upper quartile on fol. 160v
 RESIDUAL = 0.45    # share of a letter's own ink tone that is kept; matches the variation between neighbours on fol. 160v
 SMALLEST = 0.6
 HARD_TO_READ = {"L", "B"}  # in this hand L looks like I, and B like A
-AMBIGUOUS = {"b_02", "l_01", "l_02"}  # short ascenders: b reads as v, l as i. Clearer examples exist on other folios.
+AMBIGUOUS = {"b_02", "l_01", "l_02",  # short ascenders: b reads as v, l as i. Clearer examples exist on other folios.
+             "c_o_03"}  # carries a piece of the margin rule
 
 
 @lru_cache(maxsize=2)

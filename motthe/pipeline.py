@@ -352,7 +352,9 @@ def read_source(pid, page_id, only=None):
     for g in got:
         t, c = text.get(g["id"].split("/")[0], ("", []))
         sep = " " if t and g["text"] else ""
-        text[g["id"].split("/")[0]] = (t + sep + g["text"], c + [1.0] * len(sep) + g["conf"])
+        # the model writes some abbreviation signs with private codes that few fonts can show
+        got_text = g["text"].replace("\uf1ac", "\ua76b")
+        text[g["id"].split("/")[0]] = (t + sep + got_text, c + [1.0] * len(sep) + g["conf"])
     with project.lock:
         p = project.load(pid)
         page = project.page_of(p, page_id)
