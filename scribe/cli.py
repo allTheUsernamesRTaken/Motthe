@@ -18,6 +18,7 @@ def main(argv=None):
     g.add_argument("--text")
     g.add_argument("--file", type=Path)
     p.add_argument("--method", choices=["authentic", "font", "both"], default="both")
+    p.add_argument("--bank", choices=["160v", "extended"], default="160v", help="extended: also glyphs from other folios")
     p.add_argument("--orthography", choices=["modern", "scribal"], default="modern")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--width", type=int, default=600, help="text width in source pixels (the written space is about 600)")
@@ -40,13 +41,15 @@ def main(argv=None):
     elif a.cmd == "build-bank":
         from . import bank
         bank.build()
+        bank.build_extension()
         bank.contact_sheet(ROOT / "out" / "bank_contact_sheet.png")
+        bank.contact_sheet(ROOT / "out" / "extension_contact_sheet.png", extension=True)
     elif a.cmd == "render":
         from . import render as R
         text = a.text if a.text is not None else a.file.read_text().strip()
         for m in ("font", "authentic") if a.method == "both" else (a.method,):
             t0 = time.perf_counter()
-            img, items, rep = R.render(text, m, a.seed, a.width, a.orthography, a.background, a.breaks, a.spacing, a.tone)
+            img, items, rep = R.render(text, m, a.seed, a.width, a.orthography, a.background, a.breaks, a.spacing, a.tone, a.bank)
             rep["render_seconds"] = round(time.perf_counter() - t0, 4)
             a.out.parent.mkdir(parents=True, exist_ok=True)
             stem = f"{a.out}_{m}" + ("_scribal" if m == "authentic" and a.orthography == "scribal" else "")

@@ -14,8 +14,18 @@
    "182v": "development-extension",
    "195v": "development-extension",
    "196r": "development-extension",
-   "197r": "development-extension"
+   "197r": "development-extension",
+   "197v": "development-extension",
+   "198r": "development-extension"
   },
-  "note": "Chosen from the catalog text only: 180r and 182v are French prayers (v, y, z likely), 195v-197r is the litany (Kyrie, many capitals). Glyphs go to a separate extension bank. 160v-only results stay unchanged."
+  "note": "Chosen from the catalog text only: 180r and 182v are French prayers (v, y, z likely), 195v-197r is the litany (Kyrie, many capitals). Glyphs go to a separate extension bank. 160v-only results stay unchanged.",
+  "added": {
+   "at": "2026-12-26T05:46:07-05:00",
+   "folios": [
+    "197v",
+    "198r"
+   ],
+   "why": "the litany continues with Walburga and Elizabeth (catalog): w and z. Role set before opening."
+  }
  }
 }

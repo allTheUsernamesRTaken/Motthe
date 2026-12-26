@@ -11,6 +11,8 @@ from .imaging import ROOT, W, background, extract, load_input, sha256
 ANN = ROOT / "annotations" / "160v_glyphs.tsv"
 GAPS = ROOT / "annotations" / "160v_wordgaps.json"
 BANK = ROOT / "bank" / "bank.json"
+EXT_ANN = ROOT / "annotations" / "extension_glyphs.tsv"
+EXT = ROOT / "bank" / "extension.json"
 CROPS = ROOT / "bank" / "crops"
 SOURCE_FOLIO = "160v"
 MINIM = {"i", "u", "n", "m"}
@@ -102,7 +104,8 @@ def build(verbose=True):
 
     CROPS.mkdir(parents=True, exist_ok=True)
     for f in CROPS.glob("*.png"):
-        f.unlink()
+        if not f.name.startswith("ext_"):
+            f.unlink()
     glyphs, count, heights, inks = [], {}, [], []
     for r in rows:
         ys, xs = np.where(r["a"] > 0)
@@ -143,10 +146,53 @@ def build(verbose=True):
     return out
 
 
-def contact_sheet(path, zoom=3):
+def build_extension(verbose=True):
+    """Glyphs from other folios, kept in a bank of their own. Each window is matted on its own background."""
+    glyphs, count, src = [], {}, {}
+    CROPS.mkdir(parents=True, exist_ok=True)
+    for f in CROPS.glob("ext_*.png"):
+        f.unlink()
+    for ln in EXT_ANN.read_text().splitlines():
+        if not ln or ln.startswith("#"):
+            continue
+        c = (ln.split("\t") + [""] * 10)[:10]
+        folio, label, x0, x1, base, q = c[0], c[1], float(c[2]), float(c[3]), float(c[4]), c[5]
+        if folio not in src:
+            src[folio] = load_input(folio)
+        rgb, entry = src[folio]
+        if not entry["role"].startswith("development"):
+            raise ValueError(f"{folio} has role {entry['role']} and may not supply glyphs")
+        r = dict(label=label, x0=x0, x1=x1, ytop=int(c[6]), ybot=int(c[7]), ext=[int(v) for v in c[8].split(":")] if c[8] else None)
+        X, Y = max(0, int(x0) - 70), max(0, r["ytop"] - 60)
+        win = rgb[Y:r["ybot"] + 60, X:int(x1) + 70]
+        bg = background(win)
+        alpha, col = extract(win, bg, lo=20.0, hi=55.0)  # these pages have stronger show-through than 160v
+        a = clean_components(alpha, cell_mask(rgb.shape[:2], r, base)[Y:r["ybot"] + 60, X:int(x1) + 70])
+        ys, xs = np.where(a > 0)
+        bx = [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]
+        A = a[bx[1]:bx[3], bx[0]:bx[2]]
+        n = count[label] = count.get(label, 0) + 1
+        name = f"ext_{'_'.join(f'{ord(ch):04x}' for ch in label)}_{n:02d}"
+        rgba = np.dstack([col[bx[1]:bx[3], bx[0]:bx[2]] * (A > 0)[..., None], A * 255]).round().astype(np.uint8)
+        Image.fromarray(rgba, "RGBA").save(CROPS / f"{name}.png")
+        box = [bx[0] + X, bx[1] + Y, bx[2] + X, bx[3] + Y]
+        glyphs.append(dict(id=name, label=label, char=label, quality=q, folio=folio, line=0, bbox=box, cut=[x0, x1], advance=x1 - x0,
+                           lsb=round(box[0] - x0, 2), baseline_page_y=base, baseline=round(base - box[1], 2), note=c[9].strip(),
+                           provenance="model-assisted", crop=f"crops/{name}.png", crop_sha256=sha256(CROPS / f"{name}.png")))
+    out = dict(sources=[dict(folio=f, sha256=e["sha256"]) for f, (_, e) in sorted(src.items())],
+               annotation_sha256=sha256(EXT_ANN), glyphs=glyphs)
+    EXT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    if verbose:
+        print(f"extension: {len(glyphs)} glyphs from {', '.join(sorted(src))}: {' '.join(sorted(count))}")
+    return out
+
+
+def contact_sheet(path, zoom=3, extension=False):
     """Every crop on flat parchment with its baseline, grouped by label. Rejected crops are outlined in red."""
     from PIL import ImageDraw, ImageFont
     b = json.loads(BANK.read_text())
+    if extension:
+        b["glyphs"] = json.loads(EXT.read_text())["glyphs"]
     f = ImageFont.load_default(12)
     gs = sorted(b["glyphs"], key=lambda g: (g["label"].lower(), g["label"], g["id"]))
     cols, cw, ch = 14, 118, 62 * zoom // 2 + 122
@@ -161,6 +207,6 @@ def contact_sheet(path, zoom=3):
         d.line([(X + 2, by), (X + cw - 4, by)], fill=(60, 110, 200))
         im.paste(c, (X + 3, by - round(g["baseline"] * z)), c)
         d.rectangle([X, Y, X + cw - 2, Y + ch - 2], outline=(200, 0, 0) if g["quality"] == "R" else (150, 150, 120))
-        d.text((X + 3, Y + 2), f"{g['id'][:12]} L{g['line']} {g['quality']}", fill=(0, 0, 0), font=f)
+        d.text((X + 3, Y + 2), f"{g['id'][:12]} {'L%d' % g['line'] if g['line'] else g['folio']} {g['quality']}", fill=(0, 0, 0), font=f)
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     im.save(path)

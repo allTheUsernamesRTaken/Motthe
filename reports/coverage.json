@@ -45,7 +45,7 @@
  "renders": {
   "sentence/font": {
    "coverage": "all characters from the font",
-   "render_ms_median": 6.7,
+   "render_ms_median": 8.9,
    "png_sha256": "26442d72fd7159d4ec420d5cf6b0db8a735b3440c5585df401ce4ef629a76647"
   },
   "sentence/authentic": {
@@ -57,6 +57,9 @@
      "substitution": 0,
      "fallback": 9,
      "missing": 0
+    },
+    "by_source_folio": {
+     "160v": 46
     },
     "fraction_original": 0.8364,
     "fraction_original_or_substitution": 0.8364,
@@ -74,7 +77,7 @@
      }
     }
    },
-   "render_ms_median": 6.7,
+   "render_ms_median": 9.5,
    "png_sha256": "b2498b21fb0065bd2a7d3500511650f92d5bbf71409aee585135d16f0c578e4e"
   },
   "sentence/authentic_scribal": {
@@ -86,6 +89,9 @@
      "substitution": 4,
      "fallback": 5,
      "missing": 0
+    },
+    "by_source_folio": {
+     "160v": 50
     },
     "fraction_original": 0.8364,
     "fraction_original_or_substitution": 0.9091,
@@ -105,7 +111,7 @@
      }
     }
    },
-   "render_ms_median": 6.4,
+   "render_ms_median": 8.0,
    "png_sha256": "4ce151796ef14f56387766bffc03a735cded49b4bc363565a4ff105154897af0"
   },
   "sentence/authentic_rawspacing": {
@@ -117,6 +123,9 @@
      "substitution": 0,
      "fallback": 9,
      "missing": 0
+    },
+    "by_source_folio": {
+     "160v": 46
     },
     "fraction_original": 0.8364,
     "fraction_original_or_substitution": 0.8364,
@@ -134,12 +143,44 @@
      }
     }
    },
-   "render_ms_median": 2.7,
+   "render_ms_median": 3.5,
    "png_sha256": "081b45aa4a40cf9147899e901c04a569c5a34aaaa8ea61ec3a8737b7ca29439f"
+  },
+  "sentence/authentic_extended": {
+   "coverage": {
+    "characters": 55,
+    "by_status": {
+     "original": 53,
+     "ligature": 0,
+     "substitution": 0,
+     "fallback": 2,
+     "missing": 0
+    },
+    "by_source_folio": {
+     "180r": 5,
+     "160v": 44,
+     "196r": 1,
+     "197v": 2,
+     "182v": 1
+    },
+    "fraction_original": 0.9636,
+    "fraction_original_or_substitution": 0.9636,
+    "character_types": 21,
+    "character_types_original": 19,
+    "character_type_coverage": 0.9048,
+    "not_original": {
+     "fallback": {
+      "E": 1,
+      ",": 1
+     }
+    }
+   },
+   "render_ms_median": 8.0,
+   "png_sha256": "b5c5f126e82d3db2ac4963f96eae6c6eb9832bb5c19cdd614fe2dc6e6b8654ad"
   },
   "paragraph/font": {
    "coverage": "all characters from the font",
-   "render_ms_median": 16.2,
+   "render_ms_median": 21.1,
    "png_sha256": "afab829463c999ed4d38f28d81bbeb991049aa9b4aa68e5cb78dd5934c55a2d1"
   },
   "paragraph/authentic": {
@@ -151,6 +192,9 @@
      "substitution": 0,
      "fallback": 6,
      "missing": 0
+    },
+    "by_source_folio": {
+     "160v": 135
     },
     "fraction_original": 0.9574,
     "fraction_original_or_substitution": 0.9574,
@@ -165,7 +209,7 @@
      }
     }
    },
-   "render_ms_median": 13.5,
+   "render_ms_median": 17.1,
    "png_sha256": "ffb46052a26941c70f55c6c40726bcd6a2c75d2984dcf52b60a6749725ed64b8"
   },
   "paragraph/authentic_scribal": {
@@ -177,6 +221,9 @@
      "substitution": 3,
      "fallback": 3,
      "missing": 0
+    },
+    "by_source_folio": {
+     "160v": 138
     },
     "fraction_original": 0.9574,
     "fraction_original_or_substitution": 0.9787,
@@ -193,7 +240,7 @@
      }
     }
    },
-   "render_ms_median": 14.5,
+   "render_ms_median": 17.2,
    "png_sha256": "2e19f4184023f1b5b85cb0bfe9dabcc9c6f7fb1851d53242e1d78cd37292316f"
   },
   "paragraph/authentic_rawspacing": {
@@ -205,6 +252,9 @@
      "substitution": 0,
      "fallback": 6,
      "missing": 0
+    },
+    "by_source_folio": {
+     "160v": 135
     },
     "fraction_original": 0.9574,
     "fraction_original_or_substitution": 0.9574,
@@ -219,12 +269,39 @@
      }
     }
    },
-   "render_ms_median": 3.8,
+   "render_ms_median": 5.1,
    "png_sha256": "580f64f4bd7d1c3284697b7f9b05cec0f9cdc6f9e15be86de7727e807942effc"
+  },
+  "paragraph/authentic_extended": {
+   "coverage": {
+    "characters": 141,
+    "by_status": {
+     "original": 133,
+     "ligature": 8,
+     "substitution": 0,
+     "fallback": 0,
+     "missing": 0
+    },
+    "by_source_folio": {
+     "160v": 130,
+     "180r": 4,
+     "196r": 2,
+     "182v": 2,
+     "197v": 3
+    },
+    "fraction_original": 1.0,
+    "fraction_original_or_substitution": 1.0,
+    "character_types": 24,
+    "character_types_original": 24,
+    "character_type_coverage": 1.0,
+    "not_original": {}
+   },
+   "render_ms_median": 17.6,
+   "png_sha256": "cbd4edfd3ef887bde762d4b23044d4eecc8e65b919712a7bf2eae41fcf405796"
   },
   "latin_162v/font": {
    "coverage": "all characters from the font",
-   "render_ms_median": 9.1,
+   "render_ms_median": 12.1,
    "png_sha256": "f9f21ec646bbe6f2a5f1064d2f7ccc1077acb2bedba31591755fbbbadf38e3a0"
   },
   "latin_162v/authentic": {
@@ -237,6 +314,9 @@
      "fallback": 0,
      "missing": 0
     },
+    "by_source_folio": {
+     "160v": 76
+    },
     "fraction_original": 1.0,
     "fraction_original_or_substitution": 1.0,
     "character_types": 18,
@@ -244,7 +324,7 @@
     "character_type_coverage": 1.0,
     "not_original": {}
    },
-   "render_ms_median": 7.7,
+   "render_ms_median": 11.3,
    "png_sha256": "ea65e9ad311c68a3e00366dd3e778ffec7e2e90c444a3457626d1f76f43762e6"
   },
   "latin_162v/authentic_scribal": {
@@ -257,6 +337,9 @@
      "fallback": 0,
      "missing": 0
     },
+    "by_source_folio": {
+     "160v": 76
+    },
     "fraction_original": 1.0,
     "fraction_original_or_substitution": 1.0,
     "character_types": 18,
@@ -264,7 +347,7 @@
     "character_type_coverage": 1.0,
     "not_original": {}
    },
-   "render_ms_median": 8.1,
+   "render_ms_median": 10.7,
    "png_sha256": "1dd433607bc9457a1bcc5cb0f63e3ce56b7d893149a4bd1cf5ed75db923ea7f7"
   },
   "latin_162v/authentic_rawspacing": {
@@ -277,6 +360,9 @@
      "fallback": 0,
      "missing": 0
     },
+    "by_source_folio": {
+     "160v": 76
+    },
     "fraction_original": 1.0,
     "fraction_original_or_substitution": 1.0,
     "character_types": 18,
@@ -284,8 +370,31 @@
     "character_type_coverage": 1.0,
     "not_original": {}
    },
-   "render_ms_median": 2.1,
+   "render_ms_median": 2.4,
    "png_sha256": "f34c783e71fd4eb6ba917d85c5c15243e936b9b77c699e42912ceb5e50fdc946"
+  },
+  "latin_162v/authentic_extended": {
+   "coverage": {
+    "characters": 76,
+    "by_status": {
+     "original": 76,
+     "ligature": 0,
+     "substitution": 0,
+     "fallback": 0,
+     "missing": 0
+    },
+    "by_source_folio": {
+     "160v": 76
+    },
+    "fraction_original": 1.0,
+    "fraction_original_or_substitution": 1.0,
+    "character_types": 18,
+    "character_types_original": 18,
+    "character_type_coverage": 1.0,
+    "not_original": {}
+   },
+   "render_ms_median": 9.5,
+   "png_sha256": "ea65e9ad311c68a3e00366dd3e778ffec7e2e90c444a3457626d1f76f43762e6"
   }
  },
  "spacing": {
@@ -329,6 +438,14 @@
    "min": -0.5,
    "max": 5.0
   },
+  "sentence/authentic_extended": {
+   "n": 40,
+   "p05": 0.0,
+   "median": 0.5,
+   "p95": 1.0,
+   "min": -0.5,
+   "max": 1.0
+  },
   "paragraph/font": {
    "n": 109,
    "p05": 1.75,
@@ -360,6 +477,14 @@
    "p95": 4.0,
    "min": -0.5,
    "max": 7.5
+  },
+  "paragraph/authentic_extended": {
+   "n": 105,
+   "p05": -0.5,
+   "median": 1.0,
+   "p95": 1.0,
+   "min": -0.5,
+   "max": 1.0
   },
   "latin_162v/font": {
    "n": 61,
@@ -393,6 +518,14 @@
    "min": -0.5,
    "max": 7.0
   },
+  "latin_162v/authentic_extended": {
+   "n": 61,
+   "p05": 0.0,
+   "median": 1.0,
+   "p95": 1.0,
+   "min": -0.5,
+   "max": 1.0
+  },
   "outside_source_range_raw": {
    "below_p05": 0,
    "above_p95": 9,
@@ -401,7 +534,7 @@
   "outside_source_range_fitted": {
    "below_p05": 0,
    "above_p95": 0,
-   "pairs": 411
+   "pairs": 617
   }
  },
  "baseline": {
@@ -440,6 +573,11 @@
    630,
    614,
    628
+  ],
+  "authentic_extended": [
+   610,
+   607,
+   612
   ]
  },
  "tone_step": {
@@ -809,6 +947,386 @@
    "⁊": {
     "status": "original",
     "crops": 1
+   },
+   "be": {
+    "status": "original",
+    "crops": 3
+   },
+   "ce": {
+    "status": "original",
+    "crops": 2
+   },
+   "co": {
+    "status": "original",
+    "crops": 3
+   },
+   "de": {
+    "status": "original",
+    "crops": 1
+   },
+   "do": {
+    "status": "original",
+    "crops": 2
+   },
+   "fe": {
+    "status": "original",
+    "crops": 1
+   },
+   "ffi": {
+    "status": "original",
+    "crops": 1
+   },
+   "ſt": {
+    "status": "original",
+    "crops": 2
+   },
+   "ſſ": {
+    "status": "original",
+    "crops": 2
+   }
+  }
+ },
+ "inventory_extended": {
+  "lowercase": "26/26",
+  "lowercase_missing": "",
+  "uppercase": "8/26",
+  "uppercase_present": "ADLOPSTV",
+  "digits": "0/10",
+  "punctuation": "2/12",
+  "punctuation_present": ".:",
+  "lowercase_running_text_ceiling": 1.0,
+  "table": {
+   "a": {
+    "status": "original",
+    "crops": 8
+   },
+   "b": {
+    "status": "original",
+    "crops": 2
+   },
+   "c": {
+    "status": "original",
+    "crops": 2
+   },
+   "d": {
+    "status": "original",
+    "crops": 5
+   },
+   "e": {
+    "status": "original",
+    "crops": 8
+   },
+   "f": {
+    "status": "original",
+    "crops": 1
+   },
+   "g": {
+    "status": "original",
+    "crops": 1
+   },
+   "h": {
+    "status": "original",
+    "crops": 3
+   },
+   "i": {
+    "status": "original",
+    "crops": 17
+   },
+   "j": {
+    "status": "original",
+    "crops": 2
+   },
+   "k": {
+    "status": "original",
+    "crops": 2
+   },
+   "l": {
+    "status": "original",
+    "crops": 4
+   },
+   "m": {
+    "status": "original",
+    "crops": 13
+   },
+   "n": {
+    "status": "original",
+    "crops": 9
+   },
+   "o": {
+    "status": "original",
+    "crops": 9
+   },
+   "p": {
+    "status": "original",
+    "crops": 3
+   },
+   "q": {
+    "status": "original",
+    "crops": 2
+   },
+   "r": {
+    "status": "original",
+    "crops": 3
+   },
+   "s": {
+    "status": "original",
+    "crops": 6
+   },
+   "t": {
+    "status": "original",
+    "crops": 9
+   },
+   "u": {
+    "status": "original",
+    "crops": 15
+   },
+   "v": {
+    "status": "original",
+    "crops": 2
+   },
+   "w": {
+    "status": "original",
+    "crops": 1
+   },
+   "x": {
+    "status": "original",
+    "crops": 2
+   },
+   "y": {
+    "status": "original",
+    "crops": 4
+   },
+   "z": {
+    "status": "original",
+    "crops": 1
+   },
+   "A": {
+    "status": "original",
+    "crops": 1
+   },
+   "B": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "C": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "D": {
+    "status": "original",
+    "crops": 1
+   },
+   "E": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "F": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "G": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "H": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "I": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "J": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "K": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "L": {
+    "status": "original",
+    "crops": 2
+   },
+   "M": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "N": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "O": {
+    "status": "original",
+    "crops": 2
+   },
+   "P": {
+    "status": "original",
+    "crops": 1
+   },
+   "Q": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "R": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "S": {
+    "status": "original",
+    "crops": 1
+   },
+   "T": {
+    "status": "original",
+    "crops": 1
+   },
+   "U": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "V": {
+    "status": "original",
+    "crops": 1
+   },
+   "W": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "X": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "Y": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "Z": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "0": {
+    "status": "missing",
+    "crops": 0
+   },
+   "1": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "2": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "3": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "4": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "5": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "6": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "7": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "8": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "9": {
+    "status": "fallback",
+    "crops": 0
+   },
+   ".": {
+    "status": "original",
+    "crops": 4
+   },
+   ",": {
+    "status": "fallback",
+    "crops": 0
+   },
+   ";": {
+    "status": "fallback",
+    "crops": 0
+   },
+   ":": {
+    "status": "original",
+    "crops": 1
+   },
+   "!": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "?": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "'": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "\"": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "-": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "(": {
+    "status": "missing",
+    "crops": 0
+   },
+   ")": {
+    "status": "missing",
+    "crops": 0
+   },
+   "&": {
+    "status": "substitution",
+    "crops": 2
+   },
+   "’": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "“": {
+    "status": "fallback",
+    "crops": 0
+   },
+   "€": {
+    "status": "missing",
+    "crops": 0
+   },
+   "ſ": {
+    "status": "original",
+    "crops": 4
+   },
+   "ꝛ": {
+    "status": "original",
+    "crops": 7
+   },
+   "a.hair": {
+    "status": "original",
+    "crops": 4
+   },
+   "r.fin": {
+    "status": "original",
+    "crops": 1
+   },
+   "t.fin": {
+    "status": "original",
+    "crops": 3
+   },
+   "⁊": {
+    "status": "original",
+    "crops": 2
    },
    "be": {
     "status": "original",

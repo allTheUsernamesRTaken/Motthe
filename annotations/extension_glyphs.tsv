@@ -1,0 +1,27 @@
+# Extension glyphs from other folios of W.211, for characters fol. 160v lacks or has only once. Files: *_sap.jpg, original pixels.
+# Provenance: model-assisted (AI agent, by eye on ruler overlays). NOT human-verified. baseline = feet of the neighbouring minims, by eye.
+# folio	label	x0	x1	baseline	q	ytop	ybot	ext	note
+180r	y	433	457.5	352	A	317	366		from "y mua"
+182v	y	593	616	519	B	481	521		from "loy"; tail cut above a flourish
+182v	y	659.5	685	951	A	915	965		from "moy"
+182v	y	723	746	1114	A	1077	1122		from "loy"
+180r	v	516.5	546.5	672	A	637	675		numeral v
+180r	v	747	775	351	A	313	354		from "vin"
+180r	v	841	870	670	R	631	672		open numeral form; reads as y or p inside a word
+180r	j	599.5	610	724	B	688	742	588:728:600:742	long final i of the numeral ij; stands in for j
+180r	j	477	489	405	B	373	416		second i of "prijes", written long; stands in for j
+180r	h	645	672.5	671	A	632	690		from "hommes"
+196r	h	450.5	477.5	524	A	483	541		from "stephane"
+180r	l	380	397.5	462	A	422	465		from "la"
+182v	⁊	622	642	519	A	484	522		
+180r	T	390	421.5	892	B	851	894	421:851:425:861	red-touched capital, foot cut from r
+180r	D	333	378.5	1107	B	1067	1112		red-touched capital, bowl fused with o
+182v	S	905	951	950	B	908	954		red-touched capital on show-through
+197r	k	383	413	1122	A	1080	1126		from "katherina"
+197v	w	557.5	598	544	A	507	548		from "walburgis"
+197v	z	600	622	752	B	718	755		from "elizabeth"; top bar faded
+197v	k	626	655.5	917	A	876	921		from "karitas"
+197v	:	750	761.5	1074	B	1043	1071		after "esto"
+197v	L	763	783	1178	B	1134	1182		red-touched capital of "Libera"; looks like I to a modern reader
+198r	L	793	812.5	474	B	428	479		red-touched L for "Libera"
+198r	y	569.5	593	526	A	490	543		from "dyaboli"

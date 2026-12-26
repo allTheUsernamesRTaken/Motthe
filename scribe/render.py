@@ -16,7 +16,7 @@ from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from .bank import BANK
+from .bank import BANK, EXT
 from .imaging import MANIFEST, ROOT
 
 STATUSES = ("original", "ligature", "substitution", "fallback", "missing")
@@ -28,8 +28,13 @@ SCRIBAL_SUBST = {"v": "u", "j": "i"}
 FONT_SUBST = {"’": "'", "‘": "'", "“": '"', "”": '"', "—": "-", "–": "-"}
 
 
-def load_bank():
+def load_bank(which="160v"):
+    """which="extended" adds the glyphs cut from other folios. Metrics always come from fol. 160v."""
     b = json.loads(BANK.read_text())
+    if which == "extended":
+        b["glyphs"] = b["glyphs"] + json.loads(EXT.read_text())["glyphs"]
+    elif which != "160v":
+        raise ValueError(which)
     forms = {}
     for g in b["glyphs"]:
         if g["quality"] != "R":
@@ -188,7 +193,7 @@ def _split_point(got, room):
 
 
 def layout(text, method="authentic", seed=0, width=600, orthography="modern", breaks="word", gap=None, spacing="fitted",
-           tone="coherent"):
+           tone="coherent", bank="160v"):
     """Place glyphs. Returns (items, canvas size, bank).
 
     spacing="advance" uses the cut-to-cut widths as labelled; "fitted" also evens out the gaps (fit_spacing).
@@ -197,7 +202,7 @@ def layout(text, method="authentic", seed=0, width=600, orthography="modern", br
     """
     if method not in ("authentic", "font"):
         raise ValueError(method)
-    bank = load_bank()
+    bank = load_bank(bank)
     M, forms = bank["metrics"], bank["forms"]
     _, cmap = font_setup(M["x_height"])
     text = unicodedata.normalize("NFC", text)
@@ -311,7 +316,12 @@ def coverage(items, text):
         for c in it["rec"]["char"]:
             by_char.setdefault(c, set()).add(it["rec"]["status"])
     strict = {c for c, s in by_char.items() if s <= {"original", "ligature"}}
-    return dict(characters=total, by_status=n,
+    folio = {}
+    for it in items:
+        if "source_folio" in it["rec"]:
+            f = it["rec"]["source_folio"]
+            folio[f] = folio.get(f, 0) + len(it["rec"]["char"])
+    return dict(characters=total, by_status=n, by_source_folio=folio,
                 fraction_original=round((n["original"] + n["ligature"]) / total, 4),
                 fraction_original_or_substitution=round((n["original"] + n["ligature"] + n["substitution"]) / total, 4),
                 character_types=len(types), character_types_original=len(strict),
@@ -319,11 +329,12 @@ def coverage(items, text):
 
 
 def render(text, method="authentic", seed=0, width=600, orthography="modern", background="parchment", breaks="word",
-           spacing="fitted", tone="coherent"):
-    items, size, bank = layout(text, method, seed, width, orthography, breaks, spacing=spacing, tone=tone)
+           spacing="fitted", tone="coherent", bank="160v"):
+    which = bank
+    items, size, bank = layout(text, method, seed, width, orthography, breaks, spacing=spacing, tone=tone, bank=which)
     img = paint(items, size, bank, background)
     rep = dict(text=text, method=method, seed=seed, width=width, breaks=breaks, spacing=spacing if method == "authentic" else "font",
                tone=tone if method == "authentic" else None, orthography=orthography if method == "authentic" else None,
-               bank_source=bank["source"], coverage=coverage(items, text),
+               bank=which, bank_source=bank["source"], coverage=coverage(items, text),
                glyphs=[dict(it["rec"], box=it.get("box")) for it in items])
     return img, items, rep
