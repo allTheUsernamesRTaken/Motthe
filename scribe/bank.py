@@ -21,6 +21,29 @@ TALL = {"b", "d", "h", "l", "ſ", "f", "ſt", "ſſ", "ffi", "fe", "be", "de", "
 LINE_Y = [357, 412, 466, 519, 572, 624, 678, 731, 785, 838, 893]  # approximate, refined below
 
 
+def ensure_crops():
+    """The crops are cut from scans that are not in Git. A packed copy ships with the repo so the app runs without them."""
+    want = [g for f in (BANK, EXT) for g in json.loads(f.read_text())["glyphs"]]
+    if all((CROPS / f"{g['id']}.png").exists() for g in want):
+        return
+    import hashlib
+    import zipfile
+    CROPS.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(ROOT / "assets" / "glyphs.zip") as z:
+        for g in want:
+            data = z.read(f"{g['id']}.png")
+            if hashlib.sha256(data).hexdigest() != g["crop_sha256"]:
+                raise ValueError(f"assets/glyphs.zip does not match the bank at {g['id']}. Run: python -m scribe build-bank")
+            (CROPS / f"{g['id']}.png").write_bytes(data)
+
+
+def pack_crops():
+    import zipfile
+    with zipfile.ZipFile(ROOT / "assets" / "glyphs.zip", "w", zipfile.ZIP_STORED) as z:
+        for f in sorted(CROPS.glob("*.png")):
+            z.writestr(zipfile.ZipInfo(f.name, (2026, 12, 26, 0, 0, 0)), f.read_bytes())
+
+
 def read_annotations(path=ANN):
     rows = []
     for ln in Path(path).read_text().splitlines():

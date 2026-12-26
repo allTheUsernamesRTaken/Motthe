@@ -2,11 +2,11 @@
  "lines": 6,
  "word_gap_px": 7,
  "line_breaks": "inside words without hyphen, as on fol. 160v",
- "pixels_changed": 74586,
+ "pixels_changed": 74513,
  "pixels_changed_outside_mask": 0,
- "glyph_pixels_clipped_by_mask": 0,
+ "glyph_pixels_clipped_by_mask": 9,
  "control_160r_unchanged": true,
- "page_png_sha256": "138beb7b9b7dcfb91d549b5e7dc9d91b675c7210754b8f96f570a99dcb6d0e07",
+ "page_png_sha256": "45162e03527991d66ef7776b9e92b33ce73574fe42f5703b78519a89b835c857",
  "bank": "extended",
  "coverage": {
   "characters": 141,
@@ -18,11 +18,11 @@
    "missing": 0
   },
   "by_source_folio": {
-   "160v": 128,
-   "180r": 4,
+   "160v": 126,
+   "172r": 5,
    "196r": 2,
-   "172r": 2,
-   "182v": 2,
+   "182v": 1,
+   "180r": 4,
    "197v": 3
   },
   "fraction_original": 1.0,

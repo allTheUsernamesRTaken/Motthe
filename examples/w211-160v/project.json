@@ -1,0 +1,332 @@
+{
+ "format": "motthe-project",
+ "version": 1,
+ "name": "W.211 fol. 160v, prayers to St Judoc",
+ "created": "2026-12-26T06:27:41-0500",
+ "rev": 0,
+ "settings": {
+  "size": "fit",
+  "one_size": true,
+  "letters": "modern",
+  "align": "justify",
+  "red_touches": true,
+  "seed": 7
+ },
+ "pages": [
+  {
+   "id": "pf18f6cda",
+   "name": "W.211 fol. 160v",
+   "image": "pages/160v.jpg",
+   "sha256": "7b81e6094fec649ddfd6eb0f848109c75772384a4e131be3cdfd7e0099a7ea40",
+   "width": 1283,
+   "height": 1800,
+   "letter_height": 36.2,
+   "regions": [
+    {
+     "id": "r3d878203",
+     "polygon": [
+      [
+       421,
+       311
+      ],
+      [
+       1081,
+       311
+      ],
+      [
+       1081,
+       592
+      ],
+      [
+       421,
+       592
+      ]
+     ],
+     "mode": "replace",
+     "english": "so that we, weighed down by sin, may rise by your blessed glory and, led by you, gain eternal rewards.\nPray for us, blessed Judoc, that we merit Christ's promise. Let us pray.",
+     "english_status": "edited",
+     "source_status": "edited",
+     "lines": [
+      {
+       "kind": "text",
+       "x0": 430,
+       "y0": 359.0,
+       "x1": 1060,
+       "y1": 359.0,
+       "id": "la5d832d7",
+       "source": "ut qui uitiorū pondere premimur"
+      },
+      {
+       "kind": "text",
+       "x0": 426,
+       "y0": 415.0,
+       "x1": 1060,
+       "y1": 410.9,
+       "id": "lea40921a",
+       "source": "beatitudinis tue gloria subleuemꝰ"
+      },
+      {
+       "kind": "text",
+       "x0": 430,
+       "y0": 470.1,
+       "x1": 1060,
+       "y1": 466.0,
+       "id": "l8201a746",
+       "source": "⁊ te duce eterna premia cōseqͣmur."
+      },
+      {
+       "kind": "text",
+       "x0": 496,
+       "y0": 518.5,
+       "x1": 1065,
+       "y1": 523.0,
+       "id": "l15409ebd",
+       "source": "Ora pro nobis beate iudoce. Ut"
+      },
+      {
+       "kind": "text",
+       "x0": 430,
+       "y0": 573.3,
+       "x1": 1060,
+       "y1": 572.0,
+       "id": "l1de26cf0",
+       "source": "digni efficiamꝰ ꝓmissione xͥ. Oremꝰ"
+      }
+     ],
+     "source_by": "AI agent, by eye",
+     "english_by": "AI agent",
+     "language": "Latin",
+     "expanded": "ut qui vitiorum pondere premimur beatitudinis tue gloria sublevemur et te duce eterna premia consequamur. Ora pro nobis beate Iudoce. Ut digni efficiamur promissione Christi. Oremus.",
+     "uncertain": [
+      {
+       "source": "xͥ",
+       "note": "Read as Christi. The abbreviation could stand for another word."
+      },
+      {
+       "source": "ut qui",
+       "note": "The sentence begins on the page before (160r)."
+      }
+     ]
+    },
+    {
+     "id": "rb991b9e1",
+     "polygon": [
+      [
+       424,
+       578
+      ],
+      [
+       1088,
+       578
+      ],
+      [
+       1088,
+       1233
+      ],
+      [
+       424,
+       1233
+      ]
+     ],
+     "mode": "replace",
+     "english": "We pray you, almighty God, that we who receive this food of heaven may, by the prayers of your blessed confessor Judoc, be guarded by it against every harm. Through Christ our Lord. Amen.",
+     "english_status": "edited",
+     "source_status": "edited",
+     "lines": [
+      {
+       "kind": "text",
+       "x0": 584,
+       "y0": 626.0,
+       "x1": 917,
+       "y1": 624.6,
+       "id": "la5f0da8d",
+       "source": "uesumus om̄ps"
+      },
+      {
+       "kind": "text",
+       "x0": 593,
+       "y0": 680.8,
+       "x1": 1060,
+       "y1": 675.8,
+       "id": "l68a0c96e",
+       "source": "deus ut qui celestia ali"
+      },
+      {
+       "kind": "text",
+       "x0": 430,
+       "y0": 729.8,
+       "x1": 1060,
+       "y1": 731.0,
+       "id": "l512760c3",
+       "source": "menta ꝑcepimus intercedente be"
+      },
+      {
+       "kind": "text",
+       "x0": 434,
+       "y0": 786.0,
+       "x1": 1060,
+       "y1": 781.9,
+       "id": "l42f2e29b",
+       "source": "ato iudoco confessore tuo per hec"
+      },
+      {
+       "kind": "text",
+       "x0": 433,
+       "y0": 838.0,
+       "x1": 1060,
+       "y1": 840.0,
+       "id": "l6a05077d",
+       "source": "contra omnia aduersa muniamꝰ."
+      },
+      {
+       "kind": "text",
+       "x0": 432,
+       "y0": 895.1,
+       "x1": 1060,
+       "y1": 893.0,
+       "id": "l7d1b1e04",
+       "source": "Per xp̄m dn̄m nostrum. Amē."
+      },
+      {
+       "kind": "blank",
+       "x0": 432,
+       "y0": 948.2,
+       "x1": 1060,
+       "y1": 946.1,
+       "id": "l816c1d33",
+       "source": ""
+      },
+      {
+       "kind": "blank",
+       "x0": 432,
+       "y0": 1001.5,
+       "x1": 1060,
+       "y1": 999.4,
+       "id": "l521854e6",
+       "source": ""
+      },
+      {
+       "kind": "blank",
+       "x0": 432,
+       "y0": 1054.8,
+       "x1": 1060,
+       "y1": 1052.6,
+       "id": "l616f197a",
+       "source": ""
+      },
+      {
+       "kind": "blank",
+       "x0": 432,
+       "y0": 1108.0,
+       "x1": 1060,
+       "y1": 1105.9,
+       "id": "ld1fb0ceb",
+       "source": ""
+      },
+      {
+       "kind": "blank",
+       "x0": 432,
+       "y0": 1161.2,
+       "x1": 1060,
+       "y1": 1159.1,
+       "id": "lcd4adbb7",
+       "source": ""
+      },
+      {
+       "kind": "blank",
+       "x0": 432,
+       "y0": 1214.5,
+       "x1": 1060,
+       "y1": 1212.4,
+       "id": "l4d87d420",
+       "source": ""
+      }
+     ],
+     "source_by": "AI agent, by eye",
+     "english_by": "AI agent",
+     "language": "Latin",
+     "expanded": "Quesumus omnipotens Deus ut qui celestia alimenta percepimus intercedente beato Iudoco confessore tuo per hec contra omnia adversa muniamur. Per Christum Dominum nostrum. Amen.",
+     "uncertain": [
+      {
+       "source": "ꝑcepimus",
+       "note": "Percepimus, we have received. The prayer is also known with percipimus, we receive."
+      }
+     ]
+    }
+   ],
+   "protected": [
+    {
+     "id": "k4e52e923",
+     "kind": "initial",
+     "polygon": [
+      [
+       411,
+       573
+      ],
+      [
+       591,
+       573
+      ],
+      [
+       591,
+       690
+      ],
+      [
+       411,
+       690
+      ]
+     ]
+    },
+    {
+     "id": "k7309e017",
+     "kind": "rubric",
+     "polygon": [
+      [
+       429,
+       470
+      ],
+      [
+       482,
+       470
+      ],
+      [
+       482,
+       525
+      ],
+      [
+       429,
+       525
+      ]
+     ]
+    },
+    {
+     "id": "k7323c360",
+     "kind": "rubric",
+     "polygon": [
+      [
+       925,
+       588
+      ],
+      [
+       1061,
+       588
+      ],
+      [
+       1061,
+       629
+      ],
+      [
+       925,
+       629
+      ]
+     ]
+    }
+   ],
+   "notes": [],
+   "finder": "kraken",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W211/data/W.211/sap/W211_000324_sap.jpg",
+   "credit": "Walters Art Museum, Ms. W.211, Book of Hours, Bruges, ca. 1440"
+  }
+ ],
+ "updated": "2026-12-26T06:35:54-0500"
+}

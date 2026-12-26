@@ -2,9 +2,9 @@
 # Provenance: model-assisted (AI agent, by eye on ruler overlays). NOT human-verified. baseline = feet of the neighbouring minims, by eye.
 # folio	label	x0	x1	baseline	q	ytop	ybot	ext	note
 180r	y	433	457.5	352	A	317	366		from "y mua"
-182v	y	593	616	519	B	481	521		from "loy"; tail cut above a flourish
+182v	y	593	616	519	R	481	521		from "loy"; tail cut above a flourish
 182v	y	659.5	685	951	A	915	965		from "moy"
-182v	y	723	746	1114	A	1077	1122		from "loy"
+182v	y	723	746	1114	R	1077	1122		from "loy"
 180r	v	516.5	546.5	672	A	637	675		numeral v
 180r	v	747	775	351	A	313	354		from "vin"
 180r	v	841	870	670	R	631	672		open numeral form; reads as y or p inside a word
@@ -35,4 +35,10 @@
 169r	C	787	818	1150	B	1114	1152		red-touched capital of "Cui", on show-through
 172r	g	539	562	454	B	418	466		from "ignis"; bar cut from n
 172r	g	654.5	675	711	B	680	724		from "germinabit"; bar cut from e
-172r	y	344	365.5	766	A	736	771		from "lylium"; tail ends at a painted frame
+172r	y	344	365.5	766	R	736	771		from "lylium"; tail ends at a painted frame
+172r	b	243	265.5	453	A	413	457		from "bus"; tall ascender
+172r	b	295.5	319.5	397	A	356	402		from "nobis"; tall ascender
+172r	b	806.5	827	711	A	676	715		from "germinabit"; tall ascender
+172r	l	339	352	660	A	621	664		from "leonarde"
+197r	l	389.5	402.5	363	A	318	367		from "leonarde"
+197r	y	583.5	603	746	B	707	757		from "egypciaca"; long tail

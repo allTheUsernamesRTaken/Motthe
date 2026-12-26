@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motthe</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<main id="start" hidden>
+  <h1>Motthe</h1>
+  <p class="lead">Turn a scanned manuscript page into a modern-English facsimile. The artwork and parchment stay as they are.</p>
+  <section class="drop" id="drop">
+    <button class="primary" id="pickFiles">Open scans</button>
+    <button id="pickFolder">Open a folder</button>
+    <p>or drop images here</p>
+    <form id="pathForm"><label for="path">or a path on this computer</label>
+      <div class="row"><input id="path" placeholder="/home/me/scans/page.jpg" spellcheck="false"><button>Open</button></div></form>
+    <input type="file" id="files" accept="image/*,.tif,.tiff" multiple hidden>
+    <input type="file" id="folder" webkitdirectory hidden>
+  </section>
+  <div class="cols">
+    <section><h2>Your projects</h2><ul id="projects" class="list"></ul></section>
+    <section><h2>Examples</h2><ul id="examples" class="list"></ul></section>
+  </div>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <button id="home" title="All projects">Motthe</button>
+    <input id="projectName" aria-label="Project name">
+    <nav id="pages" aria-label="Pages"></nav>
+    <button id="addPages">Add scans</button>
+    <span class="grow"></span>
+    <span id="saved" role="status"></span>
+    <button id="undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
+    <button id="export" class="primary">Export PNG</button>
+  </header>
+  <div class="tools" role="toolbar" aria-label="Page tools">
+    <div class="group" id="modes">
+      <button data-mode="select" aria-pressed="true" title="Select, move and reshape (V)">Select</button>
+      <button data-mode="region" aria-pressed="false" title="Drag a box around text to replace (R)">Draw text region</button>
+      <button data-mode="protect" aria-pressed="false" title="Drag a box around anything that must not change (P)">Draw protected area</button>
+    </div>
+    <span class="grow"></span>
+    <div class="group">
+      <button data-view="result" aria-pressed="true">Facsimile</button>
+      <button data-view="erased" aria-pressed="false">Ink removed</button>
+    </div>
+    <label class="check"><input type="checkbox" id="marks" checked> Mark problems</label>
+    <div class="group">
+      <button id="zoomOut" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="full">100%</button>
+    </div>
+  </div>
+  <div class="work">
+    <section class="pane" id="left" aria-label="Original scan"><div class="tag">Original</div><div class="stage"><img alt="Original scan" draggable="false"><svg></svg></div></section>
+    <section class="pane" id="right" aria-label="Facsimile"><div class="tag" id="rightTag">Facsimile</div><div class="stage"><img alt="Facsimile" draggable="false"><svg></svg></div><div class="busy" id="busy" hidden></div></section>
+    <aside id="panel"></aside>
+  </div>
+</div>
+<div id="toast" role="alert" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

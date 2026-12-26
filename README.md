@@ -1,39 +1,42 @@
-# Scribal handwriting renderer
+# Motthe
 
-Sets new English text in the hand of one manuscript page, using letters cut from the photograph. Letters the page
-does not have are drawn in a licensed historical font, and every such letter is reported.
+Opens a scan of a manuscript page, takes the old writing out, and sets modern English in its place in a scribe's own
+letters. Artwork, parchment and everything outside the regions you choose stay pixel for pixel as they were.
 
-Source: Walters Art Museum, Ms. W.211, Book of Hours, Bruges, ca. 1440, fol. 160v.
+## Run it
 
 ```
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m scribe fetch         # inputs and font, checked against pinned SHA-256
-.venv/bin/python -m scribe build-bank    # bank/bank.json and bank/crops/
-.venv/bin/python -m scribe render --text "Your text here." --seed 1 --out out/mine
-.venv/bin/python -m scribe examples      # fixed test texts, alphabet sheet, reports/coverage.json
-.venv/bin/python -m scribe compare       # out/comparison_sheet.png (run examples first)
-.venv/bin/python -m scribe mockup        # paragraph on the blank ruled lines of fol. 160v
-.venv/bin/python -m pytest -q tests
+./run
 ```
 
-`render` writes, per method, a PNG and a JSON that lists the source crop or fallback for every character. The
-authentic method also writes an `_overlay.png` with each glyph boxed by status:
+This opens the app in your browser at http://127.0.0.1:8211. The first start sets up a private Python environment, which
+needs Python 3.11 or newer and a network connection. After that it works offline. See [GUIDE.md](GUIDE.md) for how to use it.
 
-| Status | Meaning |
+Optional, for automatic line finding and reading (about 1.5 GB):
+
+```
+./run install-ocr
+```
+
+| Command | What it does |
 |---|---|
-| original | crop of the same letter |
-| ligature | crop of a pair the scribe wrote joined (be, ce, co, de, do, fe, ffi, ſt, ſſ) |
-| substitution | crop of another letter by scribal convention (u for v, i for j, uu for w, et sign for &) |
-| fallback | Missaali font (SIL OFL 1.1) |
-| missing | in neither; drawn as an empty box |
+| `./run scan.jpg` or `./run folder/` | open scans directly |
+| `./run export PROJECT` | write a project's PNGs without the browser |
+| `.venv/bin/python -m pytest -q tests` | tests |
 
-`--bank extended` adds letters from other folios of the same manuscript (all of a-z, 11 capitals, colon). The default uses
-fol. 160v only. Whether the hand is the same on those folios has not been checked by a palaeographer.
+## What is in here
 
-`--orthography scribal` turns on long s, round r and the substitutions. The default, `modern`, does not.
-The same text, seed and options always give the same pixels.
+| Path | What |
+|---|---|
+| `motthe/` | the app: region finding, ink removal, typesetting, projects, local server, interface |
+| `scribe/` | the glyph bank and the first renderer (`python -m scribe --help`) |
+| `assets/` | the packed glyph crops and the fallback font, so the app needs no scans |
+| `examples/` | example projects; their scans are fetched and checked by hash when first opened |
+| `projects/` | your projects (not in Git) |
 
-Images, crops and renders stay out of Git. `inputs/manifest.json` has sources, hashes and page roles.
-Results are in `EXPERIMENTS.md`, current state in `PROGRESS.md`.
+The letters come from Walters Art Museum Ms. W.211, a Book of Hours made in Bruges around 1440. Characters the scribe's
+pages do not offer come from Missaali (SIL OFL 1.1) and are always marked.
 
-Rendered text is a modern composite. Do not present it as the scribe's writing.
+[PROGRESS.md](PROGRESS.md) says what works and what does not. [EXPERIMENTS.md](EXPERIMENTS.md) has the measurements.
+
+An exported page is a modern composite. Do not present it as the scribe's writing.

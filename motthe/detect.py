@@ -1,0 +1,396 @@
+"""Propose text regions, lines, reading order and protected areas for a page. Everything here is a draft to correct."""
+import json
+import subprocess
+from pathlib import Path
+
+import numpy as np
+from scipy import ndimage as ndi
+
+from . import erase as X
+
+ROOT = Path(__file__).resolve().parent.parent
+OCR_PY = ROOT / ".venv-ocr" / "bin" / "python"
+MODEL = ROOT / "models" / "catmus-medieval-1.6.0.mlmodel"
+XH = 34.0
+
+
+def ocr_available():
+    return OCR_PY.exists() and MODEL.exists()
+
+
+def worker(job, timeout=600):
+    r = subprocess.run([str(OCR_PY), str(Path(__file__).with_name("ocr_worker.py"))], input=json.dumps(job), capture_output=True,
+                       text=True, timeout=timeout)
+    if r.returncode:
+        raise RuntimeError("The OCR worker failed: " + r.stderr.strip()[-400:])
+    return json.loads(r.stdout)
+
+
+# ---------- lines ----------
+def _runs(v):
+    d = np.diff(np.r_[0, v.astype(int), 0])
+    return list(zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]))
+
+
+def lines_plain(rgb):
+    """Line finder without OCR: rows of letter-sized dark marks. Coarser than Kraken, needs no extra install."""
+    small = 2 if max(rgb.shape) > 2600 else 1
+    im = rgb[::small, ::small]
+    _, drop, mark, _ = X.ink_fields(im, 1.0)
+    lum = im @ X.W
+    leaf = ndi.binary_opening(ndi.gaussian_filter(lum, 9) > 0.55 * np.percentile(lum, 85), iterations=6)
+    lab, n = ndi.label(mark & leaf, np.ones((3, 3)))
+    sl = ndi.find_objects(lab)
+    hs = np.array([s[0].stop - s[0].start for s in sl])
+    ws = np.array([s[1].stop - s[1].start for s in sl])
+    ok = (hs >= 10) & (hs <= 130) & (ws >= 4)
+    if ok.sum() < 20:
+        return []
+    size = hs[ok] * 1.0
+    hist = np.bincount(size.astype(int), weights=ws[ok])
+    xh = int(np.argmax(ndi.gaussian_filter1d(hist.astype(float), 2)))
+    keep = (hs >= 0.55 * xh) & (hs <= 2.4 * xh) & (ws <= 14 * xh)
+    m = np.r_[False, keep][lab]
+    band = ndi.gaussian_filter(m.astype(float), (0.22 * xh, 2.2 * xh))
+    out = []
+    peak = (band == ndi.maximum_filter(band, (int(1.1 * xh) | 1, 1))) & (band > 0.16)
+    ridge, k = ndi.label(ndi.binary_dilation(peak, np.ones((3, 9)), iterations=2))
+    for i, s in enumerate(ndi.find_objects(ridge), 1):
+        x0, x1 = s[1].start, s[1].stop
+        if x1 - x0 < 5 * xh:
+            continue
+        ys, xs = np.nonzero((ridge[s] == i) & peak[s])
+        a, b = np.polyfit(xs + x0, ys + s[0].start, 1) if np.ptp(xs) > 3 * xh else (0.0, ys.mean() + s[0].start)
+        if abs(a) > 0.08:
+            continue
+        row = m[max(0, s[0].start - xh // 2):s[0].stop + xh // 2, x0:x1].any(0)
+        cols = np.nonzero(row)[0]
+        x0, x1 = x0 + cols[0], x0 + cols[-1] + 1
+        half = 0.5 * xh
+        out.append([[small * x0, small * (a * x0 + b + half)], [small * x1, small * (a * x1 + b + half)]])
+    return sorted(out, key=lambda l: l[0][1])
+
+
+def _at(line, x):
+    (x0, y0), (x1, y1) = line
+    return y0 + (y1 - y0) * (np.asarray(x, float) - x0) / max(1, x1 - x0)
+
+
+def _profile(mark, line, up, down):
+    xs = np.arange(int(line[0][0]), int(line[1][0]))
+    ys = _at(line, xs)
+    out = []
+    for d in range(-up, down):
+        y = np.round(ys + d).astype(int)
+        ok = (y >= 0) & (y < mark.shape[0]) & (xs < mark.shape[1])
+        out.append(mark[y[ok], xs[ok]].mean() if ok.any() else 0)
+    return np.array(out)
+
+
+def _refine(mark, line, guess):
+    """Move the line onto the feet of the letters and measure the height of the letter body."""
+    up, down = int(1.9 * guess), int(0.8 * guess)
+    p = ndi.gaussian_filter1d(_profile(mark, line, up, down), 1.0)
+    core = p[up - int(0.8 * guess):up - int(0.15 * guess)]
+    if not len(core) or np.median(core) < 0.03:
+        return line, None
+    half = 0.5 * np.median(core)
+    c = up - int(0.45 * guess)
+    b = c
+    while b < len(p) - 1 and p[b] > half:
+        b += 1
+    t = c
+    while t > 0 and p[t] > half:
+        t -= 1
+    dy = b - up
+    return [[line[0][0], line[0][1] + dy], [line[1][0], line[1][1] + dy]], b - t
+
+
+def _ruling(rgb, left, right, slope):
+    """Strength of faint full-width horizontal lines per row, in units of the usual row-to-row wobble."""
+    xs = np.arange(int(left), int(right))
+    ys = np.arange(rgb.shape[0])
+    lum = rgb @ X.W
+    acc = np.zeros(len(ys))
+    parts = np.array_split(xs, 6)
+    each = []
+    for part in parts:  # a real rule shows in most parts of the width
+        off = np.round((part - left) * slope).astype(int)
+        v = lum[np.clip(ys[:, None] + off[None], 0, len(ys) - 1), part[None]]
+        r = np.median(v, 1)
+        r = r - ndi.median_filter(r, 25)
+        r = ndi.gaussian_filter1d(r, 0.8)
+        each.append(-r / (1.4826 * np.median(np.abs(r - np.median(r))) + 0.05))
+    acc = np.sort(np.array(each), 0)[2:].mean(0)
+    return acc
+
+
+def _nearest_rule(strength, y, reach):
+    a, b = int(y - 0.6 * reach), int(y + 1.4 * reach)
+    if b >= len(strength) or a < 0:
+        return None
+    k = a + int(np.argmax(strength[a:b]))
+    return k if strength[k] > 2.2 else None
+
+
+# ---------- painted areas ----------
+def painted(rgb, bg, drop, text_mark, xh):
+    """Colour that is neither parchment nor text ink: gold, blue, green, red."""
+    d = bg - rgb
+    v = np.median(d[text_mark], 0) if text_mark.any() else np.array([65.0, 75, 80])
+    u = v / max(1e-6, np.linalg.norm(v))
+    along = d @ u
+    off = np.linalg.norm(d - along[..., None] * u, axis=-1)
+    k = xh / XH
+    strong = ndi.binary_opening(ndi.gaussian_filter(off, 0.8 * k) > 27, iterations=max(1, round(k)))
+    # pale gold and fine blue pen-work: weaker colour, but spread over an area larger than a letter stroke
+    wide = ndi.gaussian_filter(off * (off > 0.45 * np.abs(along)) * (drop > 6), 4 * k) > 11
+    p = strong | (wide & (off > 10))
+    red = (d[..., 1] > 40) & (d[..., 2] > 25) & (d[..., 1] - d[..., 0] > 38)
+    return p, red
+
+
+def _box(x0, y0, x1, y1):
+    return [[int(x0), int(y0)], [int(x1), int(y0)], [int(x1), int(y1)], [int(x0), int(y1)]]
+
+
+def _first_letter(ink, line, a, xh):
+    """Where the first solid letter of a line begins, near the column edge a. Tendrils of a border do not count."""
+    x0, x1 = int(max(0, a - 0.35 * xh)), int(a + 1.1 * xh)
+    y = float(_at(line, a))
+    w = ink[max(0, int(y - 0.9 * xh)):int(y), x0:x1]
+    if not w.size:
+        return a
+    solid = ndi.binary_opening(np.pad(w, 6), iterations=max(1, round(0.075 * xh)))[6:-6, 6:-6].sum(0) > 0.38 * xh
+    hit = np.nonzero(solid)[0]
+    return x0 + int(hit[0]) - 0.12 * xh if len(hit) else a
+
+
+def _whole_letters(ink, box, xh):
+    """Push the left and right edges out so they do not cut through a letter that mostly lies inside."""
+    x0, y0, x1, y1 = (int(round(v)) for v in box)
+    m = int(1.5 * xh)
+    X0, X1 = max(0, x0 - m), min(ink.shape[1], x1 + m)
+    lab, _ = ndi.label(ink[max(0, y0):y1, X0:X1], np.ones((3, 3)))
+    for side in (0, 1):
+        col = (x0 if side == 0 else x1) - X0
+        ids = np.unique(lab[:, max(0, col - 1):col + 2])
+        for i in ids[ids > 0]:
+            xs = np.nonzero(lab == i)[1]
+            out = (xs < col).sum() if side == 0 else (xs > col).sum()
+            ys = np.nonzero(lab == i)[0]
+            solid = len(xs) > 0.22 * (np.ptp(xs) + 1) * (np.ptp(ys) + 1)  # letters are solid, border tendrils are not
+            if xs.min() > 0 and xs.max() < lab.shape[1] - 1 and out < (0.4 if side == 0 else 0.75) * len(xs) and np.ptp(ys) > 0.4 * xh and solid:
+                if side == 0:
+                    x0 = max(min(x0, X0 + int(xs.min()) - 2), int(box[0] - 0.12 * xh))
+                else:
+                    x1 = max(x1, X0 + int(xs.max()) + 4)
+    # marks standing just outside, such as an abbreviation sign or the flag of a last r
+    return [x0, y0, x1, y1]
+
+
+def polygon_mask(shape, polys):
+    from PIL import Image, ImageDraw
+    im = Image.new("L", (shape[1], shape[0]), 0)
+    d = ImageDraw.Draw(im)
+    for p in polys:
+        if len(p) >= 3:
+            d.polygon([(float(x), float(y)) for x, y in p], fill=255)
+    return np.asarray(im) > 0
+
+
+def propose(path, rgb, use_ocr=True):
+    """Returns dict(letter_height, regions, protected, notes, finder)."""
+    notes = []
+    finder = "kraken" if use_ocr and ocr_available() else "built-in"
+    if finder == "kraken":
+        try:
+            raw = [[l["baseline"][0], l["baseline"][-1]] for l in worker(dict(image=str(path), mode="segment"))["lines"]]
+        except Exception as e:  # noqa: BLE001 - any backend failure falls back to the built-in finder
+            notes.append(f"Kraken failed ({e}); used the built-in line finder.")
+            finder = "built-in"
+    if finder == "built-in":
+        raw = lines_plain(rgb)
+    raw = [l for l in raw if l[1][0] - l[0][0] > 25]
+    if not raw:
+        return dict(letter_height=None, regions=[], protected=[], notes=notes + ["No text lines found. The page stays untouched until you draw a region."],
+                    finder=finder)
+    ys = sorted((l[0][1] + l[1][1]) / 2 for l in raw)
+    gaps = [b - a for a, b in zip(ys, ys[1:]) if b - a > 12]
+    pitch = float(np.median(gaps)) if gaps else 54.0
+    guess = 0.62 * pitch
+    bg, drop, mark, t = X.ink_fields(rgb, guess / XH)
+    fitted = [_refine(mark, l, guess) for l in raw]
+    hs = [h for _, h in fitted if h]
+    xh = float(np.clip(np.median(hs) if hs else guess, 0.35 * pitch, 0.85 * pitch)) if len(gaps) else float(hs[0] if hs else 30)
+    xh = xh * 34 / 31.0  # the profile measures the flat of the letter body; the bank measures head to foot
+    lines = [l for l, _ in fitted]
+
+    bands = polygon_mask(mark.shape, [[[l[0][0], l[0][1] - xh], [l[1][0], l[1][1] - xh], l[1], l[0]] for l in lines])
+    paint, red = painted(rgb, bg, drop, mark & bands, xh)
+    closed = ndi.binary_closing(paint | (red & mark), iterations=max(2, round(0.12 * xh)))
+    lab, n = ndi.label(closed, np.ones((3, 3)))
+    objs = ndi.find_objects(lab)
+
+    # columns: lines whose horizontal extents overlap
+    cols = []
+    for l in sorted(lines, key=lambda l: l[0][0]):
+        for c in cols:
+            a, b = np.median([m[0][0] for m in c]), np.median([m[1][0] for m in c])
+            if min(b, l[1][0]) - max(a, l[0][0]) > 0.5 * min(b - a, l[1][0] - l[0][0]):
+                c.append(l)
+                break
+        else:
+            cols.append([l])
+    big = max(len(c) for c in cols)
+    cols = [c for c in cols if len(c) >= max(2, 0.2 * big) or len(cols) == 1]
+    cols.sort(key=lambda c: np.median([l[0][0] for l in c]))
+
+    regions, protected = [], []
+    ink = mark & ~closed
+    for c in cols:
+        c.sort(key=lambda l: l[0][1] + l[1][1])
+        left = float(np.percentile([l[0][0] for l in c], 12))
+        right = float(np.percentile([l[1][0] for l in c], 88))
+        top, bot = c[0][0][1] - 1.35 * xh, c[-1][0][1] + 0.6 * xh
+        x0, x1 = left - 0.35 * xh, right + 0.5 * xh
+        found = []
+        for i, o in enumerate(objs, 1):
+            oy0, oy1, ox0, ox1 = o[0].start, o[0].stop, o[1].start, o[1].stop
+            if ox1 < x0 or ox0 > x1 or oy1 < top or oy0 > bot:
+                continue
+            m = lab[o] == i
+            # only the part inside the column matters; the rest is outside every region and safe anyway
+            cy0, cx0 = max(0, int(top - xh) - oy0), max(0, int(x0) - ox0)
+            sub = m[cy0:max(0, int(bot + xh) - oy0), cx0:max(0, int(x1) - ox0)]
+            solid = ndi.binary_opening(sub, iterations=max(1, round(0.11 * xh)))
+            if solid.sum() > 0.10 * xh * xh:
+                parts, np_ = ndi.label(ndi.binary_dilation(solid, iterations=max(1, round(0.12 * xh))))
+                size = ndi.sum_labels(solid, parts, np.arange(1, np_ + 1))
+                sub = solid & np.r_[False, size > 0.25 * size.max()][parts]
+            yy, xx = np.nonzero(sub)
+            if len(yy) < 0.12 * xh * xh:
+                continue
+            bx = [ox0 + cx0 + xx.min(), oy0 + cy0 + yy.min(), ox0 + cx0 + xx.max() + 1, oy0 + cy0 + yy.max() + 1]
+            w, h = bx[2] - bx[0], bx[3] - bx[1]
+            if w < 0.45 * xh:  # a red touch on a capital, or the tip of a border flourish
+                continue
+            isred = (red[o] & m).sum() > 0.5 * m.sum()
+            kind = "rubric" if isred and h < 1.9 * xh else "initial" if h > 1.3 * xh or w > 1.3 * xh else "mark"
+            if kind == "mark" and not isred:
+                continue
+            found.append(dict(box=bx, kind="rubric" if kind == "mark" else kind))
+        # join the words of one rubric line
+        found.sort(key=lambda f: (f["kind"], round((f["box"][1] + f["box"][3]) / 2 / pitch), f["box"][0]))
+        joined = True
+        while joined:  # pieces of one painted initial
+            joined = False
+            for i, f in enumerate(found):
+                for g in found[i + 1:]:
+                    a, b = f["box"], g["box"]
+                    ox, oy = min(a[2], b[2]) - max(a[0], b[0]), min(a[3], b[3]) - max(a[1], b[1])
+                    wide = min(a[2] - a[0], b[2] - b[0])
+                    tall = min(a[3] - a[1], b[3] - b[1])
+                    if "initial" in (f["kind"], g["kind"]) and (min(ox, oy) > 0 or ox > 0.7 * wide and oy > -0.15 * xh
+                                                                or oy > 0.5 * tall and ox > -0.75 * xh):
+                        f["box"], f["kind"] = [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])], "initial"
+                        found.remove(g)
+                        joined = True
+                        break
+                if joined:
+                    break
+        merged = []
+        for f in found:
+            p = merged[-1] if merged else None
+            if p and p["kind"] == f["kind"] == "rubric" and abs((p["box"][1] + p["box"][3]) - (f["box"][1] + f["box"][3])) < 0.9 * xh \
+                    and f["box"][0] - p["box"][2] < 1.4 * xh:
+                p["box"] = [min(p["box"][0], f["box"][0]), min(p["box"][1], f["box"][1]), max(p["box"][2], f["box"][2]), max(p["box"][3], f["box"][3])]
+            else:
+                merged.append(f)
+        # points and hooks in the same red right beside a rubric belong to it
+        for f in merged:
+            if f["kind"] == "rubric":
+                x0_, y0_, x1_, y1_ = f["box"]
+                m = int(0.8 * xh)
+                win = (slice(max(0, int(y0_ - 0.4 * xh)), int(y1_ + 0.3 * xh)), slice(max(0, x0_ - m), x1_ + m))
+                yy, xx = np.nonzero(ndi.binary_opening((red & mark)[win]))
+                if len(yy):
+                    f["box"] = [min(x0_, win[1].start + int(xx.min())), min(y0_, win[0].start + int(yy.min())),
+                                max(x1_, win[1].start + int(xx.max()) + 1), max(y1_, win[0].start + int(yy.max()) + 1)]
+        pad = max(2, round(0.09 * xh))
+        prot = [dict(kind=f["kind"], box=[f["box"][0] - pad, f["box"][1] - pad, f["box"][2] + pad, f["box"][3] + pad]) for f in merged]
+        starts = {0}
+        fin, even = [], []
+
+        def beside(bx, y):  # does the box stand in the letter zone of this line
+            return min(bx[3], y) - max(bx[1], y - 0.9 * xh) > 0.3 * xh
+        for i, l in enumerate(c):
+            y = (l[0][1] + l[1][1]) / 2
+            a, b = min(l[0][0], left), max(l[1][0], right)
+            # walk in from the column edges past anything protected at this height
+            for f in sorted(prot, key=lambda f: f["box"][0]):
+                bx = f["box"]
+                if beside(bx, y):
+                    if bx[0] < a + 1.2 * xh and bx[2] > a:
+                        a = bx[2] + 0.22 * xh
+                        if f["kind"] == "initial" and bx[3] - bx[1] > 1.6 * xh and (i == 0 or c[i - 1][0][1] < bx[1] + 0.45 * xh):
+                            starts.add(i)
+            for f in sorted(prot, key=lambda f: -f["box"][2]):
+                bx = f["box"]
+                if beside(bx, y) and bx[2] > b - 1.2 * xh and bx[0] < b and bx[0] > a:
+                    b = bx[0] - 0.22 * xh
+            a, plain = _first_letter(ink, l, a, xh), a <= left + 0.1 * xh
+            if b - a > 2.2 * xh:
+                fin.append((i, [[a, float(_at(l, a))], [b, float(_at(l, b))]]))
+                if plain:
+                    even.append(fin[-1][1])
+        # lines that start at the margin start together; one that seems to start earlier has met a leaf of the border
+        if even:
+            m = float(np.median([l[0][0] for l in even]))
+            for l in even:
+                if l[0][0] < m - 0.22 * xh:
+                    l[0][0] = m
+        # blank ruled lines under the last written one
+        blanks = []
+        if len(c) >= 3:
+            left = float(np.median([l[0][0] for _, l in fin])) if fin else left
+            slope = float(np.median([(l[1][1] - l[0][1]) / max(1, l[1][0] - l[0][0]) for l in c]))
+            y = c[-1][0][1]
+            ruled = _ruling(rgb, left, right, slope)
+            while len(blanks) < 14:
+                y += pitch
+                at = _nearest_rule(ruled, y, 0.22 * pitch)
+                box = (slice(int(y - 0.9 * xh), int(y + 0.05 * xh)), slice(int(left), int(right)))
+                if at is None or box[0].stop + xh > mark.shape[0]:
+                    break
+                # real writing or paint here means the line is not blank; show-through is much paler
+                dark = drop[box] > 0.55 * np.median(drop[mark & bands])
+                if dark.mean() > 0.03 or paint[box].mean() > 0.04:
+                    break
+                blanks.append([[left, y], [right, y + slope * (right - left)]])
+        groups, cur = [], []
+        for i, l in fin:
+            if i in starts and cur:
+                groups.append(cur)
+                cur = []
+            cur.append((l, "text"))
+        cur += [(l, "blank") for l in blanks]
+        if cur:
+            groups.append(cur)
+        for g in groups:
+            ly0 = min(l[0][1] for l, _ in g)
+            ly1 = max(l[0][1] for l, _ in g)
+            lx0 = float(np.min([l[0][0] for l, k in g if k == "text"] or [left]))
+            lx1 = max([l[1][0] for l, _ in g] + [right])
+            box = [lx0 - 0.14 * xh, ly0 - 1.32 * xh, lx1 + 0.45 * xh, ly1 + 0.52 * xh]
+            written = np.zeros_like(ink)
+            for l, k in g:
+                if k == "text":
+                    written |= polygon_mask(ink.shape, [[[0, l[0][1] - 0.95 * xh], [ink.shape[1], l[1][1] - 0.95 * xh], [ink.shape[1], l[1][1] + 0.1 * xh], [0, l[0][1] + 0.1 * xh]]])
+            box = _whole_letters(ink & written, box, xh)
+            regions.append(dict(polygon=_box(*box),
+                                lines=[dict(kind=k, x0=round(l[0][0]), y0=round(l[0][1], 1), x1=round(l[1][0]), y1=round(l[1][1], 1)) for l, k in g]))
+        protected += [dict(kind=f["kind"], polygon=_box(*f["box"])) for f in prot]
+    if finder == "built-in":
+        notes.append("Lines come from the built-in finder. Install the OCR extra for better proposals.")
+    return dict(letter_height=round(xh, 1), pitch=round(pitch, 1), regions=regions, protected=protected, notes=notes, finder=finder)

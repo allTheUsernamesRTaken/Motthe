@@ -16,8 +16,8 @@ from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from .bank import BANK, EXT
-from .imaging import MANIFEST, ROOT
+from .bank import BANK, EXT, ensure_crops
+from .imaging import ROOT
 
 STATUSES = ("original", "ligature", "substitution", "fallback", "missing")
 COLORS = {"original": (30, 130, 60), "ligature": (20, 100, 200), "substitution": (200, 130, 0),
@@ -30,6 +30,7 @@ FONT_SUBST = {"’": "'", "‘": "'", "“": '"', "”": '"', "—": "-", "–":
 
 def load_bank(which="160v"):
     """which="extended" adds the glyphs cut from other folios. Metrics always come from fol. 160v."""
+    ensure_crops()
     b = json.loads(BANK.read_text())
     if which == "extended":
         b["glyphs"] = b["glyphs"] + json.loads(EXT.read_text())["glyphs"]
@@ -62,7 +63,7 @@ def ink_tone(path):
 @lru_cache(maxsize=None)
 def font_setup(x_height):
     """Fallback font at the size where its minim 'i' is as tall as the scribe's minims (4x supersampled)."""
-    p = ROOT / json.loads(MANIFEST.read_text())["font"]["path"]
+    p = ROOT / "assets" / "Missaali-Regular.otf"
     probe = ImageFont.truetype(str(p), 1000, layout_engine=ImageFont.Layout.BASIC)
     l, t, r, b = probe.getbbox("n", anchor="ls")
     size = 4 * 1000 * x_height / (b - t)

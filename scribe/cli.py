@@ -42,6 +42,7 @@ def main(argv=None):
         from . import bank
         bank.build()
         bank.build_extension()
+        bank.pack_crops()
         bank.contact_sheet(ROOT / "out" / "bank_contact_sheet.png")
         bank.contact_sheet(ROOT / "out" / "extension_contact_sheet.png", extension=True)
     elif a.cmd == "render":

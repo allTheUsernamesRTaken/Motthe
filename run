@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Starts Motthe. The first run sets up a private Python environment in .venv.
+set -euo pipefail
+here="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+py="${PYTHON:-python3}"
+"$py" -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null || { echo "Motthe needs Python 3.11 or newer." >&2; exit 1; }
+want="$(sha256sum "$here/requirements.txt" | cut -c1-16)"
+if [ "$(cat "$here/.venv/.motthe" 2>/dev/null || true)" != "$want" ]; then
+  echo "Setting up Motthe (first run only)..."
+  "$py" -m venv "$here/.venv" || { echo "Could not create the environment. On Ubuntu: sudo apt install python3-venv" >&2; exit 1; }
+  "$here/.venv/bin/pip" install -q --disable-pip-version-check -r "$here/requirements.txt"
+  echo "$want" > "$here/.venv/.motthe"
+fi
+export PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}"
+exec "$here/.venv/bin/python" -m motthe "$@"

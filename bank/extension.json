@@ -33,7 +33,7 @@
    "sha256": "053dc0afe2960831a275cdabe75a46fb17b5daff1e156573efc9e62b12ccb6d0"
   }
  ],
- "annotation_sha256": "aa18ac127751d82d001108cdfe279986973a88c52381ab6ab4dd1cc3cff5cfb2",
+ "annotation_sha256": "bb5970821235d230e153ce60c6e54b7dd919095903cbac33495c33fce0c528f7",
  "glyphs": [
   {
    "id": "ext_0079_01",
@@ -65,7 +65,7 @@
    "id": "ext_0079_02",
    "label": "y",
    "char": "y",
-   "quality": "B",
+   "quality": "R",
    "folio": "182v",
    "line": 0,
    "bbox": [
@@ -117,7 +117,7 @@
    "id": "ext_0079_04",
    "label": "y",
    "char": "y",
-   "quality": "A",
+   "quality": "R",
    "folio": "182v",
    "line": 0,
    "bbox": [
@@ -923,7 +923,7 @@
    "id": "ext_0079_06",
    "label": "y",
    "char": "y",
-   "quality": "A",
+   "quality": "R",
    "folio": "172r",
    "line": 0,
    "bbox": [
@@ -944,6 +944,162 @@
    "provenance": "model-assisted",
    "crop": "crops/ext_0079_06.png",
    "crop_sha256": "4b10a971f804ca2ac5a845e5518c5a98bc1e36c6f82ad2e596a0971fd430b664"
+  },
+  {
+   "id": "ext_0062_01",
+   "label": "b",
+   "char": "b",
+   "quality": "A",
+   "folio": "172r",
+   "line": 0,
+   "bbox": [
+    243,
+    414,
+    266,
+    455
+   ],
+   "cut": [
+    243.0,
+    265.5
+   ],
+   "advance": 22.5,
+   "lsb": 0.0,
+   "baseline_page_y": 453.0,
+   "baseline": 39.0,
+   "note": "from \"bus\"; tall ascender",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0062_01.png",
+   "crop_sha256": "8756cffaacbb09c0077898fb19af46afc49e1b17f227ce32593b26616dcb9ae1"
+  },
+  {
+   "id": "ext_0062_02",
+   "label": "b",
+   "char": "b",
+   "quality": "A",
+   "folio": "172r",
+   "line": 0,
+   "bbox": [
+    296,
+    360,
+    320,
+    400
+   ],
+   "cut": [
+    295.5,
+    319.5
+   ],
+   "advance": 24.0,
+   "lsb": 0.5,
+   "baseline_page_y": 397.0,
+   "baseline": 37.0,
+   "note": "from \"nobis\"; tall ascender",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0062_02.png",
+   "crop_sha256": "45b8d18549017bed51e2104b863bdf5ba756e0b66ebdd7d6e5fe7c9f6ac716d7"
+  },
+  {
+   "id": "ext_0062_03",
+   "label": "b",
+   "char": "b",
+   "quality": "A",
+   "folio": "172r",
+   "line": 0,
+   "bbox": [
+    807,
+    679,
+    827,
+    713
+   ],
+   "cut": [
+    806.5,
+    827.0
+   ],
+   "advance": 20.5,
+   "lsb": 0.5,
+   "baseline_page_y": 711.0,
+   "baseline": 32.0,
+   "note": "from \"germinabit\"; tall ascender",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0062_03.png",
+   "crop_sha256": "c6a5a86f434258b03edcfce2ec2cc2eddefbf573438962b18614bc189bf3da79"
+  },
+  {
+   "id": "ext_006c_02",
+   "label": "l",
+   "char": "l",
+   "quality": "A",
+   "folio": "172r",
+   "line": 0,
+   "bbox": [
+    339,
+    624,
+    352,
+    661
+   ],
+   "cut": [
+    339.0,
+    352.0
+   ],
+   "advance": 13.0,
+   "lsb": 0.0,
+   "baseline_page_y": 660.0,
+   "baseline": 36.0,
+   "note": "from \"leonarde\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_006c_02.png",
+   "crop_sha256": "65b942ae51570510484c444670244bbbc79f561ee37168888f2dbf9972fc43e9"
+  },
+  {
+   "id": "ext_006c_03",
+   "label": "l",
+   "char": "l",
+   "quality": "A",
+   "folio": "197r",
+   "line": 0,
+   "bbox": [
+    390,
+    322,
+    403,
+    366
+   ],
+   "cut": [
+    389.5,
+    402.5
+   ],
+   "advance": 13.0,
+   "lsb": 0.5,
+   "baseline_page_y": 363.0,
+   "baseline": 41.0,
+   "note": "from \"leonarde\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_006c_03.png",
+   "crop_sha256": "173f5532fa626412a26374b5b046ec0cd6496bfd13308a7fc2a4907845d5deed"
+  },
+  {
+   "id": "ext_0079_07",
+   "label": "y",
+   "char": "y",
+   "quality": "B",
+   "folio": "197r",
+   "line": 0,
+   "bbox": [
+    584,
+    710,
+    603,
+    755
+   ],
+   "cut": [
+    583.5,
+    603.0
+   ],
+   "advance": 19.5,
+   "lsb": 0.5,
+   "baseline_page_y": 746.0,
+   "baseline": 36.0,
+   "note": "from \"egypciaca\"; long tail",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0079_07.png",
+   "crop_sha256": "242573c3eb60653843fd272fa37a7e6e0d8eeece872229983adc6234bcaa435a"
   }
  ]
 }

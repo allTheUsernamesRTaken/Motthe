@@ -1,0 +1,73 @@
+{
+ "decided_at": "2026-12-26T06:18:48-05:00",
+ "decided_before": "opening any of these images",
+ "note": "Image numbers were picked blind. Test pages are opened for the first time in the app, after detection is frozen.",
+ "pages": [
+  {
+   "name": "W173_000090",
+   "manuscript": "Walters W.173",
+   "role": "development",
+   "path": "data/outside/W173_000090_sap.jpg",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W173/data/W.173/sap/W173_000090_sap.jpg",
+   "rights": "CC0 (Digital Walters archive statement)",
+   "sha256": "3a7edd40333831b32dcbf0c16759533b82d4ca487ccdbc73d24ba33fcc43ec26",
+   "width": 1074,
+   "height": 1800
+  },
+  {
+   "name": "W166_000100",
+   "manuscript": "Walters W.166",
+   "role": "development",
+   "path": "data/outside/W166_000100_sap.jpg",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W166/data/W.166/sap/W166_000100_sap.jpg",
+   "rights": "CC0 (Digital Walters archive statement)",
+   "sha256": "fd2cfe826d52522b9e291a4be7426354ec38ad5ddd0fcd364ad6208fe4116205",
+   "width": 1190,
+   "height": 1800
+  },
+  {
+   "name": "W188_000110",
+   "manuscript": "Walters W.188",
+   "role": "development",
+   "path": "data/outside/W188_000110_sap.jpg",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W188/data/W.188/sap/W188_000110_sap.jpg",
+   "rights": "CC0 (Digital Walters archive statement)",
+   "sha256": "4bb951d973caa9b8cee38c92a6882fe50da45262db1d1a4e62370cb3229ebeaa",
+   "width": 1150,
+   "height": 1800
+  },
+  {
+   "name": "W173_000131",
+   "manuscript": "Walters W.173",
+   "role": "test",
+   "path": "data/outside/W173_000131_sap.jpg",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W173/data/W.173/sap/W173_000131_sap.jpg",
+   "rights": "CC0 (Digital Walters archive statement)",
+   "sha256": "59bb1c55975b6f74f2ac02474bf19f6109db51ceaaaf2808e499c9b3622f90bf",
+   "width": 1118,
+   "height": 1800
+  },
+  {
+   "name": "W166_000151",
+   "manuscript": "Walters W.166",
+   "role": "test",
+   "path": "data/outside/W166_000151_sap.jpg",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W166/data/W.166/sap/W166_000151_sap.jpg",
+   "rights": "CC0 (Digital Walters archive statement)",
+   "sha256": "1c8df3216fef3bff88d22c1885a1b04f17332d63b33d90a6a8eccea1773bb8fa",
+   "width": 1198,
+   "height": 1800
+  },
+  {
+   "name": "W188_000201",
+   "manuscript": "Walters W.188",
+   "role": "test",
+   "path": "data/outside/W188_000201_sap.jpg",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W188/data/W.188/sap/W188_000201_sap.jpg",
+   "rights": "CC0 (Digital Walters archive statement)",
+   "sha256": "016a52d002da94437fd6ff72eef1a1f4d94edd233942bf2da65bde19a8d4a1b9",
+   "width": 1114,
+   "height": 1800
+  }
+ ]
+}
