@@ -45,7 +45,7 @@
  "renders": {
   "sentence/font": {
    "coverage": "all characters from the font",
-   "render_ms_median": 6.6,
+   "render_ms_median": 6.7,
    "png_sha256": "26442d72fd7159d4ec420d5cf6b0db8a735b3440c5585df401ce4ef629a76647"
   },
   "sentence/authentic": {
@@ -74,8 +74,8 @@
      }
     }
    },
-   "render_ms_median": 6.5,
-   "png_sha256": "69187251701b3bbfbf5867e21b960a6f669194c2ffd9b69e1bfe359f80de9d89"
+   "render_ms_median": 6.7,
+   "png_sha256": "b2498b21fb0065bd2a7d3500511650f92d5bbf71409aee585135d16f0c578e4e"
   },
   "sentence/authentic_scribal": {
    "coverage": {
@@ -105,8 +105,8 @@
      }
     }
    },
-   "render_ms_median": 5.7,
-   "png_sha256": "c1fa3daf4be311d07685606d15c05a44aed002e0a5864fc7289452c2a8ad3abb"
+   "render_ms_median": 6.4,
+   "png_sha256": "4ce151796ef14f56387766bffc03a735cded49b4bc363565a4ff105154897af0"
   },
   "sentence/authentic_rawspacing": {
    "coverage": {
@@ -134,12 +134,12 @@
      }
     }
    },
-   "render_ms_median": 2.4,
-   "png_sha256": "92f83d88ca61657cb406d2fbaf6e73563b4f0a384ea50eb793b27ea48f9a1341"
+   "render_ms_median": 2.7,
+   "png_sha256": "081b45aa4a40cf9147899e901c04a569c5a34aaaa8ea61ec3a8737b7ca29439f"
   },
   "paragraph/font": {
    "coverage": "all characters from the font",
-   "render_ms_median": 16.1,
+   "render_ms_median": 16.2,
    "png_sha256": "afab829463c999ed4d38f28d81bbeb991049aa9b4aa68e5cb78dd5934c55a2d1"
   },
   "paragraph/authentic": {
@@ -165,8 +165,8 @@
      }
     }
    },
-   "render_ms_median": 12.7,
-   "png_sha256": "30301e6cd808e41a7a0c7b0620a7122452c8871f26bc89c762236ecdb5edab99"
+   "render_ms_median": 13.5,
+   "png_sha256": "ffb46052a26941c70f55c6c40726bcd6a2c75d2984dcf52b60a6749725ed64b8"
   },
   "paragraph/authentic_scribal": {
    "coverage": {
@@ -193,8 +193,8 @@
      }
     }
    },
-   "render_ms_median": 13.4,
-   "png_sha256": "ed5d05b30ed7078635e1afddf8e5f5ddbab966b5655c50711c50e58ebcb49813"
+   "render_ms_median": 14.5,
+   "png_sha256": "2e19f4184023f1b5b85cb0bfe9dabcc9c6f7fb1851d53242e1d78cd37292316f"
   },
   "paragraph/authentic_rawspacing": {
    "coverage": {
@@ -219,12 +219,12 @@
      }
     }
    },
-   "render_ms_median": 3.6,
-   "png_sha256": "644023fe258c18ce4f8a6e9f4ea7f9de191032318b95e4ccc68830c286b0e7fd"
+   "render_ms_median": 3.8,
+   "png_sha256": "580f64f4bd7d1c3284697b7f9b05cec0f9cdc6f9e15be86de7727e807942effc"
   },
   "latin_162v/font": {
    "coverage": "all characters from the font",
-   "render_ms_median": 8.2,
+   "render_ms_median": 9.1,
    "png_sha256": "f9f21ec646bbe6f2a5f1064d2f7ccc1077acb2bedba31591755fbbbadf38e3a0"
   },
   "latin_162v/authentic": {
@@ -244,8 +244,8 @@
     "character_type_coverage": 1.0,
     "not_original": {}
    },
-   "render_ms_median": 7.1,
-   "png_sha256": "27dc6b3023646a0d730e30fc3933e96feb7d25f30814e0ce5fe543725a36c56d"
+   "render_ms_median": 7.7,
+   "png_sha256": "ea65e9ad311c68a3e00366dd3e778ffec7e2e90c444a3457626d1f76f43762e6"
   },
   "latin_162v/authentic_scribal": {
    "coverage": {
@@ -264,8 +264,8 @@
     "character_type_coverage": 1.0,
     "not_original": {}
    },
-   "render_ms_median": 7.1,
-   "png_sha256": "d4d0f92c529d9aa5eaa653f9ccd3713dd46acb0c4ecbbeffb3e2a9af18dd33dc"
+   "render_ms_median": 8.1,
+   "png_sha256": "1dd433607bc9457a1bcc5cb0f63e3ce56b7d893149a4bd1cf5ed75db923ea7f7"
   },
   "latin_162v/authentic_rawspacing": {
    "coverage": {
@@ -284,8 +284,8 @@
     "character_type_coverage": 1.0,
     "not_original": {}
    },
-   "render_ms_median": 1.5,
-   "png_sha256": "3a99d8c8100f3cffeb417f2cd9f8213df438969792598f18ddb043b7184e34af"
+   "render_ms_median": 2.1,
+   "png_sha256": "f34c783e71fd4eb6ba917d85c5c15243e936b9b77c699e42912ceb5e50fdc946"
   }
  },
  "spacing": {
@@ -310,7 +310,7 @@
    "p05": 0.0,
    "median": 1.0,
    "p95": 1.0,
-   "min": 0.0,
+   "min": -0.5,
    "max": 1.0
   },
   "sentence/authentic_scribal": {
@@ -324,9 +324,9 @@
   "sentence/authentic_rawspacing": {
    "n": 40,
    "p05": 0.0,
-   "median": 1.5,
-   "p95": 4.0,
-   "min": 0.0,
+   "median": 1.75,
+   "p95": 5.0,
+   "min": -0.5,
    "max": 5.0
   },
   "paragraph/font": {
@@ -347,17 +347,17 @@
   },
   "paragraph/authentic_scribal": {
    "n": 105,
-   "p05": 0.0,
+   "p05": -0.5,
    "median": 1.0,
    "p95": 1.0,
-   "min": -0.5,
-   "max": 3.0
+   "min": -1.0,
+   "max": 1.0
   },
   "paragraph/authentic_rawspacing": {
    "n": 105,
    "p05": 0.0,
    "median": 1.5,
-   "p95": 4.5,
+   "p95": 4.0,
    "min": -0.5,
    "max": 7.5
   },
@@ -371,8 +371,8 @@
   },
   "latin_162v/authentic": {
    "n": 61,
-   "p05": -0.5,
-   "median": 0.5,
+   "p05": 0.0,
+   "median": 1.0,
    "p95": 1.0,
    "min": -0.5,
    "max": 1.0
@@ -387,15 +387,15 @@
   },
   "latin_162v/authentic_rawspacing": {
    "n": 61,
-   "p05": -0.5,
-   "median": 0.5,
-   "p95": 5.0,
+   "p05": 0.0,
+   "median": 1.0,
+   "p95": 4.0,
    "min": -0.5,
    "max": 7.0
   },
   "outside_source_range_raw": {
    "below_p05": 0,
-   "above_p95": 11,
+   "above_p95": 9,
    "pairs": 206
   },
   "outside_source_range_fitted": {
@@ -427,20 +427,46 @@
    627
   ],
   "authentic": [
-   605,
-   616,
-   598
+   610,
+   607,
+   612
   ],
   "authentic_scribal": [
-   580,
-   594,
-   613
+   583,
+   610,
+   590
   ],
   "authentic_rawspacing": [
-   622,
-   626,
-   608
+   630,
+   614,
+   628
   ]
+ },
+ "tone_step": {
+  "page": {
+   "n": 114,
+   "p05": 0.3,
+   "median": 2.6,
+   "p95": 8.75,
+   "min": 0.05,
+   "max": 13.5
+  },
+  "random": {
+   "n": 2480,
+   "p05": 0.4,
+   "median": 5.0,
+   "p95": 15.3,
+   "min": 0.0,
+   "max": 29.9
+  },
+  "coherent": {
+   "n": 2480,
+   "p05": 0.2,
+   "median": 2.25,
+   "p95": 8.9,
+   "min": 0.0,
+   "max": 20.3
+  }
  },
  "inventory": {
   "lowercase": "20/26",

@@ -46,7 +46,7 @@ lowercase text from this page.
 |---|---|---|---|---|
 | Sentence, written to include absent letters (55 characters) | modern | 83.6% | 83.6% | 15 of 21 |
 | Same | scribal | 83.6% | 90.9% | 15 of 21 |
-| Paragraph, UDHR Article 1 (140 characters) | modern | 95.7% | 95.7% | 21 of 24 |
+| Paragraph, UDHR Article 1 (141 characters) | modern | 95.7% | 95.7% | 21 of 24 |
 | Same | scribal | 95.7% | 97.9% | 21 of 24 |
 
 Spaces are not counted. Joined pairs count as original, one per letter. No character was dropped.

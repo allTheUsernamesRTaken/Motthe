@@ -2,9 +2,9 @@
  "lines": 6,
  "word_gap_px": 7,
  "line_breaks": "inside words without hyphen, as on fol. 160v",
- "pixels_changed": 73883,
+ "pixels_changed": 74144,
  "pixels_changed_outside_mask": 0,
  "glyph_pixels_clipped_by_mask": 9,
  "control_160r_unchanged": true,
- "page_png_sha256": "72ada4fb7b6aeccc45f7394b1eacdfd78c3a808046b8d2d2ae48400d3638b243"
+ "page_png_sha256": "8e368eb5c27b1ad17c141b457845713ad7fe94d19f8491a15e3605eb932610b6"
 }

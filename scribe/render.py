@@ -48,6 +48,13 @@ def crop(path):
 
 
 @lru_cache(maxsize=None)
+def ink_tone(path):
+    """Median luminance of the solid ink in a crop."""
+    a = np.asarray(crop(path), float)
+    return float(np.median((a[..., :3] @ [0.30, 0.40, 0.30])[a[..., 3] > 240]))
+
+
+@lru_cache(maxsize=None)
 def font_setup(x_height):
     """Fallback font at the size where its minim 'i' is as tall as the scribe's minims (4x supersampled)."""
     p = ROOT / json.loads(MANIFEST.read_text())["font"]["path"]
@@ -180,10 +187,12 @@ def _split_point(got, room):
     return best
 
 
-def layout(text, method="authentic", seed=0, width=600, orthography="modern", breaks="word", gap=None, spacing="fitted"):
+def layout(text, method="authentic", seed=0, width=600, orthography="modern", breaks="word", gap=None, spacing="fitted",
+           tone="coherent"):
     """Place glyphs. Returns (items, canvas size, bank).
 
     spacing="advance" uses the cut-to-cut widths as labelled; "fitted" also evens out the gaps (fit_spacing).
+    tone="coherent" prefers variants whose ink is close to the letters just written; "random" ignores it.
     breaks="scribal" also breaks inside words without a hyphen, as fol. 160v does (ali|menta, be|ato).
     """
     if method not in ("authentic", "font"):
@@ -193,6 +202,7 @@ def layout(text, method="authentic", seed=0, width=600, orthography="modern", br
     _, cmap = font_setup(M["x_height"])
     text = unicodedata.normalize("NFC", text)
     rng, last_used = _rng(seed, "glyphs"), {}
+    level = [None]  # running ink tone of the letters already placed
     pitch, margin = M["line_pitch"], 24
     space = M["word_gap_median"] if gap is None else gap  # the scribe's gap for both methods: the font's own space (about 28 px) is meant for justified setting
     items, line, pos = [], 0, 0
@@ -202,7 +212,11 @@ def layout(text, method="authentic", seed=0, width=600, orthography="modern", br
         if label:
             pool = [g for k in label.split("|") for g in forms.get(k, [])]
             fresh = [g for g in pool if g["id"] != last_used.get(label)] or pool
+            if tone == "coherent" and level[0] is not None:
+                fresh = sorted(fresh, key=lambda g: (abs(ink_tone(g["crop"]) - level[0]), g["id"]))[:max(2, len(fresh) // 3)]
             g = rng.choice(fresh)
+            t = ink_tone(g["crop"])
+            level[0] = t if level[0] is None else 0.7 * level[0] + 0.3 * t
             last_used[label] = g["id"]
             rec.update(glyph=g["id"], source_folio=g["folio"])
             return crop(g["crop"]), g["advance"], g["lsb"], g["baseline"], rec
@@ -305,10 +319,11 @@ def coverage(items, text):
 
 
 def render(text, method="authentic", seed=0, width=600, orthography="modern", background="parchment", breaks="word",
-           spacing="fitted"):
-    items, size, bank = layout(text, method, seed, width, orthography, breaks, spacing=spacing)
+           spacing="fitted", tone="coherent"):
+    items, size, bank = layout(text, method, seed, width, orthography, breaks, spacing=spacing, tone=tone)
     img = paint(items, size, bank, background)
-    rep = dict(text=text, method=method, seed=seed, width=width, breaks=breaks, spacing=spacing if method == "authentic" else "font", orthography=orthography if method == "authentic" else None,
+    rep = dict(text=text, method=method, seed=seed, width=width, breaks=breaks, spacing=spacing if method == "authentic" else "font",
+               tone=tone if method == "authentic" else None, orthography=orthography if method == "authentic" else None,
                bank_source=bank["source"], coverage=coverage(items, text),
                glyphs=[dict(it["rec"], box=it.get("box")) for it in items])
     return img, items, rep

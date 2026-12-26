@@ -23,6 +23,7 @@ def main(argv=None):
     p.add_argument("--width", type=int, default=600, help="text width in source pixels (the written space is about 600)")
     p.add_argument("--breaks", choices=["word", "scribal"], default="word", help="scribal: also break inside words, no hyphen")
     p.add_argument("--spacing", choices=["fitted", "advance"], default="fitted", help="advance: raw labelled widths")
+    p.add_argument("--tone", choices=["coherent", "random"], default="coherent", help="how variants are chosen by ink darkness")
     p.add_argument("--background", choices=["parchment", "transparent"], default="parchment")
     p.add_argument("--out", type=Path, required=True, help="output prefix")
     p = sub.add_parser("examples", help="render the fixed evaluation texts and write the coverage report")
@@ -45,7 +46,7 @@ def main(argv=None):
         text = a.text if a.text is not None else a.file.read_text().strip()
         for m in ("font", "authentic") if a.method == "both" else (a.method,):
             t0 = time.perf_counter()
-            img, items, rep = R.render(text, m, a.seed, a.width, a.orthography, a.background, a.breaks, a.spacing)
+            img, items, rep = R.render(text, m, a.seed, a.width, a.orthography, a.background, a.breaks, a.spacing, a.tone)
             rep["render_seconds"] = round(time.perf_counter() - t0, 4)
             a.out.parent.mkdir(parents=True, exist_ok=True)
             stem = f"{a.out}_{m}" + ("_scribal" if m == "authentic" and a.orthography == "scribal" else "")

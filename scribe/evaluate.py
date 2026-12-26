@@ -65,6 +65,21 @@ def source_gaps(bank):
     return out
 
 
+def tone_steps(bank):
+    """Median ink-tone step between neighbouring letters: on the page, and in composites over 20 seeds."""
+    lum = lambda g: R.ink_tone(g["crop"])
+    gs = [g for g in bank["glyphs"] if g["quality"] != "R"]
+    page = [abs(lum(p) - lum(q)) for p, q in zip(gs, gs[1:]) if p["line"] == q["line"] and abs(q["cut"][0] - p["cut"][1]) <= 1.5]
+    by_id, out = {g["id"]: g for g in gs}, dict(page=summary(page))
+    for tone in ("random", "coherent"):
+        v = []
+        for seed in range(20):
+            ids = [i["rec"].get("glyph") for i in R.layout(TEXTS["paragraph"]["text"], seed=seed, tone=tone)[0]]
+            v += [abs(lum(by_id[a]) - lum(by_id[b])) for a, b in zip(ids, ids[1:]) if a and b]
+        out[tone] = summary(v)
+    return out
+
+
 def summary(v):
     v = sorted(v)
     q = lambda f: round(v[min(len(v) - 1, int(f * len(v)))], 2)
@@ -172,6 +187,8 @@ def examples(out):
             round(max(i["x"] + i["im"].width for i in its if i["rec"]["line"] == k) - min(i["x"] for i in its if i["rec"]["line"] == k))
             for k in range(3)]
     print(rep["heldout_line_width_px"])
+    rep["tone_step"] = tone_steps(bank)
+    print(rep["tone_step"])
     table = alphabet_sheet(out / "alphabet_coverage.png")
     low, up = [c for c in table if len(c) == 1 and c.islower() and c.isascii()], [c for c in table if len(c) == 1 and c.isupper()]
     orig = lambda cs: [c for c in cs if table[c]["status"] == "original"]
