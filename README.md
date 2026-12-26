@@ -27,6 +27,9 @@ authentic method also writes an `_overlay.png` with each glyph boxed by status:
 | fallback | Missaali font (SIL OFL 1.1) |
 | missing | in neither; drawn as an empty box |
 
+`--bank extended` adds letters from other folios of the same manuscript (all of a-z, 11 capitals, colon). The default uses
+fol. 160v only. Whether the hand is the same on those folios has not been checked by a palaeographer.
+
 `--orthography scribal` turns on long s, round r and the substitutions. The default, `modern`, does not.
 The same text, seed and options always give the same pixels.
 

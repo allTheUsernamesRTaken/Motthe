@@ -1,6 +1,14 @@
 {
  "sources": [
   {
+   "folio": "169r",
+   "sha256": "b4b30520dcd0ff7fda9e160b7163160fed1011608449247f1599e3899c2af5a4"
+  },
+  {
+   "folio": "172r",
+   "sha256": "dead05f6f9db2d806385064e423f7740dfdd73104ff707388aa33e96d4e9b176"
+  },
+  {
    "folio": "180r",
    "sha256": "81941aa5d912c825fadc38549794278b1be1252a049c64e1f819772dfe3de163"
   },
@@ -25,7 +33,7 @@
    "sha256": "053dc0afe2960831a275cdabe75a46fb17b5daff1e156573efc9e62b12ccb6d0"
   }
  ],
- "annotation_sha256": "67e09fbc4252f05541328b1d1ac44aa1c914600928db5bed99f201331aaf9aee",
+ "annotation_sha256": "aa18ac127751d82d001108cdfe279986973a88c52381ab6ab4dd1cc3cff5cfb2",
  "glyphs": [
   {
    "id": "ext_0079_01",
@@ -421,7 +429,7 @@
    "id": "ext_0053_01",
    "label": "S",
    "char": "S",
-   "quality": "B",
+   "quality": "R",
    "folio": "182v",
    "line": 0,
    "bbox": [
@@ -438,7 +446,7 @@
    "lsb": 0.0,
    "baseline_page_y": 950.0,
    "baseline": 42.0,
-   "note": "red-touched capital on show-through",
+   "note": "broken up by show-through; replaced by 172r",
    "provenance": "model-assisted",
    "crop": "crops/ext_0053_01.png",
    "crop_sha256": "589ecc4e0911a35ac4af645167fe90f55260562dcdb49ce087c73cdf88ed68ac"
@@ -650,6 +658,292 @@
    "provenance": "model-assisted",
    "crop": "crops/ext_0079_05.png",
    "crop_sha256": "46e511f9d02b98a9948c1ef1f67140ce2f78dc8972a49d1367a2626bd0d0be52"
+  },
+  {
+   "id": "ext_0053_02",
+   "label": "S",
+   "char": "S",
+   "quality": "A",
+   "folio": "172r",
+   "line": 0,
+   "bbox": [
+    230,
+    518,
+    266,
+    558
+   ],
+   "cut": [
+    230.0,
+    266.0
+   ],
+   "advance": 36.0,
+   "lsb": 0.0,
+   "baseline_page_y": 556.0,
+   "baseline": 38.0,
+   "note": "red-touched capital of \"Sanctissime\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0053_02.png",
+   "crop_sha256": "03ccf4c5ef10708eeb3d6bb5eb844621fe1177e83101bbc32be5f966dbc2c4ef"
+  },
+  {
+   "id": "ext_0049_01",
+   "label": "I",
+   "char": "I",
+   "quality": "A",
+   "folio": "172r",
+   "line": 0,
+   "bbox": [
+    532,
+    672,
+    552,
+    720
+   ],
+   "cut": [
+    532.0,
+    551.5
+   ],
+   "advance": 19.5,
+   "lsb": 0.0,
+   "baseline_page_y": 711.0,
+   "baseline": 39.0,
+   "note": "red-touched capital of \"Iustus\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0049_01.png",
+   "crop_sha256": "f5ac1e006070bc5eb4864344d6db6518b3ab3759d0b1a60c1c5d96978a1a6794"
+  },
+  {
+   "id": "ext_0045_01",
+   "label": "E",
+   "char": "E",
+   "quality": "A",
+   "folio": "172r",
+   "line": 0,
+   "bbox": [
+    476,
+    729,
+    503,
+    765
+   ],
+   "cut": [
+    476.0,
+    503.0
+   ],
+   "advance": 27.0,
+   "lsb": 0.0,
+   "baseline_page_y": 765.0,
+   "baseline": 36.0,
+   "note": "red-touched capital of \"Et\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0045_01.png",
+   "crop_sha256": "cf68abd147190c3b0b8830493e27f5d5634e8e2c2931c9daf7008a75acb0ec64"
+  },
+  {
+   "id": "ext_0056_01",
+   "label": "V",
+   "char": "V",
+   "quality": "B",
+   "folio": "172r",
+   "line": 0,
+   "bbox": [
+    232,
+    1156,
+    269,
+    1197
+   ],
+   "cut": [
+    231.0,
+    268.5
+   ],
+   "advance": 37.5,
+   "lsb": 1.0,
+   "baseline_page_y": 1193.0,
+   "baseline": 37.0,
+   "note": "red-touched capital of \"Vox\", bowl touches o",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0056_01.png",
+   "crop_sha256": "6255438d5193fafe437ebedd7558cd8e1b7a57f51ac21126326eb89412183902"
+  },
+  {
+   "id": "ext_0050_01",
+   "label": "P",
+   "char": "P",
+   "quality": "B",
+   "folio": "172r",
+   "line": 0,
+   "bbox": [
+    464,
+    467,
+    499,
+    520
+   ],
+   "cut": [
+    463.5,
+    498.5
+   ],
+   "advance": 35.0,
+   "lsb": 0.5,
+   "baseline_page_y": 506.0,
+   "baseline": 39.0,
+   "note": "red-touched capital of \"Per\", bowl fused with e",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0050_01.png",
+   "crop_sha256": "9f4be396f2638a97b9da91ea0067e6501485a72d496f1b16ddcfc5ce9787f2da"
+  },
+  {
+   "id": "ext_0050_02",
+   "label": "P",
+   "char": "P",
+   "quality": "B",
+   "folio": "172r",
+   "line": 0,
+   "bbox": [
+    664,
+    1093,
+    696,
+    1152
+   ],
+   "cut": [
+    663.5,
+    695.5
+   ],
+   "advance": 32.0,
+   "lsb": 0.5,
+   "baseline_page_y": 1139.0,
+   "baseline": 46.0,
+   "note": "red-touched capital of \"Per\", bowl fused with e",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0050_02.png",
+   "crop_sha256": "69500acf90350450da58e416b1f7515fddded293b61baaef55528ca01b97660c"
+  },
+  {
+   "id": "ext_004f_01",
+   "label": "O",
+   "char": "O",
+   "quality": "A",
+   "folio": "172r",
+   "line": 0,
+   "bbox": [
+    582,
+    788,
+    623,
+    825
+   ],
+   "cut": [
+    581.5,
+    622.5
+   ],
+   "advance": 41.0,
+   "lsb": 0.5,
+   "baseline_page_y": 823.0,
+   "baseline": 35.0,
+   "note": "red-touched capital of \"Oremus\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_004f_01.png",
+   "crop_sha256": "3d73bc08782449cf80c46cbad41c2395767fca6baf8fc840a2de783c9f3a8781"
+  },
+  {
+   "id": "ext_0043_01",
+   "label": "C",
+   "char": "C",
+   "quality": "B",
+   "folio": "169r",
+   "line": 0,
+   "bbox": [
+    787,
+    1114,
+    818,
+    1151
+   ],
+   "cut": [
+    787.0,
+    818.0
+   ],
+   "advance": 31.0,
+   "lsb": 0.0,
+   "baseline_page_y": 1150.0,
+   "baseline": 36.0,
+   "note": "red-touched capital of \"Cui\", on show-through",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0043_01.png",
+   "crop_sha256": "13e54d9a5cb4bcfa964addbed8d756495457d4889113bb3a6e8e2391f46925bc"
+  },
+  {
+   "id": "ext_0067_01",
+   "label": "g",
+   "char": "g",
+   "quality": "B",
+   "folio": "172r",
+   "line": 0,
+   "bbox": [
+    539,
+    419,
+    562,
+    464
+   ],
+   "cut": [
+    539.0,
+    562.0
+   ],
+   "advance": 23.0,
+   "lsb": 0.0,
+   "baseline_page_y": 454.0,
+   "baseline": 35.0,
+   "note": "from \"ignis\"; bar cut from n",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0067_01.png",
+   "crop_sha256": "dbc0857e97cd0ba377767f072866dd2839a82690d712fd90ca7dfe9bad017ab5"
+  },
+  {
+   "id": "ext_0067_02",
+   "label": "g",
+   "char": "g",
+   "quality": "B",
+   "folio": "172r",
+   "line": 0,
+   "bbox": [
+    655,
+    681,
+    675,
+    723
+   ],
+   "cut": [
+    654.5,
+    675.0
+   ],
+   "advance": 20.5,
+   "lsb": 0.5,
+   "baseline_page_y": 711.0,
+   "baseline": 30.0,
+   "note": "from \"germinabit\"; bar cut from e",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0067_02.png",
+   "crop_sha256": "1dbeb1b179230206736f80cd0a067e7b8093606ededb96b0af7bc6ef31581d92"
+  },
+  {
+   "id": "ext_0079_06",
+   "label": "y",
+   "char": "y",
+   "quality": "A",
+   "folio": "172r",
+   "line": 0,
+   "bbox": [
+    344,
+    737,
+    365,
+    771
+   ],
+   "cut": [
+    344.0,
+    365.5
+   ],
+   "advance": 21.5,
+   "lsb": 0.0,
+   "baseline_page_y": 766.0,
+   "baseline": 29.0,
+   "note": "from \"lylium\"; tail ends at a painted frame",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0079_06.png",
+   "crop_sha256": "4b10a971f804ca2ac5a845e5518c5a98bc1e36c6f82ad2e596a0971fd430b664"
   }
  ]
 }

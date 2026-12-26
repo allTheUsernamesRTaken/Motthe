@@ -128,31 +128,37 @@ No human check of labels or transcription, no legibility test with readers, no n
 manuscript fill that gap, without neural synthesis?
 
 **Result.** For lowercase, yes: all 26 letters now have an original crop. The E1 paragraph renders with 100% original
-glyphs. Capitals reach 8 of 26 and punctuation 2 of 12 (full stop and colon). No comma was found.
+glyphs. Capitals reach 11 of 26 and punctuation 2 of 12 (full stop and colon). No comma was found.
 
 | | 160v only (default) | Extended (`--bank extended`) |
 |---|---|---|
 | a-z | 20 of 26 | 26 of 26 |
-| A-Z | 4 of 26 (A O P V) | 8 of 26 (A D L O P S T V) |
-| Sentence, original | 83.6% | 96.4% (E and the comma fall back) |
+| A-Z | 4 of 26 (A O P V) | 11 of 26 (A C D E I L O P S T V) |
+| Sentence, original | 83.6% | 98.2% (only the comma falls back) |
 | Paragraph, original | 95.7% | 100% |
 
-- Pages: 180r, 182v (French prayers), 195v, 196r, 197r, 197v, 198r (litany). They were picked from the catalog text, and
-  each role was recorded in `inputs/roles.json` before the page was opened. 195v supplied nothing.
+- Pages: 180r, 182v (French prayers), 195v, 196r, 197r, 197v, 198r (litany), 169r, 170v, 172r, 173v, 174r (suffrages).
+  They were picked from the catalog text, and each role was recorded in `inputs/roles.json` before the page was opened.
+  195v, 170v, 173v and 174r supplied nothing: heavy show-through, or no new letters.
 - Where letters came from: w "walburgis", z "elizabeth", k "katherina" and "karitas", y "moy", "loy", "dyaboli",
-  v from numerals and "vin", colon after "esto".
-- 24 crops labelled: 13 clean, 10 usable, 1 rejected (an open v that reads as y or p). Model-assisted, not human-verified.
+  v from numerals and "vin", colon after "esto", capitals mostly from 172r.
+- 35 crops labelled: 18 clean, 15 usable, 2 rejected (an open v that reads as y or p, and an S broken up by show-through).
+  Model-assisted, not human-verified.
 - The default bank is still 160v only, so E1 stays reproducible. Every render reports letters per source folio.
 - The shape that looks like w in "wus" is v joined to o ("vous"), so it was not labelled as w.
 
 **Cautions**
 
-- *Same hand?* The letterforms look the same to an AI agent, but these pages are 20 to 40 leaves from 160v and no
+- *Same hand?* The letterforms look the same to an AI agent, but these pages are 9 to 38 leaves from 160v and no
   palaeographer has checked. If the hands differ, the extended bank is a mix of hands.
 - w and z have one crop each, and the top bar of z is faded.
 - j is a long i from the end of numerals (ij) and from "prijes". The scribe had no separate letter j.
 - L looks like I to a modern reader.
 - Show-through is stronger on these pages, so ink extraction uses a higher threshold than on 160v.
 
-**Neural synthesis: not started.** What is left is capitals, the comma and digits. A model would have only a few crops of
-this hand to learn capitals from, so more pages are the better next source. No Slurm job was submitted.
+- The archive server often stalled or returned errors 520 and 525. Downloads were resumed until each size and hash matched.
+
+**Still absent:** B F G H J K M N Q R U W X Y Z, the comma, other punctuation, digits.
+
+**Neural synthesis: not started.** A model would have only a few crops of this hand to learn capitals from, so more pages are
+the better next source. No Slurm job was submitted.

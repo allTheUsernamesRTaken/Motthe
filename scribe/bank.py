@@ -1,5 +1,6 @@
 """Build the glyph bank from the annotation table."""
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -30,6 +31,26 @@ def read_annotations(path=ANN):
                          ytop=int(c[5]) if c[5] else None, ybot=int(c[6]) if c[6] else None,
                          ext=[int(v) for v in c[7].split(":")] if c[7] else None, note=c[8].strip()))
     return rows
+
+
+def _save(rgba, path):
+    """Write next to the target, then swap in, so a reader never sees a missing or half-written crop."""
+    tmp = path.with_suffix(f".{os.getpid()}.tmp")
+    Image.fromarray(rgba, "RGBA").save(tmp, format="PNG")
+    os.replace(tmp, path)
+
+
+def _write(path, data):
+    tmp = path.with_suffix(f".{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
+    os.replace(tmp, path)
+
+
+def _drop_stale(glyphs, extension):
+    keep = {f"{g['id']}.png" for g in glyphs}
+    for f in CROPS.glob("*.png"):
+        if f.name.startswith("ext_") == extension and f.name not in keep:
+            f.unlink(missing_ok=True)
 
 
 def base_label(label):
@@ -103,9 +124,6 @@ def build(verbose=True):
         base[ln] = (slope, float(np.median(p[:, 1] - slope * p[:, 0])))
 
     CROPS.mkdir(parents=True, exist_ok=True)
-    for f in CROPS.glob("*.png"):
-        if not f.name.startswith("ext_"):
-            f.unlink()
     glyphs, count, heights, inks = [], {}, [], []
     for r in rows:
         ys, xs = np.where(r["a"] > 0)
@@ -116,7 +134,7 @@ def build(verbose=True):
         name = f"{'_'.join(f'{ord(ch):04x}' if not ch.isalnum() or ord(ch) > 127 else ch for ch in r['label'])}_{'up_' if r['label'].isupper() else ''}{n:02d}"
         A = r["a"][y0:y1, x0:x1]
         rgba = np.dstack([col[y0:y1, x0:x1] * (A > 0)[..., None], A * 255]).round().astype(np.uint8)
-        Image.fromarray(rgba, "RGBA").save(CROPS / f"{name}.png", optimize=False)
+        _save(rgba, CROPS / f"{name}.png")
         if r["q"] == "A" and r["label"] in ("i", "u", "n", "m"):
             yy = np.where(r["a"] > 0.5)[0]
             heights.append(yy.max() + 1 - yy.min())
@@ -138,7 +156,8 @@ def build(verbose=True):
     out = dict(source=dict(folio=SOURCE_FOLIO, image=entry["image"], sha256=entry["sha256"]),
                annotation_sha256=sha256(ANN), metrics=metrics, glyphs=glyphs)
     BANK.parent.mkdir(exist_ok=True)
-    BANK.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    _write(BANK, out)
+    _drop_stale(glyphs, False)
     if verbose:
         used = [g for g in glyphs if g["quality"] != "R"]
         print(f"{len(glyphs)} labelled, {len(used)} usable, {len({g['label'] for g in used})} distinct forms")
@@ -150,8 +169,6 @@ def build_extension(verbose=True):
     """Glyphs from other folios, kept in a bank of their own. Each window is matted on its own background."""
     glyphs, count, src = [], {}, {}
     CROPS.mkdir(parents=True, exist_ok=True)
-    for f in CROPS.glob("ext_*.png"):
-        f.unlink()
     for ln in EXT_ANN.read_text().splitlines():
         if not ln or ln.startswith("#"):
             continue
@@ -174,14 +191,15 @@ def build_extension(verbose=True):
         n = count[label] = count.get(label, 0) + 1
         name = f"ext_{'_'.join(f'{ord(ch):04x}' for ch in label)}_{n:02d}"
         rgba = np.dstack([col[bx[1]:bx[3], bx[0]:bx[2]] * (A > 0)[..., None], A * 255]).round().astype(np.uint8)
-        Image.fromarray(rgba, "RGBA").save(CROPS / f"{name}.png")
+        _save(rgba, CROPS / f"{name}.png")
         box = [bx[0] + X, bx[1] + Y, bx[2] + X, bx[3] + Y]
         glyphs.append(dict(id=name, label=label, char=label, quality=q, folio=folio, line=0, bbox=box, cut=[x0, x1], advance=x1 - x0,
                            lsb=round(box[0] - x0, 2), baseline_page_y=base, baseline=round(base - box[1], 2), note=c[9].strip(),
                            provenance="model-assisted", crop=f"crops/{name}.png", crop_sha256=sha256(CROPS / f"{name}.png")))
     out = dict(sources=[dict(folio=f, sha256=e["sha256"]) for f, (_, e) in sorted(src.items())],
                annotation_sha256=sha256(EXT_ANN), glyphs=glyphs)
-    EXT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    _write(EXT, out)
+    _drop_stale(glyphs, True)
     if verbose:
         print(f"extension: {len(glyphs)} glyphs from {', '.join(sorted(src))}: {' '.join(sorted(count))}")
     return out
