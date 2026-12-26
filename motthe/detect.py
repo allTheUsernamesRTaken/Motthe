@@ -243,6 +243,17 @@ def _red_touch(red, b, xh):
     return b[2] - b[0] < 1.15 * xh and b[3] - b[1] < 1.4 * xh and w.mean() > 0.22
 
 
+def _blocks_of_lines(col, pitch):
+    """Split a column where the rows are far apart: a catchword or a note at the foot is not part of the text."""
+    col = sorted(col, key=lambda l: l[0][1] + l[1][1])
+    out = [[col[0]]]
+    for a, b in zip(col, col[1:]):
+        if (b[0][1] + b[1][1] - a[0][1] - a[1][1]) / 2 > 2.6 * pitch:
+            out.append([])
+        out[-1].append(b)
+    return out
+
+
 def _straighten(lines):
     """A line much steeper than its neighbours was traced across two rows. Keep the end that has a row to itself."""
     if len(lines) < 4:
@@ -270,6 +281,12 @@ def _first_letter(ink, line, a, xh):
     solid = ndi.binary_opening(np.pad(w, 6), iterations=max(1, round(0.075 * xh)))[6:-6, 6:-6].sum(0) > 0.38 * xh
     hit = np.nonzero(solid)[0]
     return x0 + int(hit[0]) - 0.12 * xh if len(hit) else a
+
+
+def _crowded(dark, x, y0, y1, xh):
+    """Is there artwork right beside the text? Then the region has to stop close to the letters."""
+    w = dark[max(0, int(y0 - xh)):int(y1), max(0, int(x - 1.0 * xh)):max(1, int(x - 0.15 * xh))]
+    return w.size > 0 and w.mean() > 0.035
 
 
 def _whole_letters(ink, box, xh):
@@ -349,6 +366,7 @@ def propose(path, rgb, use_ocr=True):
                 break
         else:
             cols.append([l])
+    cols = [part for c in cols for part in _blocks_of_lines(c, pitch)]
     big = max(len(c) for c in cols)
     cols = [c for c in cols if len(c) >= max(2, 0.2 * big) or len(cols) == 1]
     cols.sort(key=lambda c: np.median([l[0][0] for l in c]))
@@ -496,7 +514,7 @@ def propose(path, rgb, use_ocr=True):
             ly1 = max(l[0][1] for l, _ in g)
             lx0 = float(np.min([l[0][0] for l, k in g if k == "text"] or [left]))
             lx1 = max([l[1][0] for l, _ in g] + [right])
-            box = [lx0 - 0.14 * xh, ly0 - 1.32 * xh, lx1 + 0.45 * xh, ly1 + 0.52 * xh]
+            box = [lx0 - (0.14 if _crowded(paint | mark, lx0, ly0, ly1, xh) else 0.6) * xh, ly0 - 1.32 * xh, lx1 + 0.45 * xh, ly1 + 0.52 * xh]
             written = np.zeros_like(ink)
             for l, k in g:
                 if k == "text":

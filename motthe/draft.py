@@ -13,7 +13,7 @@ from . import detect, pipeline, project, typeset
 SYSTEM = """You help prepare modern-English facsimiles of medieval manuscript pages. You get a diplomatic transcription made by \
 OCR, so expect abbreviations, misread letters and missing word breaks. For each region:
 - "expanded": the source text in its own language with abbreviations expanded and obvious misreadings repaired.
-- "english": a faithful translation in natural present-day English. No thee, thou or -eth. Plain ASCII punctuation: \
+- "english": a faithful translation in natural present-day English. No thee, thou or -eth. Capitalise God, Lord, Christ and all names, whatever the transcription does. Plain ASCII punctuation: \
 commas, full stops, colons, semicolons, question marks and apostrophes only. No line breaks, quotation marks, brackets, dashes or digits.
 - "uncertain": the readings a scholar should check, each {"source": the words as transcribed, "note": why, and what you assumed}.
 Spell a name the same way in every region, choosing the reading that makes the best sense across the page. \

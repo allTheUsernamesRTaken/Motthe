@@ -106,6 +106,17 @@ def _bands(shape, region, k):
     return detect.polygon_mask(shape, polys)
 
 
+def _whole_marks(mark, clear, write, k):
+    """Take along the hairlines and hooks of letters that reach past the band of their line, within the region."""
+    lab, n = ndi.label(mark & write, np.ones((3, 3)))
+    if not n:
+        return clear
+    inside, total = np.bincount(lab[clear], minlength=n + 1), np.bincount(lab.ravel(), minlength=n + 1)
+    mine = inside > 0.5 * total
+    mine[0] = False
+    return clear | (ndi.binary_dilation(mine[lab], np.ones((3, 3)), iterations=max(2, round(3 * k))) & write)
+
+
 def slots(region, write, k):
     """Free stretches of each line where the letter zone is entirely writable."""
     out = []
@@ -159,6 +170,7 @@ def render(pid, page, settings, want_erased=False):
     for r in active:
         write |= areas[r["id"]]
         clear |= areas[r["id"]] & _bands(shape, r, k)
+    clear = _whole_marks(_fields(page["sha256"], rgb, k)[2], clear, write, k)
     key = ("erased", page["sha256"], round(k, 3), hash(clear.tobytes()))
     base, gone = _remember(key, lambda: erase.erase(rgb.astype(np.float32), clear, k), 6)
     if want_erased:
