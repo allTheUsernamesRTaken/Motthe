@@ -172,9 +172,32 @@ def examples():
     return [dict(id=f.parent.name, name=json.loads(f.read_text())["name"]) for f in sorted(EXAMPLES.glob("*/project.json"))]
 
 
+def _download(url, dst, want, tries=12):
+    """Fetch a pinned file. The archive often drops connections, so continue where the last try stopped."""
+    import http.client
+    import urllib.request
+    part = dst.with_suffix(dst.suffix + ".part")
+    for n in range(tries):
+        have = part.stat().st_size if part.exists() else 0
+        req = urllib.request.Request(url, headers={"Range": f"bytes={have}-"} if have else {})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r, open(part, "ab" if r.status == 206 else "wb") as f:
+                while chunk := r.read(16384):
+                    f.write(chunk)
+        except (OSError, http.client.HTTPException):
+            pass
+        if part.exists() and sha256(part) == want:
+            part.replace(dst)
+            return
+        if part.exists() and part.stat().st_size == have and have:  # complete but wrong, or refused: start over
+            part.unlink()
+        time.sleep(min(1 + n, 5))
+    raise ProjectError(f"The scan could not be downloaded from {url}. The archive is often overloaded. Try again later, "
+                       f"or download it yourself and put it in {ROOT / 'data/inputs'}.")
+
+
 def open_example(eid):
     """Copy an example into the projects folder. Scans are not in Git, so fetch them by pinned hash if they are not at hand."""
-    import urllib.request
     src = EXAMPLES / eid / "project.json"
     if not re.fullmatch(r"[A-Za-z0-9._-]+", eid) or not src.exists():
         raise ProjectError("No such example")
@@ -191,18 +214,7 @@ def open_example(eid):
         if local:
             shutil.copyfile(local, t)
         else:
-            for attempt in range(4):
-                try:
-                    with urllib.request.urlopen(pg["url"], timeout=60) as r:
-                        t.write_bytes(r.read())
-                    if sha256(t) == pg["sha256"]:
-                        break
-                except OSError:
-                    pass
-                time.sleep(2 * attempt)
-            if not t.exists() or sha256(t) != pg["sha256"]:
-                t.unlink(missing_ok=True)
-                raise ProjectError(f"Could not download {pg['url']}. The archive is often slow; try again.")
+            _download(pg["url"], t, pg["sha256"])
     p["rev"] = 0
     save(p, eid)
     return eid

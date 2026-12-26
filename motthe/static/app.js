@@ -45,10 +45,10 @@ async function start() {
   $("#app").hidden = true; $("#start").hidden = false; document.title = "Motthe";
   const row = (p, go) => el("li", {}, el("button", { onclick: go }, el("span", {}, p.name), el("small", {}, p.pages != null ? `${p.pages} page${p.pages === 1 ? "" : "s"}` : "")));
   $("#projects").replaceChildren(...(S.info.projects.length ? S.info.projects.map(p => row(p, () => go(p.id))) : [el("li", { class: "hint" }, "Nothing yet.")]));
-  $("#examples").replaceChildren(...S.info.examples.map(p => row(p, async () => { toast("Opening the example. The first time, its scan may have to be downloaded."); await guard(async () => go((await api("/api/example/" + p.id, { method: "POST" })).id)); })));
+  $("#examples").replaceChildren(...S.info.examples.map(p => row(p, async () => { toast("Opening the example. The first time, its scan has to be downloaded, which can take a minute.", 60000); await guard(async () => go((await job("/api/example/" + p.id, {})).id)); })));
 }
 const guard = async f => { try { return await f(); } catch (e) { toast(e.message, 10000); } };
-const go = id => { location.hash = id; };
+const go = id => { $("#toast").hidden = true; location.hash = id; };
 async function openFiles(files, into) {
   files = [...files].filter(f => /\.(jpe?g|png|tiff?|webp|bmp)$/i.test(f.name)).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
   if (!files.length) return toast("No images found. Motthe reads JPEG, PNG, TIFF, WebP and BMP.");

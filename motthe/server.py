@@ -123,7 +123,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/new":
             return self.send(200, dict(id=project.make(data().get("name") or "Untitled")))
         if m := re.fullmatch(r"/api/example/([\w.-]+)", path):
-            return self.send(200, dict(id=project.open_example(m[1])))
+            return self.send(200, dict(job=start_job(lambda: dict(id=project.open_example(m[1])))))
         if m := re.fullmatch(r"/api/job/(\w+)", path):
             return self.send(200, jobs.get(m[1], dict(state="failed", error="Unknown job")))
         if m := re.fullmatch(r"/api/project/([\w.-]+)", path):
