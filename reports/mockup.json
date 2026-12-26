@@ -6,5 +6,31 @@
  "pixels_changed_outside_mask": 0,
  "glyph_pixels_clipped_by_mask": 9,
  "control_160r_unchanged": true,
- "page_png_sha256": "8e368eb5c27b1ad17c141b457845713ad7fe94d19f8491a15e3605eb932610b6"
+ "page_png_sha256": "8e368eb5c27b1ad17c141b457845713ad7fe94d19f8491a15e3605eb932610b6",
+ "bank": "160v",
+ "coverage": {
+  "characters": 141,
+  "by_status": {
+   "original": 127,
+   "ligature": 8,
+   "substitution": 0,
+   "fallback": 6,
+   "missing": 0
+  },
+  "by_source_folio": {
+   "160v": 135
+  },
+  "fraction_original": 0.9574,
+  "fraction_original_or_substitution": 0.9574,
+  "character_types": 24,
+  "character_types_original": 21,
+  "character_type_coverage": 0.875,
+  "not_original": {
+   "fallback": {
+    "y": 2,
+    "T": 1,
+    "w": 3
+   }
+  }
+ }
 }

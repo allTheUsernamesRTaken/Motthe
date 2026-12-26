@@ -169,6 +169,21 @@
    "width": 1275,
    "height": 1800,
    "note": "Extension bank only."
+  },
+  {
+   "manuscript": "Walters Ms. W.211, Book of Hours, Bruges, ca. 1440",
+   "folio": "169r",
+   "image": "000341",
+   "role": "development-extension",
+   "variant": "sap",
+   "path": "data/inputs/W211_000341_sap.jpg",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W211/data/W.211/sap/W211_000341_sap.jpg",
+   "rights": "CC0 (Digital Walters archive statement)",
+   "sha256": "b4b30520dcd0ff7fda9e160b7163160fed1011608449247f1599e3899c2af5a4",
+   "bytes": 762916,
+   "width": 1288,
+   "height": 1800,
+   "note": "Extension bank only."
   }
  ],
  "unused_variants": [

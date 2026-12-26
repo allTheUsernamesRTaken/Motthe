@@ -281,7 +281,12 @@ def compare(out):
 
 # ---------- mockup ----------
 def mockup(out):
-    out = Path(out)
+    for which in ("160v", "extended"):
+        _mockup(Path(out), which)
+
+
+def _mockup(out, which):
+    tag = "" if which == "160v" else "_extended"
     spec = json.loads((ROOT / "annotations" / "160v_mockup_mask.json").read_text())
     rgb, entry = load_input("160v")
     before = {f: sha256(ROOT / load_input(f)[1]["path"]) for f in ("160r",)}
@@ -290,7 +295,7 @@ def mockup(out):
     mask.save(out / "mockup_mask_160v.png")
     M = np.asarray(mask) > 0
     for gap in (7, 6, 5, 4):  # the scribe's own gaps run from 2 to 14 px and shrink on full lines
-        items, size, bank = R.layout(TEXTS["paragraph"]["text"], "authentic", SEED, width=spec["text_width"], breaks="scribal", gap=gap)
+        items, size, bank = R.layout(TEXTS["paragraph"]["text"], "authentic", SEED, width=spec["text_width"], breaks="scribal", gap=gap, bank=which)
         n = max(i["rec"]["line"] for i in items) + 1
         if n <= len(spec["ruling_y"]):
             break
@@ -311,15 +316,16 @@ def mockup(out):
     page = np.where(M[..., None], page, rgb).round().astype(np.uint8)
     assert np.array_equal(page[~M], rgb.astype(np.uint8)[~M]), "pixels changed outside the mask"
     im = Image.fromarray(page)
-    im.save(out / "mockup_160v_page.png")
+    im.save(out / f"mockup_160v_page{tag}.png")
     c = im.crop((230, 280, 1130, 1290))
     s = Image.new("RGB", (c.width, c.height + 30), "white")
     s.paste(c, (0, 30))
     ImageDraw.Draw(s).text((6, 7), "MOCKUP: the English lines below \"Amen\" are a modern digital composite, not part of W.211.", fill=(160, 0, 0), font=F(16))
-    s.save(out / "mockup_160v_region.png")
+    s.save(out / f"mockup_160v_region{tag}.png")
     ctrl = sha256(ROOT / load_input("160r")[1]["path"]) == before["160r"]
     info = dict(lines=n, word_gap_px=gap, line_breaks="inside words without hyphen, as on fol. 160v", pixels_changed=int((page != rgb.astype(np.uint8)).any(-1).sum()), pixels_changed_outside_mask=0,
-                glyph_pixels_clipped_by_mask=clipped, control_160r_unchanged=ctrl, page_png_sha256=sha256(out / "mockup_160v_page.png"))
+                glyph_pixels_clipped_by_mask=clipped, control_160r_unchanged=ctrl, page_png_sha256=sha256(out / f"mockup_160v_page{tag}.png"),
+                bank=which, coverage=R.coverage(items, TEXTS["paragraph"]["text"]))
     REPORT.mkdir(exist_ok=True)
-    (REPORT / "mockup.json").write_text(json.dumps(info, indent=1) + "\n")
+    (REPORT / f"mockup{tag}.json").write_text(json.dumps(info, indent=1) + "\n")
     print(info, "max change before mask:", outside)

@@ -16,7 +16,12 @@
    "196r": "development-extension",
    "197r": "development-extension",
    "197v": "development-extension",
-   "198r": "development-extension"
+   "198r": "development-extension",
+   "169r": "development-extension",
+   "170v": "development-extension",
+   "172r": "development-extension",
+   "173v": "development-extension",
+   "174r": "development-extension"
   },
   "note": "Chosen from the catalog text only: 180r and 182v are French prayers (v, y, z likely), 195v-197r is the litany (Kyrie, many capitals). Glyphs go to a separate extension bank. 160v-only results stay unchanged.",
   "added": {
@@ -26,6 +31,17 @@
     "198r"
    ],
    "why": "the litany continues with Walburga and Elizabeth (catalog): w and z. Role set before opening."
+  },
+  "added_2": {
+   "at": "2026-12-26T05:47:59-05:00",
+   "folios": [
+    "169r",
+    "170v",
+    "172r",
+    "173v",
+    "174r"
+   ],
+   "why": "suffrages: short prayers with many sentence capitals (catalog). Role set before opening."
   }
  }
 }

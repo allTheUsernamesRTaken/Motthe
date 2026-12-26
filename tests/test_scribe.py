@@ -23,6 +23,21 @@ def test_inputs_are_pinned_and_heldout_pages_are_not_in_the_bank():
     assert roles["161r"] == "held-out" and roles["160r"] == "protection-control"
 
 
+def test_extension_uses_only_development_folios():
+    m = {e["folio"]: e["role"] for e in json.loads(MANIFEST.read_text())["inputs"]}
+    ext = json.loads(B.EXT.read_text())["glyphs"]
+    assert ext and all(m[g["folio"]] == "development-extension" for g in ext)
+    assert not {g["folio"] for g in ext} & {"160r", "161r", "162v"}
+
+
+def test_extended_bank_covers_all_lowercase_and_default_does_not_use_it():
+    abc = "abcdefghijklmnopqrstuvwxyz"
+    assert R.render(abc, bank="extended")[2]["coverage"]["fraction_original"] == 1
+    base = R.render(abc)[2]
+    assert set(base["coverage"]["not_original"]["fallback"]) == set("jkvwyz")
+    assert set(base["coverage"]["by_source_folio"]) == {"160v"}
+
+
 def test_bank_rebuild_is_identical():
     old = B.BANK.read_text()
     B.build(verbose=False)
@@ -90,8 +105,9 @@ def test_mockup_leaves_everything_outside_the_mask_untouched(tmp_path):
     before = sha256(ROOT / "data/inputs/W211_000323_sap.jpg")
     mockup(tmp_path)
     src = load_input("160v")[0].astype(np.uint8)
-    page = np.asarray(Image.open(tmp_path / "mockup_160v_page.png"))
     mask = np.asarray(Image.open(tmp_path / "mockup_mask_160v.png")) > 0
     assert mask.shape == src.shape[:2]
-    assert np.array_equal(page[~mask], src[~mask]) and (page[mask] != src[mask]).any()
+    for f in ("mockup_160v_page.png", "mockup_160v_page_extended.png"):
+        page = np.asarray(Image.open(tmp_path / f))
+        assert np.array_equal(page[~mask], src[~mask]) and (page[mask] != src[mask]).any()
     assert sha256(ROOT / "data/inputs/W211_000323_sap.jpg") == before

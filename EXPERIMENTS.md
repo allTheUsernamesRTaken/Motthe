@@ -58,24 +58,37 @@ Gap = smallest white space between neighbouring letters in the minim zone, in so
 | | Median | 5th to 95th percentile | Pairs outside the page's 5-95% range |
 |---|---|---|---|
 | Fol. 160v itself (113 pairs) | 0 | -1 to 4 | |
-| Paragraph, raw labelled widths | 1.5 | 0 to 4.5 | 11 of 206 (all three texts) |
-| Paragraph, fitted (default) | 1.0 | 0 to 1 | 0 of 411 (all three texts, both letter choices) |
+| Paragraph, raw labelled widths | 1.5 | 0 to 4 | 9 of 206 (all three texts) |
+| Paragraph, fitted (default) | 1.0 | 0 to 1 | 0 of 617 (all three texts, all fitted versions) |
 
 Fitted spacing is more uniform than the scribe's own. Baseline scatter of the crops is -2 to +2.3 px (5th to 95th
 percentile), kept as it is on the page.
 
-Width of three held-out lines, set in the same words:
+Width of three held-out lines, set in the same words. Composites: median over 20 seeds, range in brackets.
 
 | | Line 6 | Line 8 | Line 9 |
 |---|---|---|---|
 | Original, fol. 162v (read by eye, about 3 px either way) | 610 | 621 | 601 |
-| Original glyphs, modern letter choice | 605 | 616 | 598 |
-| Original glyphs, scribal letter choice | 580 | 594 | 613 |
+| Original glyphs, modern letter choice | 610 (592-620) | 601 (590-623) | 607 (596-618) |
+| Original glyphs, scribal letter choice | 586 (566-599) | 603 (589-620) | 593 (579-610) |
 | Missaali font | 662 | 626 | 627 |
+
+### Ink tone
+
+Difference in median ink luminance between neighbouring letters, 0-255 scale. Composites: the paragraph over 20 seeds.
+
+| | Median | 95th percentile |
+|---|---|---|
+| Fol. 160v itself | 2.6 | 8.8 |
+| Random variant choice | 5.0 | 15.3 |
+| Tone-coherent choice (default) | 2.3 | 8.9 |
+
+Only the choice of crop changes. The pixels of a crop are never recoloured.
 
 ### Time
 
-Bank build 5 s. Median render, warm: sentence 6.5 ms, paragraph 12.7 ms. A cold CLI call takes about 0.6 s. CPU only, libraries capped at 2 threads.
+Bank build about 5 s. Median render, warm: about 10 ms for the sentence, 17 ms for the paragraph. A cold CLI call takes about
+0.6 s. Laptop CPU (i7-14700HX), libraries capped at 2 threads.
 
 ### Qualitative observations
 
@@ -84,9 +97,9 @@ All of these are one AI agent's visual judgment, not a reader study.
 - **Legibility.** The English is readable at 2x, with effort. i has no dot, so i, n, m and u differ only in the number of
   strokes: "beings" can read as "bemgs". The scribe's b can look like v ("born" as "vorn"), and l like u ("All" as "Au").
   Scribal letter choice is harder still, because w becomes uu.
-- **Continuity.** Shape, scale, line pitch and texture match the held-out lines closely. Three things give the composite
-  away: ink darkness jumps from letter to letter, some edges are ragged, and t is cut short where its bar joined the
-  next letter.
+- **Continuity.** Shape, scale, line pitch and texture match the held-out lines closely. Two things give the composite away:
+  some edges are ragged, and t is cut short where its bar joined the next letter. Jumps in ink darkness were a third,
+  before variants were chosen by tone.
 - **Fallback letters** stand out through flat colour and smooth edges, w and T most of all.
 - **Repeats.** g, h, f, A, P and V have one crop each, so repeats are identical ("brotherhood" has two equal h).
 - **Red dabs.** The page's capitals carry a red stroke; fallback capitals do not.
@@ -105,6 +118,41 @@ mask was set by an AI agent, not by a person.
 - Fixed on the way: the font maps 0 and ( ) to a placeholder box, first miscounted as covered. A first word gap of 9 px
   was 2 px too wide. The paragraph first needed seven lines.
 
-### Not done
+### Not done in E1
 
 No human check of labels or transcription, no legibility test with readers, no neural synthesis.
+
+## E2. Extension bank from other folios (2026-12-26)
+
+**Question.** E1 left j k v w y z, most capitals and the comma to the fallback font. Can real letters from the same
+manuscript fill that gap, without neural synthesis?
+
+**Result.** For lowercase, yes: all 26 letters now have an original crop. The E1 paragraph renders with 100% original
+glyphs. Capitals reach 8 of 26 and punctuation 2 of 12 (full stop and colon). No comma was found.
+
+| | 160v only (default) | Extended (`--bank extended`) |
+|---|---|---|
+| a-z | 20 of 26 | 26 of 26 |
+| A-Z | 4 of 26 (A O P V) | 8 of 26 (A D L O P S T V) |
+| Sentence, original | 83.6% | 96.4% (E and the comma fall back) |
+| Paragraph, original | 95.7% | 100% |
+
+- Pages: 180r, 182v (French prayers), 195v, 196r, 197r, 197v, 198r (litany). They were picked from the catalog text, and
+  each role was recorded in `inputs/roles.json` before the page was opened. 195v supplied nothing.
+- Where letters came from: w "walburgis", z "elizabeth", k "katherina" and "karitas", y "moy", "loy", "dyaboli",
+  v from numerals and "vin", colon after "esto".
+- 24 crops labelled: 13 clean, 10 usable, 1 rejected (an open v that reads as y or p). Model-assisted, not human-verified.
+- The default bank is still 160v only, so E1 stays reproducible. Every render reports letters per source folio.
+- The shape that looks like w in "wus" is v joined to o ("vous"), so it was not labelled as w.
+
+**Cautions**
+
+- *Same hand?* The letterforms look the same to an AI agent, but these pages are 20 to 40 leaves from 160v and no
+  palaeographer has checked. If the hands differ, the extended bank is a mix of hands.
+- w and z have one crop each, and the top bar of z is faded.
+- j is a long i from the end of numerals (ij) and from "prijes". The scribe had no separate letter j.
+- L looks like I to a modern reader.
+- Show-through is stronger on these pages, so ink extraction uses a higher threshold than on 160v.
+
+**Neural synthesis: not started.** What is left is capitals, the comma and digits. A model would have only a few crops of
+this hand to learn capitals from, so more pages are the better next source. No Slurm job was submitted.
