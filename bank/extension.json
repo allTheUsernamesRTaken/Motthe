@@ -1,6 +1,14 @@
 {
  "sources": [
   {
+   "folio": "115r",
+   "sha256": "883a56e4134e9202b7cfead912b725907c7985825e9706cdc08f20307cbac106"
+  },
+  {
+   "folio": "119r",
+   "sha256": "8c59fd332638507cf050af03149353b0bc5923deb45b6693b3ecb2b55e078a5c"
+  },
+  {
    "folio": "169r",
    "sha256": "b4b30520dcd0ff7fda9e160b7163160fed1011608449247f1599e3899c2af5a4"
   },
@@ -33,7 +41,7 @@
    "sha256": "053dc0afe2960831a275cdabe75a46fb17b5daff1e156573efc9e62b12ccb6d0"
   }
  ],
- "annotation_sha256": "bb5970821235d230e153ce60c6e54b7dd919095903cbac33495c33fce0c528f7",
+ "annotation_sha256": "c13a1ba0211e89261b32b83c9533550dc36270503298382cd0b28c12c549f64f",
  "glyphs": [
   {
    "id": "ext_0079_01",
@@ -1100,6 +1108,84 @@
    "provenance": "model-assisted",
    "crop": "crops/ext_0079_07.png",
    "crop_sha256": "242573c3eb60653843fd272fa37a7e6e0d8eeece872229983adc6234bcaa435a"
+  },
+  {
+   "id": "ext_0047_01",
+   "label": "G",
+   "char": "G",
+   "quality": "B",
+   "folio": "119r",
+   "line": 0,
+   "bbox": [
+    253,
+    369,
+    292,
+    410
+   ],
+   "cut": [
+    253.0,
+    291.5
+   ],
+   "advance": 38.5,
+   "lsb": 0.0,
+   "baseline_page_y": 406.0,
+   "baseline": 37.0,
+   "note": "red-touched capital of \"Genuisti\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0047_01.png",
+   "crop_sha256": "dbbb1f3bb8291f52bfbe1e09af3c826ef61ae83e7359d51006448f4774cf5331"
+  },
+  {
+   "id": "ext_0047_02",
+   "label": "G",
+   "char": "G",
+   "quality": "B",
+   "folio": "119r",
+   "line": 0,
+   "bbox": [
+    807,
+    486,
+    838,
+    523
+   ],
+   "cut": [
+    806.5,
+    838.0
+   ],
+   "advance": 31.5,
+   "lsb": 0.5,
+   "baseline_page_y": 522.0,
+   "baseline": 36.0,
+   "note": "red-touched capital of \"Genuisti\", second time",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0047_02.png",
+   "crop_sha256": "594e6e23d8b09a3eaf3cdec2445e21f5d4c2b1ce7b3ec644daa7267e225434f1"
+  },
+  {
+   "id": "ext_0042_01",
+   "label": "B",
+   "char": "B",
+   "quality": "B",
+   "folio": "115r",
+   "line": 0,
+   "bbox": [
+    644,
+    578,
+    680,
+    621
+   ],
+   "cut": [
+    644.0,
+    680.0
+   ],
+   "advance": 36.0,
+   "lsb": 0.0,
+   "baseline_page_y": 618.0,
+   "baseline": 40.0,
+   "note": "red-touched capital of \"Benedicta\"; reads as A today",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0042_01.png",
+   "crop_sha256": "c1a9e60d443d21755d2f2405e096705e722737b96eb798cf5413b30077989d92"
   }
  ]
 }

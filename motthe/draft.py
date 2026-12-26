@@ -44,7 +44,7 @@ def _claude(prompt, model="sonnet", system=None):
     env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE")}
     with tempfile.TemporaryDirectory() as d:
         r = subprocess.run(["claude", "-p", "--model", model, "--tools", "", "--no-session-persistence", "--strict-mcp-config", "--setting-sources", "",
-                            "--system-prompt", system or SYSTEM, "--output-format", "json"], input=prompt, capture_output=True, text=True, timeout=240, cwd=d, env=env)
+                            "--system-prompt", system or SYSTEM, "--output-format", "json", "--effort", "low"], input=prompt, capture_output=True, text=True, timeout=240, cwd=d, env=env)
     try:
         j = json.loads(r.stdout)
     except ValueError:

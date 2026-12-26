@@ -21,7 +21,9 @@
    "170v": "development-extension",
    "172r": "development-extension",
    "173v": "development-extension",
-   "174r": "development-extension"
+   "174r": "development-extension",
+   "119r": "development-extension",
+   "115r": "development-extension"
   },
   "note": "Chosen from the catalog text only: 180r and 182v are French prayers (v, y, z likely), 195v-197r is the litany (Kyrie, many capitals). Glyphs go to a separate extension bank. 160v-only results stay unchanged.",
   "added": {
@@ -42,6 +44,14 @@
     "174r"
    ],
    "why": "suffrages: short prayers with many sentence capitals (catalog). Role set before opening."
+  },
+  "added_3": {
+   "at": "2026-12-26T06:47:28-05:00",
+   "folios": [
+    "119r",
+    "115r"
+   ],
+   "why": "Chosen after viewing six more pages (113r, 115r, 119r, 187r, 189r, 206r) for missing capitals: G and B."
   }
  }
 }

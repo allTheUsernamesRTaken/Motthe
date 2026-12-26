@@ -87,6 +87,29 @@ def _profile(mark, line, up, down):
     return np.array(out)
 
 
+def _distinct(lines):
+    """Drop lines that run through another one: the reader sometimes reports a slanted second copy."""
+    if len(lines) < 3:
+        return lines
+    slope = [(l[1][1] - l[0][1]) / max(1, l[1][0] - l[0][0]) for l in lines]
+    usual = float(np.median(slope))
+    ys = np.sort([(l[0][1] + l[1][1]) / 2 for l in lines])
+    d = np.diff(ys)
+    pitch = float(np.median(d[d > 12])) if (d > 12).any() else 40.0
+    order = sorted(range(len(lines)), key=lambda i: (abs(slope[i] - usual) > 0.025, -(lines[i][1][0] - lines[i][0][0])))
+    keep = []
+    for i in order:
+        l = lines[i]
+        for j in keep:
+            m = lines[j]
+            a, b = max(l[0][0], m[0][0]), min(l[1][0], m[1][0])
+            if b - a > 0.3 * min(l[1][0] - l[0][0], m[1][0] - m[0][0]) and min(abs(_at(l, a) - _at(m, a)), abs(_at(l, b) - _at(m, b))) < 0.45 * pitch:
+                break
+        else:
+            keep.append(i)
+    return [lines[i] for i in sorted(keep, key=lambda i: lines[i][0][1])]
+
+
 def _refine(mark, line, guess):
     """Move the line onto the feet of the letters and measure the height of the letter body."""
     up, down = int(1.9 * guess), int(0.8 * guess)
@@ -134,13 +157,19 @@ def _nearest_rule(strength, y, reach):
 
 
 # ---------- painted areas ----------
-def painted(rgb, bg, drop, text_mark, xh):
-    """Colour that is neither parchment nor text ink: gold, blue, green, red."""
+def _off(rgb, bg, drop, text_mark, parts=False):
+    """How far each pixel's colour is from the line between parchment and text ink."""
     d = bg - rgb
     v = np.median(d[text_mark], 0) if text_mark.any() else np.array([65.0, 75, 80])
     u = v / max(1e-6, np.linalg.norm(v))
     along = d @ u
     off = np.linalg.norm(d - along[..., None] * u, axis=-1)
+    return (off, along, d) if parts else off
+
+
+def painted(rgb, bg, drop, text_mark, xh):
+    """Colour that is neither parchment nor text ink: gold, blue, green, red."""
+    off, along, d = _off(rgb, bg, drop, text_mark, True)
     k = xh / XH
     strong = ndi.binary_opening(ndi.gaussian_filter(off, 0.8 * k) > 27, iterations=max(1, round(k)))
     # pale gold and fine blue pen-work: weaker colour, but spread over an area larger than a letter stroke
@@ -152,6 +181,83 @@ def painted(rgb, bg, drop, text_mark, xh):
 
 def _box(x0, y0, x1, y1):
     return [[int(x0), int(y0)], [int(x1), int(y0)], [int(x1), int(y1)], [int(x0), int(y1)]]
+
+
+def _blocks(rgb, off, ink_drop, xh):
+    """Solid painted shapes: initials, line fillers, miniatures. Returns a mask on a smaller copy and its scale.
+
+    Pen strokes are too thin to survive the opening, whatever their colour, so writing and flourishes drop out even where
+    they touch the paint. Darkness is judged against the parchment of the wider area: next to a large painted shape the
+    usual local estimate would take the paint itself for parchment.
+    """
+    f = max(1, round(xh / 11))
+    lum = X._shrink(rgb.astype(np.float32), f) @ X.W.astype(np.float32)
+    col = X._shrink(off.astype(np.float32), f)
+    wide = ndi.gaussian_filter(ndi.percentile_filter(lum[::4, ::4], 80, size=int(6 * xh / f / 4) | 1), 3)
+    wide = X._grow(wide, lum.shape, 4)
+    dark = (wide - lum > 0.42 * ink_drop) | (col > 24)
+    k = xh / f  # letter height on the small copy
+    r = 0.165 * k  # half the thickness a shape needs; pen strokes are about a quarter of the letter height across
+    y, x = np.ogrid[-int(r + 1):int(r + 1) + 1, -int(r + 1):int(r + 1) + 1]
+    disc = x * x + y * y <= r * r + 0.5
+    core = ndi.binary_opening(dark, disc)
+    lab, n = ndi.label(core)
+    if n:  # thick spots in writing have the colour of the ink
+        ids = np.arange(1, n + 1)
+        ok = (ndi.mean(col > 16, lab, ids) > 0.35) & (ndi.mean(col > 25, lab, ids) > 0.22) & (ndi.sum_labels(core, lab, ids) > 0.08 * k * k)
+        core = np.r_[False, ok][lab]
+    return core, f, col > 20
+
+
+def _boxes_in(blocks, x0, y0, x1, y1, xh):
+    """Boxes of the painted shapes inside a text column. Clipping first keeps a border that frames the text from boxing it."""
+    m, f, colour = blocks
+    X0, Y0 = max(0, int(x0 / f)), max(0, int(y0 / f))
+    w = m[Y0:int(y1 / f) + 1, X0:int(x1 / f) + 1]
+    tint = colour[Y0:int(y1 / f) + 1, X0:int(x1 / f) + 1]
+    lab, _ = ndi.label(ndi.binary_dilation(w, iterations=1))
+    out = []
+    for i, o in enumerate(ndi.find_objects(lab), 1):
+        c = (lab[o] == i) & w[o]
+        rows, cols = c.sum(1), c.sum(0)  # trim bits of neighbouring letters hanging on the shape
+        c[rows < 0.3 * rows.max()] = False
+        c[:, cols < 0.3 * cols.max()] = False
+        t = c & tint[o]  # and letters standing right against it, which have the colour of ink
+        rows, cols = np.nonzero(t.sum(1) > 0.12 * t.sum(1).max())[0], np.nonzero(t.sum(0) > 0.12 * t.sum(0).max())[0]
+        if len(rows) and len(cols):
+            c[:rows[0]] = c[rows[-1] + 1:] = False
+            c[:, :cols[0]] = c[:, cols[-1] + 1:] = False
+        yy, xx = np.nonzero(c)
+        if not len(yy):
+            continue
+        bx = [f * (X0 + o[1].start + int(xx.min())), f * (Y0 + o[0].start + int(yy.min())),
+              f * (X0 + o[1].start + int(xx.max()) + 1), f * (Y0 + o[0].start + int(yy.max()) + 1)]
+        if len(yy) * f * f > 0.3 * xh * xh and bx[2] - bx[0] > 0.55 * xh and bx[3] - bx[1] > 0.45 * xh and bx[0] < x1 - 0.6 * xh:
+            out.append(bx)
+    return out
+
+
+def _red_touch(red, b, xh):
+    """A capital of ordinary size with a red stroke belongs to the writing."""
+    w = red[b[1]:b[3], b[0]:b[2]]
+    return b[2] - b[0] < 1.15 * xh and b[3] - b[1] < 1.4 * xh and w.mean() > 0.22
+
+
+def _straighten(lines):
+    """A line much steeper than its neighbours was traced across two rows. Keep the end that has a row to itself."""
+    if len(lines) < 4:
+        return lines
+    slope = [(l[1][1] - l[0][1]) / max(1, l[1][0] - l[0][0]) for l in lines]
+    usual = float(np.median(slope))
+    out = []
+    for i, l in enumerate(lines):
+        if abs(slope[i] - usual) > 0.03:
+            others = [m for j, m in enumerate(lines) if j != i and abs(slope[j] - usual) <= 0.03]
+            free = [min((abs(float(_at(m, e[0])) - e[1]) for m in others), default=0) for e in l]
+            e = l[int(np.argmax(free))]
+            l = [[l[0][0], e[1] + usual * (l[0][0] - e[0])], [l[1][0], e[1] + usual * (l[1][0] - e[0])]]
+        out.append(l)
+    return out
 
 
 def _first_letter(ink, line, a, xh):
@@ -184,7 +290,7 @@ def _whole_letters(ink, box, xh):
                 if side == 0:
                     x0 = max(min(x0, X0 + int(xs.min()) - 2), int(box[0] - 0.12 * xh))
                 else:
-                    x1 = max(x1, X0 + int(xs.max()) + 4)
+                    x1 = min(max(x1, X0 + int(xs.max()) + 4), int(box[2] + 0.5 * xh))
     # marks standing just outside, such as an abbreviation sign or the flag of a last r
     return [x0, y0, x1, y1]
 
@@ -211,7 +317,7 @@ def propose(path, rgb, use_ocr=True):
             finder = "built-in"
     if finder == "built-in":
         raw = lines_plain(rgb)
-    raw = [l for l in raw if l[1][0] - l[0][0] > 25]
+    raw = _distinct(_straighten([l for l in raw if l[1][0] - l[0][0] > 25]))
     if not raw:
         return dict(letter_height=None, regions=[], protected=[], notes=notes + ["No text lines found. The page stays untouched until you draw a region."],
                     finder=finder)
@@ -231,6 +337,7 @@ def propose(path, rgb, use_ocr=True):
     closed = ndi.binary_closing(paint | (red & mark), iterations=max(2, round(0.12 * xh)))
     lab, n = ndi.label(closed, np.ones((3, 3)))
     objs = ndi.find_objects(lab)
+    blocks = _blocks(rgb, _off(rgb, bg, drop, mark & bands), float(np.median(drop[mark & bands])) if (mark & bands).any() else 60.0, xh)
 
     # columns: lines whose horizontal extents overlap
     cols = []
@@ -254,7 +361,9 @@ def propose(path, rgb, use_ocr=True):
         right = float(np.percentile([l[1][0] for l in c], 88))
         top, bot = c[0][0][1] - 1.35 * xh, c[-1][0][1] + 0.6 * xh
         x0, x1 = left - 0.35 * xh, right + 0.5 * xh
-        found = []
+        found = [dict(kind="initial", box=b) for b in _boxes_in(blocks, left - 0.12 * xh, top - 0.4 * xh, right + 0.15 * xh, bot + 0.3 * xh, xh)
+                 if not _red_touch(red & mark, b, xh)]
+        nblocks = len(found)
         for i, o in enumerate(objs, 1):
             oy0, oy1, ox0, ox1 = o[0].start, o[0].stop, o[1].start, o[1].stop
             if ox1 < x0 or ox0 > x1 or oy1 < top or oy0 > bot:
@@ -264,6 +373,9 @@ def propose(path, rgb, use_ocr=True):
             cy0, cx0 = max(0, int(top - xh) - oy0), max(0, int(x0) - ox0)
             sub = m[cy0:max(0, int(bot + xh) - oy0), cx0:max(0, int(x1) - ox0)]
             solid = ndi.binary_opening(sub, iterations=max(1, round(0.11 * xh)))
+            body = ndi.binary_opening(sub & ~red[o][cy0:cy0 + sub.shape[0], cx0:cx0 + sub.shape[1]], iterations=max(1, round(0.07 * xh)))
+            if body.sum() > 0.5 * xh * xh and body.sum() < 0.8 * solid.sum():  # a blue or gold letter inside red pen-work
+                solid = body
             if solid.sum() > 0.10 * xh * xh:
                 parts, np_ = ndi.label(ndi.binary_dilation(solid, iterations=max(1, round(0.12 * xh))))
                 size = ndi.sum_labels(solid, parts, np.arange(1, np_ + 1))
@@ -279,6 +391,8 @@ def propose(path, rgb, use_ocr=True):
             kind = "rubric" if isred and h < 1.9 * xh else "initial" if h > 1.3 * xh or w > 1.3 * xh else "mark"
             if kind == "mark" and not isred:
                 continue
+            if any(min(bx[2], b["box"][2]) > max(bx[0], b["box"][0]) and min(bx[3], b["box"][3]) > max(bx[1], b["box"][1]) for b in found[:nblocks]):
+                continue  # already covered by a painted block; what sticks out is pen-work and is kept with it
             found.append(dict(box=bx, kind="rubric" if kind == "mark" else kind))
         # join the words of one rubric line
         found.sort(key=lambda f: (f["kind"], round((f["box"][1] + f["box"][3]) / 2 / pitch), f["box"][0]))
@@ -323,7 +437,7 @@ def propose(path, rgb, use_ocr=True):
         fin, even = [], []
 
         def beside(bx, y):  # does the box stand in the letter zone of this line
-            return min(bx[3], y) - max(bx[1], y - 0.9 * xh) > 0.3 * xh
+            return min(bx[3], y) - max(bx[1], y - 0.9 * xh) > 0.42 * xh
         for i, l in enumerate(c):
             y = (l[0][1] + l[1][1]) / 2
             a, b = min(l[0][0], left), max(l[1][0], right)

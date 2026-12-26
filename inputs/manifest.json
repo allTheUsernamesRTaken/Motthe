@@ -244,6 +244,36 @@
    "width": 1275,
    "height": 1800,
    "note": "Extension bank only."
+  },
+  {
+   "manuscript": "Walters Ms. W.211, Book of Hours, Bruges, ca. 1440",
+   "folio": "119r",
+   "image": "000241",
+   "role": "development-extension",
+   "variant": "sap",
+   "path": "data/more/W211_000241_sap.jpg",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W211/data/W.211/sap/W211_000241_sap.jpg",
+   "rights": "CC0 (Digital Walters archive statement)",
+   "sha256": "8c59fd332638507cf050af03149353b0bc5923deb45b6693b3ecb2b55e078a5c",
+   "bytes": 788618,
+   "width": 1267,
+   "height": 1800,
+   "note": "Extension bank only."
+  },
+  {
+   "manuscript": "Walters Ms. W.211, Book of Hours, Bruges, ca. 1440",
+   "folio": "115r",
+   "image": "000233",
+   "role": "development-extension",
+   "variant": "sap",
+   "path": "data/more/W211_000233_sap.jpg",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W211/data/W.211/sap/W211_000233_sap.jpg",
+   "rights": "CC0 (Digital Walters archive statement)",
+   "sha256": "883a56e4134e9202b7cfead912b725907c7985825e9706cdc08f20307cbac106",
+   "bytes": 693568,
+   "width": 1276,
+   "height": 1800,
+   "note": "Extension bank only."
   }
  ],
  "unused_variants": [

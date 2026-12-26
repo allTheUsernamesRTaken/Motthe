@@ -95,12 +95,14 @@ def _reaching_in(mark, paint, k, taken):
 
 
 def _bands(shape, region, k):
-    """Around written lines only: blank ruled lines have nothing to erase, and show-through there should stay."""
+    """Around the written lines, and only as far as each line reaches. Whatever stands beside a line is not its writing:
+    a border, an initial, a line filler. Blank ruled lines have nothing to erase, and show-through there should stay."""
     polys = []
     for l in region["lines"]:
         if l["kind"] == "text":
             up, dn = 1.5 * k * XH, 0.95 * k * XH
-            polys.append([[-9, l["y0"] - up], [shape[1] + 9, l["y1"] - up], [shape[1] + 9, l["y1"] + dn], [-9, l["y0"] + dn]])
+            a, b = l["x0"] - 0.3 * k * XH, l["x1"] + 0.55 * k * XH
+            polys.append([[a, l["y0"] - up], [b, l["y1"] - up], [b, l["y1"] + dn], [a, l["y0"] + dn]])
     return detect.polygon_mask(shape, polys)
 
 
@@ -217,10 +219,13 @@ def render(pid, page, settings, want_erased=False):
     ids = ids[ids > 0]
     if len(ids):
         inside = ndi.sum_labels(mark & clear, lab, ids)
-        outside = ndi.sum_labels(mark & ~clear & ~prot, lab, ids)
-        strong = ndi.maximum(drop, lab, ids)
+        left = mark & ~clear & ~prot
+        outside = ndi.sum_labels(left, lab, ids)
+        # as dark as the writing; smudges and show-through at the edge are not worth a warning
+        strong = ndi.median(np.where(left, drop, np.nan), np.where(left, lab, 0), ids)
+        usual = np.median(drop[mark & clear])
         for i, a, b, s in zip(ids, inside, outside, strong):
-            if 12 * k * k < b < 1.5 * a and s > 2.5 * thr:
+            if 20 * k * k < b < 1.5 * a and s > 0.6 * usual:
                 ys, xs = np.nonzero((lab == i) & ~clear & ~prot)
                 report["issues"].append(dict(region=None, kind="stub", level="warn", text="A stroke of the original writing runs past the region edge and is left there",
                                              box=[int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]))

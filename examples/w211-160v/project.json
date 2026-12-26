@@ -23,7 +23,7 @@
    "letter_height": 36.2,
    "regions": [
     {
-     "id": "r3d878203",
+     "id": "r76274f7a",
      "polygon": [
       [
        421,
@@ -53,7 +53,7 @@
        "y0": 359.0,
        "x1": 1060,
        "y1": 359.0,
-       "id": "la5d832d7",
+       "id": "l4691e48e",
        "source": "ut qui uitiorū pondere premimur"
       },
       {
@@ -62,7 +62,7 @@
        "y0": 415.0,
        "x1": 1060,
        "y1": 410.9,
-       "id": "lea40921a",
+       "id": "la381d986",
        "source": "beatitudinis tue gloria subleuemꝰ"
       },
       {
@@ -71,7 +71,7 @@
        "y0": 470.1,
        "x1": 1060,
        "y1": 466.0,
-       "id": "l8201a746",
+       "id": "l1d58bd72",
        "source": "⁊ te duce eterna premia cōseqͣmur."
       },
       {
@@ -80,7 +80,7 @@
        "y0": 518.5,
        "x1": 1065,
        "y1": 523.0,
-       "id": "l15409ebd",
+       "id": "l9f4a83f2",
        "source": "Ora pro nobis beate iudoce. Ut"
       },
       {
@@ -89,7 +89,7 @@
        "y0": 573.3,
        "x1": 1060,
        "y1": 572.0,
-       "id": "l1de26cf0",
+       "id": "ldd3e4fa6",
        "source": "digni efficiamꝰ ꝓmissione xͥ. Oremꝰ"
       }
      ],
@@ -109,7 +109,7 @@
      ]
     },
     {
-     "id": "rb991b9e1",
+     "id": "r8a25d25a",
      "polygon": [
       [
        424,
@@ -135,11 +135,11 @@
      "lines": [
       {
        "kind": "text",
-       "x0": 584,
+       "x0": 594,
        "y0": 626.0,
        "x1": 917,
        "y1": 624.6,
-       "id": "la5f0da8d",
+       "id": "l07565a8b",
        "source": "uesumus om̄ps"
       },
       {
@@ -148,7 +148,7 @@
        "y0": 680.8,
        "x1": 1060,
        "y1": 675.8,
-       "id": "l68a0c96e",
+       "id": "l09bb4dd6",
        "source": "deus ut qui celestia ali"
       },
       {
@@ -157,7 +157,7 @@
        "y0": 729.8,
        "x1": 1060,
        "y1": 731.0,
-       "id": "l512760c3",
+       "id": "l77400132",
        "source": "menta ꝑcepimus intercedente be"
       },
       {
@@ -166,7 +166,7 @@
        "y0": 786.0,
        "x1": 1060,
        "y1": 781.9,
-       "id": "l42f2e29b",
+       "id": "ldf0d7ce1",
        "source": "ato iudoco confessore tuo per hec"
       },
       {
@@ -175,7 +175,7 @@
        "y0": 838.0,
        "x1": 1060,
        "y1": 840.0,
-       "id": "l6a05077d",
+       "id": "l5e094041",
        "source": "contra omnia aduersa muniamꝰ."
       },
       {
@@ -184,7 +184,7 @@
        "y0": 895.1,
        "x1": 1060,
        "y1": 893.0,
-       "id": "l7d1b1e04",
+       "id": "l0baca8a1",
        "source": "Per xp̄m dn̄m nostrum. Amē."
       },
       {
@@ -193,7 +193,7 @@
        "y0": 948.2,
        "x1": 1060,
        "y1": 946.1,
-       "id": "l816c1d33",
+       "id": "le7896235",
        "source": ""
       },
       {
@@ -202,7 +202,7 @@
        "y0": 1001.5,
        "x1": 1060,
        "y1": 999.4,
-       "id": "l521854e6",
+       "id": "l1eeead25",
        "source": ""
       },
       {
@@ -211,7 +211,7 @@
        "y0": 1054.8,
        "x1": 1060,
        "y1": 1052.6,
-       "id": "l616f197a",
+       "id": "ld0999e2f",
        "source": ""
       },
       {
@@ -220,7 +220,7 @@
        "y0": 1108.0,
        "x1": 1060,
        "y1": 1105.9,
-       "id": "ld1fb0ceb",
+       "id": "l89a873a7",
        "source": ""
       },
       {
@@ -229,7 +229,7 @@
        "y0": 1161.2,
        "x1": 1060,
        "y1": 1159.1,
-       "id": "lcd4adbb7",
+       "id": "l7cfb8537",
        "source": ""
       },
       {
@@ -238,7 +238,7 @@
        "y0": 1214.5,
        "x1": 1060,
        "y1": 1212.4,
-       "id": "l4d87d420",
+       "id": "la5ccdaa2",
        "source": ""
       }
      ],
@@ -256,29 +256,29 @@
    ],
    "protected": [
     {
-     "id": "k4e52e923",
+     "id": "kc8dc5140",
      "kind": "initial",
      "polygon": [
       [
-       411,
-       573
+       417,
+       576
       ],
       [
-       591,
-       573
+       594,
+       576
       ],
       [
-       591,
+       594,
        690
       ],
       [
-       411,
+       417,
        690
       ]
      ]
     },
     {
-     "id": "k7309e017",
+     "id": "k54e9c715",
      "kind": "rubric",
      "polygon": [
       [
@@ -300,7 +300,7 @@
      ]
     },
     {
-     "id": "k7323c360",
+     "id": "ka09ddf83",
      "kind": "rubric",
      "polygon": [
       [
@@ -328,5 +328,5 @@
    "credit": "Walters Art Museum, Ms. W.211, Book of Hours, Bruges, ca. 1440"
   }
  ],
- "updated": "2026-12-26T06:35:54-0500"
+ "updated": "2026-12-26T06:48:17-0500"
 }
