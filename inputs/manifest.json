@@ -1,0 +1,138 @@
+{
+ "coordinate_system": "top-left origin, pixels of the decoded input at original resolution",
+ "rights_source": "https://download.thedigitalwalters.org/01_ACCESS_WALTERS_MANUSCRIPTS.html",
+ "rights_note": "The archive landing page states CC0. The W.211 description page still carries an older line: CC BY-SA 3.0 Unported. Attribution to the Walters Art Museum is kept so that either reading is met except share-alike; confirm before publishing derivatives.",
+ "catalog": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/html/W211/description.html",
+ "variant_choice": "_sap.jpg pinned: 1800 px tall against ~1510 px for the 300 dpi TIFF, so about 19% more linear resolution on the letters, at the cost of JPEG compression.",
+ "inputs": [
+  {
+   "manuscript": "Walters Ms. W.211, Book of Hours, Bruges, ca. 1440",
+   "folio": "160r",
+   "image": "000323",
+   "role": "protection-control",
+   "variant": "sap",
+   "path": "data/inputs/W211_000323_sap.jpg",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W211/data/W.211/sap/W211_000323_sap.jpg",
+   "rights": "CC0 (Digital Walters archive statement)",
+   "sha256": "363b4e5b253515efad7ae89707ba45b70ea8761313a219362024a3ca5469cfa4",
+   "bytes": 916261,
+   "width": 1299,
+   "height": 1800,
+   "note": "Full-page miniature of St Jodocus with 4 text lines. Never edited, never a glyph source."
+  },
+  {
+   "manuscript": "Walters Ms. W.211, Book of Hours, Bruges, ca. 1440",
+   "folio": "160v",
+   "image": "000324",
+   "role": "development",
+   "variant": "sap",
+   "path": "data/inputs/W211_000324_sap.jpg",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W211/data/W.211/sap/W211_000324_sap.jpg",
+   "rights": "CC0 (Digital Walters archive statement)",
+   "sha256": "7b81e6094fec649ddfd6eb0f848109c75772384a4e131be3cdfd7e0099a7ea40",
+   "bytes": 673720,
+   "width": 1283,
+   "height": 1800,
+   "note": "Only source of glyph crops."
+  },
+  {
+   "manuscript": "Walters Ms. W.211, Book of Hours, Bruges, ca. 1440",
+   "folio": "161r",
+   "image": "000325",
+   "role": "held-out",
+   "variant": "sap",
+   "path": "data/inputs/W211_000325_sap.jpg",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W211/data/W.211/sap/W211_000325_sap.jpg",
+   "rights": "CC0 (Digital Walters archive statement)",
+   "sha256": "495335ce26067b49b3ecf7b796d83c09746bee1c30bc4def88f211e6e894343c",
+   "bytes": 820680,
+   "width": 1306,
+   "height": 1800,
+   "note": "Role as assigned. The page has NO text: blank recto with show-through of the 161v miniature."
+  },
+  {
+   "manuscript": "Walters Ms. W.211, Book of Hours, Bruges, ca. 1440",
+   "folio": "162v",
+   "image": "000328",
+   "role": "held-out-supplementary",
+   "variant": "sap",
+   "path": "data/inputs/W211_000328_sap.jpg",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W211/data/W.211/sap/W211_000328_sap.jpg",
+   "rights": "CC0 (Digital Walters archive statement)",
+   "sha256": "3e8a3a010b36acffae6c48e8f9bfe95dcef2c7146bd7911b3b7915e1a147292c",
+   "bytes": 715739,
+   "width": 1268,
+   "height": 1800,
+   "note": "Added because 161r has no text. Role fixed before the image was opened. Never a glyph source."
+  }
+ ],
+ "unused_variants": [
+  {
+   "manuscript": "Walters Ms. W.211, Book of Hours, Bruges, ca. 1440",
+   "folio": "160r",
+   "image": "000323",
+   "role": "protection-control",
+   "variant": "300",
+   "path": "data/inputs/W211_000323_300.tif",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W211/data/W.211/300/W211_000323_300.tif",
+   "rights": "CC0 (Digital Walters archive statement)",
+   "sha256": "a081262e159982ff362e6765c7f034f1cf39796a1fb8e07c50d56b930aa52fc9",
+   "bytes": 4914006,
+   "width": 1087,
+   "height": 1506,
+   "note": "Full-page miniature of St Jodocus with 4 text lines. Never edited, never a glyph source."
+  },
+  {
+   "manuscript": "Walters Ms. W.211, Book of Hours, Bruges, ca. 1440",
+   "folio": "160v",
+   "image": "000324",
+   "role": "development",
+   "variant": "300",
+   "path": "data/inputs/W211_000324_300.tif",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W211/data/W.211/300/W211_000324_300.tif",
+   "rights": "CC0 (Digital Walters archive statement)",
+   "sha256": "fe37488da2f7739f3e6c5583e1c75c54fede674f17f9752040b20aa1a0821f20",
+   "bytes": 4900522,
+   "width": 1079,
+   "height": 1513,
+   "note": "Only source of glyph crops."
+  },
+  {
+   "manuscript": "Walters Ms. W.211, Book of Hours, Bruges, ca. 1440",
+   "folio": "161r",
+   "image": "000325",
+   "role": "held-out",
+   "variant": "300",
+   "path": "data/inputs/W211_000325_300.tif",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W211/data/W.211/300/W211_000325_300.tif",
+   "rights": "CC0 (Digital Walters archive statement)",
+   "sha256": "2e05151c1de58fd8f1919a5678946479c4781a77480362bb884d3912ad24490f",
+   "bytes": 4952228,
+   "width": 1094,
+   "height": 1508,
+   "note": "Role as assigned. The page has NO text: blank recto with show-through of the 161v miniature."
+  }
+ ],
+ "font": {
+  "name": "Missaali Regular",
+  "author": "Tommi Syrjänen",
+  "license": "SIL OFL 1.1",
+  "basis": "Textura type of Bartholomew Ghotan, Missale Aboense, 1488",
+  "url": "https://mirrors.ctan.org/fonts/missaali.zip",
+  "member": "missaali/Missaali-Regular.otf",
+  "path": "data/fonts/Missaali-Regular.otf",
+  "sha256": "cfad8633e8984c0518b7a61a52b7cb53a6fd96da8ac2cd910fca8d494f8d5a90"
+ },
+ "annotations": [
+  {
+   "path": "annotations/160v_glyphs.tsv",
+   "provenance": "model-assisted",
+   "human_verified": false
+  },
+  {
+   "path": "annotations/160v_wordgaps.json",
+   "provenance": "model-assisted",
+   "human_verified": false
+  }
+ ]
+}

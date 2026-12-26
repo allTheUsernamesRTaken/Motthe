@@ -1,0 +1,41 @@
+{
+ "sentence": {
+  "text": "Every evening the keeper lit a small lamp by the river, and waited.",
+  "origin": "written for this test; includes letters the bank lacks on purpose"
+ },
+ "paragraph": {
+  "text": "All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.",
+  "origin": "Universal Declaration of Human Rights, Article 1; external text, not chosen for coverage"
+ },
+ "latin_162v": {
+  "text": "in agone probasti probatum in\nindignis famulis tuis ut cuius\ngloriam ueneramur in terris.",
+  "origin": "agent transcription of fol. 162v lines 6, 8 and 9 (held-out). Used only to compare spacing and texture with the real lines.",
+  "crops_162v": [
+   [
+    405,
+    562,
+    1050,
+    632
+   ],
+   [
+    405,
+    676,
+    1050,
+    742
+   ],
+   [
+    405,
+    730,
+    1050,
+    800
+   ]
+  ],
+  "provenance": "model-assisted, not human-verified",
+  "ink_width_162v": [
+   610,
+   621,
+   601
+  ],
+  "ink_width_note": "read by eye from a 2x crop, about +/-3 px"
+ }
+}

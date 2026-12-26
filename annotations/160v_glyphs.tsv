@@ -1,0 +1,193 @@
+# Glyph cells for W.211 fol. 160v, file W211_000324_sap.jpg, top-left pixel coordinates, original resolution.
+# Provenance: model-assisted. An AI agent (Claude) read cut positions off ruler-overlaid enlargements. NOT human-verified.
+# x0,x1 = vertical cuts (advance = x1-x0). ytop/ybot = optional row limits. ext = extra rect "x0:y0:x1:y1" for overhanging hooks.
+# q: A clean | B usable, joined to neighbour or mildly degraded | R rejected (kept as a failure example, never rendered)
+# line	label	x0	x1	q	ytop	ybot	ext	note
+1	u	429	455	A				
+1	t.fin	455	477.5	A				word-final t with flag
+1	q	482	507	A				hairline tail
+1	u	507.5	536	A				
+1	i	536	550	A				
+1	u	556.5	584	A				
+1	i	584	597.5	B				
+1	t	597.5	612	B				bar cut from following i
+1	o	625.5	651.5	A				
+1	ꝛ	652	667	A				
+1	n	743	770	B				
+1	p	846	871	A		369		
+1	m	956	997	B				
+1	u	998	1024	A				
+1	r	1024	1048	A				faint flag
+2	be	427	461	A				fused pair
+2	a	461	483	A				
+2	t	510	522	B				bar cut
+2	d	548.5	571	A				
+2	i	572	584.5	A				
+2	n	585	613.5	A				
+2	i	613.5	626	A				
+2	s	626.5	652	A				
+2	t	657.5	672.5	B				bar cut
+2	u	672.5	699	B				nub of t bar at left
+2	e	699	718	A				
+2	g	720	746.5	B				bar joins l; the only clean g
+2	l	746.5	760	A				
+2	o	761	780.5	A				
+2	ꝛ	781.5	796	A				
+2	i	796.5	809	A				
+2	a	809.5	834	A				
+2	ſ	841.5	856.5	A			856:370:864:383	hook overhangs u
+2	u	856.5	881.5	B	384			
+2	b	881.5	904.5	A				
+2	l	905	920	A				
+2	u	937	963	B				
+2	e	962.5	979	B				
+2	m	979	1018.5	A	383			us-mark excluded
+3	⁊	430	449	A				Tironian et; used for ampersand
+3	t	452.5	466	B				bar cut
+3	d	490	511	A				
+3	u	510.5	537.5	A				
+3	ce	538	571	A				fused pair
+3	e	578.5	597	A				
+3	a	671.5	699	A				
+3	p	703	727	A				
+3	ꝛ	726.5	740.5	A				
+3	e	741	759	B				
+3	m	759	800	A				
+3	i	800.5	813	A				
+3	a.hair	813	842	A				a with hairline upper bow
+3	ſ	883	898	A			898:426:904:441	
+3	e	898.5	917	A				
+3	m	940	983	A				
+3	u	983.5	1012	A				
+3	r.fin	1012.5	1042	A				word-final r with lozenge and curved leg
+3	.	1045	1056	A	450	466		raised punctus
+4	O	491	541	A				red-touched capital
+4	ꝛ	541.5	557	A				
+4	a	557	585.5	A				
+4	p	592	615.5	A				
+4	ꝛ	615	629	A				
+4	o	629.5	652.5	A				
+4	n	661	688.5	A				
+4	o	688.5	711	A				
+4	b	711	736	A				
+4	i	737	750	A				
+4	s	750.5	774	A				
+4	be	780	815	A				fused pair
+4	a	815	838.5	A				
+4	t	839	852.5	B				bar cut
+4	i	883	896.5	A				
+4	u	896.5	922	B	491			
+4	do	921	962.5	A				fused pair
+4	ce	963	999	A				fused pair
+4	.	997.5	1006.5	A	505	518		
+4	V	1001	1044	B				red-touched capital; bar of t cut; period at left removed by component rule
+4	t.fin	1044	1061	A				
+5	d	434.5	453.5	A		574		
+5	i	456	469	A		574		
+5	g	469.5	495	R				descender runs over the painted frame of the initial
+5	n	495.5	521	B		574		
+5	i	522	536	B		574		gold speck below foot
+5	e	543.5	560	A		574		
+5	ffi	560	597	A		574		f f i under one bar
+5	c	597.5	613	B		574		bar cut from following i
+5	m	729	771.5	A		574		
+5	i	772	788	A		574		
+5	ſſ	788	814	A		574	814:530:820:543	
+5	i	814	826.5	A	544	574		
+5	o	827.5	849	A		574		
+5	n	849	878.5	A		574		
+5	e	878.5	898	A		574		
+5	x	896	929.5	A	541	590		mark above excluded
+5	O	945	984.5	A		578		red-touched capital
+5	ꝛ	984.5	998	A		574		
+6	u	594	624.5	A				
+6	e	624.5	644	A				
+6	ſ	643	658.5	A			658:580:667:593	
+6	u	658.5	688	B	595			
+6	m	688	732	A				
+6	u	732	764	A				
+6	s	764.5	789	A				
+6	o	796.5	820.5	A				
+6	p	866	894.5	B	591	640		
+6	s	894.5	918	A				
+7	de	597.5	628.5	A		681		fused pair
+7	u	628.5	656	A				
+7	s	656	680	A				
+7	u	690	718.5	A				
+7	t.fin	718.5	738	A				
+7	q	743	769.5	A		690		
+7	u	769.5	800	A				
+7	i	800	817	A				
+7	e	871	891.5	A				
+7	ſt	891	921.5	A				ligature
+7	i	921.5	934.5	B				
+7	a.hair	934.5	966	A				
+7	a	967	997	A				
+7	l	997	1011	A				
+7	i	1011.5	1026	A				
+8	m	434	477.5	A				
+8	e	477.5	494	B				
+8	n	493.5	522.5	A				
+8	t	522.5	539	B				bar cut
+8	i	665.5	680	A				
+8	m	680	726	A				
+8	u	726	753	A				
+8	s	752.5	777	A				
+8	i	786	800	A				
+8	n	800	830	B				
+8	t	830	845	B				bar cut
+8	be	1010	1050	A				fused pair
+9	a.hair	438	461	B				faded at ruling line
+9	i	509	524	A				
+9	u	523.5	555	A				
+9	do	554.5	590	A				fused pair
+9	co	593	631	A				fused pair
+9	co	643	681	A				fused pair
+9	n	680.5	713	A				
+9	f	713	729	B			729:736:736:753	cut out of fe; bar truncated
+9	fe	713	746.5	A				fused pair
+9	ſſ	745	775	A			775:738:784:753	
+9	o	776	798	A				
+9	ꝛ	797.5	814	A				
+9	e	814	834	R				dark later blot on the eye
+9	t	838	855	B				bar cut
+9	o	881.5	907	A				
+9	r	947.5	970	A				
+9	h	972.5	1002	A				the only h
+9	e	1002.5	1021	A				
+9	c	1020.5	1039	A				the only free-standing c
+10	co	438	476	A				fused pair
+10	n	475.5	507.5	A				
+10	t	507.5	520	B				bar cut
+10	o	573	597	A				
+10	m	597	643	A				
+10	n	643	672.5	A				
+10	i	672.5	686.5	A				
+10	a.hair	686.5	714	A				
+10	a	719	751	A				
+10	d	750.5	772	A				
+10	u	773	806	A	806			er-mark above excluded
+10	ſ	805.5	820.5	A			820:796:830:806	
+10	a.hair	820.5	850	A				
+10	m	853	899.5	A				
+10	u	899.5	927.5	A				
+10	n	927.5	956.5	A				
+10	i	957	972	A				
+10	a	971.5	999	A				
+10	m	998.5	1044.5	R				green speck in third minim
+10	.	1053	1063	A	828	843		punctus on the baseline
+11	P	440	473	B		907		red-touched; bowl fused with e, cut by eye
+11	r	490.5	515	A				
+11	x	517	549	A				long hairline tail
+11	p	548	571.5	B	860			mark above excluded
+11	m	571.5	620.5	A				
+11	d	626	651.5	A				
+11	n	652	684	A				
+11	m	684	731	A				
+11	n	739	769.5	R				flaked first minim
+11	o	769.5	790	R				flaked bowl
+11	ſt	793	819.5	A				ligature
+11	m	871	915	A				
+11	A	929	964.5	A				red-touched capital
+11	m	964.5	1010	A				
+11	.	1038	1048	A	877	893		

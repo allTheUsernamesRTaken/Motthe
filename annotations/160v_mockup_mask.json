@@ -1,0 +1,5 @@
+{"folio": "160v", "file": "W211_000324_sap.jpg", "size": [1283, 1800],
+ "purpose": "Only pixels inside this polygon may change in the mockup. It covers the blank ruled lines 12-17 and, like the scribe's own lines, runs a few pixels past the right-hand ruling.",
+ "polygon": [[453, 906], [1050, 906], [1050, 1234], [453, 1234]],
+ "text_x": 454, "text_width": 594, "ruling_y": [952, 1005, 1060, 1113, 1165, 1221], "baseline_above_ruling": 3,
+ "provenance": "model-assisted: set by an AI agent by eye on a 2x enlargement, not human-verified"}
