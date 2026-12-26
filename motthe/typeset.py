@@ -120,7 +120,17 @@ def _touching(p, q):
     return right + 3 - left
 
 
+_pairs = {}
+
+
 def _advance(p, q):
+    key = tuple((g["rec"].get("glyph"), g["rec"]["char"], g["rec"]["status"]) for g in (p, q))
+    if key not in _pairs:
+        _pairs[key] = _distance(p, q)
+    return _pairs[key]
+
+
+def _distance(p, q):
     if not (p["rec"]["char"] or "u")[-1].isalpha() or not (q["rec"]["char"] or "u")[0].isalpha():
         return _touching(p, q)
     raw = p["im"].width + p["rsb"] + q["lsb"]

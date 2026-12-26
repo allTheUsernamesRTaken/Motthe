@@ -87,15 +87,44 @@ def _profile(mark, line, up, down):
     return np.array(out)
 
 
+def _overlap(l, m):
+    return (min(l[1][0], m[1][0]) - max(l[0][0], m[0][0])) / max(1, min(l[1][0] - l[0][0], m[1][0] - m[0][0]))
+
+
+def _pitch(lines):
+    """Usual distance from a line to the next one under it. None if no two lines stand over each other."""
+    d = []
+    for l in lines:
+        below = [(m[0][1] + m[1][1] - l[0][1] - l[1][1]) / 2 for m in lines if _overlap(l, m) > 0.4]
+        below = [v for v in below if v > 12]
+        if below:
+            d.append(min(below))
+    return float(np.median(d)) if d else None
+
+
+def _belonging(lines):
+    """Leave out short marks in borders and pictures: a short line counts only right above or below a long one."""
+    if len(lines) < 3:
+        return lines
+    size = [l[1][0] - l[0][0] for l in lines]
+    long = [l for l, s in zip(lines, size) if s > 0.35 * max(size)]
+    pitch = _pitch(long)
+    if not pitch:
+        return long
+    return [l for l, s in zip(lines, size) if s > 0.35 * max(size) and (len(long) < 4 or any(
+                l is not m and _overlap(l, m) > 0.4 and abs(l[0][1] + l[1][1] - m[0][1] - m[1][1]) / 2 < 3.2 * pitch for m in long))
+            or s <= 0.35 * max(size) and any(_overlap(l, m) > 0.7 and 0.6 * pitch < abs(l[0][1] + l[1][1] - m[0][1] - m[1][1]) / 2 < 1.6 * pitch for m in long)
+            or s <= 0.35 * max(size) and any(abs(l[0][1] + l[1][1] - m[0][1] - m[1][1]) / 2 < 0.3 * pitch and
+                                               min(abs(l[0][0] - m[1][0]), abs(m[0][0] - l[1][0])) < 1.5 * pitch for m in long)]
+
+
 def _distinct(lines):
     """Drop lines that run through another one: the reader sometimes reports a slanted second copy."""
     if len(lines) < 3:
         return lines
     slope = [(l[1][1] - l[0][1]) / max(1, l[1][0] - l[0][0]) for l in lines]
     usual = float(np.median(slope))
-    ys = np.sort([(l[0][1] + l[1][1]) / 2 for l in lines])
-    d = np.diff(ys)
-    pitch = float(np.median(d[d > 12])) if (d > 12).any() else 40.0
+    pitch = _pitch(lines) or 40.0
     order = sorted(range(len(lines)), key=lambda i: (abs(slope[i] - usual) > 0.025, -(lines[i][1][0] - lines[i][0][0])))
     keep = []
     for i in order:
@@ -334,18 +363,20 @@ def propose(path, rgb, use_ocr=True):
             finder = "built-in"
     if finder == "built-in":
         raw = lines_plain(rgb)
-    raw = _distinct(_straighten([l for l in raw if l[1][0] - l[0][0] > 25]))
+    raw = _distinct(_belonging(_straighten([l for l in raw if l[1][0] - l[0][0] > 25])))
     if not raw:
         return dict(letter_height=None, regions=[], protected=[], notes=notes + ["No text lines found. The page stays untouched until you draw a region."],
                     finder=finder)
-    ys = sorted((l[0][1] + l[1][1]) / 2 for l in raw)
-    gaps = [b - a for a, b in zip(ys, ys[1:]) if b - a > 12]
-    pitch = float(np.median(gaps)) if gaps else 54.0
+    gaps = _pitch(raw)
+    pitch = gaps or 54.0
+    if pitch > rgb.shape[0] / 9:  # marks scattered over a picture, not lines of writing
+        return dict(letter_height=None, regions=[], protected=[], finder=finder, notes=notes + [
+            "The marks found here do not look like lines of text. Draw the text regions yourself; everything else stays untouched."])
     guess = 0.62 * pitch
     bg, drop, mark, t = X.ink_fields(rgb, guess / XH)
     fitted = [_refine(mark, l, guess) for l in raw]
     hs = [h for _, h in fitted if h]
-    xh = float(np.clip(np.median(hs) if hs else guess, 0.35 * pitch, 0.85 * pitch)) if len(gaps) else float(hs[0] if hs else 30)
+    xh = float(np.clip(np.median(hs) if hs else guess, 0.35 * pitch, 0.85 * pitch)) if gaps else float(hs[0] if hs else 30)
     xh = xh * 34 / 31.0  # the profile measures the flat of the letter body; the bank measures head to foot
     lines = [l for l, _ in fitted]
 
@@ -480,7 +511,7 @@ def propose(path, rgb, use_ocr=True):
         if even:
             m = float(np.median([l[0][0] for l in even]))
             for l in even:
-                if l[0][0] < m - 0.22 * xh:
+                if abs(l[0][0] - m) < 0.7 * xh or l[0][0] < m:
                     l[0][0] = m
         # blank ruled lines under the last written one
         blanks = []
@@ -520,6 +551,10 @@ def propose(path, rgb, use_ocr=True):
                 if k == "text":
                     written |= polygon_mask(ink.shape, [[[0, l[0][1] - 0.95 * xh], [ink.shape[1], l[1][1] - 0.95 * xh], [ink.shape[1], l[1][1] + 0.1 * xh], [0, l[0][1] + 0.1 * xh]]])
             box = _whole_letters(ink & written, box, xh)
+            # room for abbreviation strokes over the first line, unless something painted is there
+            over = (slice(max(0, int(ly0 - 1.95 * xh)), max(1, int(ly0 - 1.35 * xh))), slice(max(0, box[0]), box[2]))
+            if g is groups[0] and paint[over].mean() < 0.01 and mark[over].mean() < 0.05:
+                box[1] = max(0, int(ly0 - 1.75 * xh))
             regions.append(dict(polygon=_box(*box),
                                 lines=[dict(kind=k, x0=round(l[0][0]), y0=round(l[0][1], 1), x1=round(l[1][0]), y1=round(l[1][1], 1)) for l, k in g]))
         protected += [dict(kind=f["kind"], polygon=_box(*f["box"])) for f in prot]

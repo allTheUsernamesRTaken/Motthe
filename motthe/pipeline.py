@@ -13,7 +13,7 @@ XH = typeset.XH
 _cache = {}
 
 
-def _remember(key, make, keep=12):
+def _remember(key, make, keep=16):
     if key not in _cache:
         if len(_cache) >= keep:
             _cache.pop(next(iter(_cache)))
@@ -41,7 +41,13 @@ def _colour(page, rgb, k):
 
 
 def masks(page, rgb, k):
-    """Protected pixels, and for each region the pixels it may change."""
+    """Protected pixels, and for each region the pixels it may change. Kept until the geometry changes."""
+    key = json.dumps([page["sha256"], round(k, 3), [q["polygon"] for q in page["protected"]],
+                      [[r["id"], r["polygon"], [[l["kind"], l["x0"], l["y0"], l["x1"], l["y1"]] for l in r["lines"]]] for r in page["regions"]]])
+    return _remember(("masks", key), lambda: _masks(page, rgb, k), 8)
+
+
+def _masks(page, rgb, k):
     shape = rgb.shape[:2]
     prot = detect.polygon_mask(shape, [p["polygon"] for p in page["protected"]])
     if not page["regions"]:
@@ -247,7 +253,7 @@ def render(pid, page, settings, want_erased=False):
     diff = (result != rgb).any(-1)
     report.update(size=round(min(size.values()), 2), changed=int(diff.sum()), changed_outside=int((diff & ~write).sum()),
                   changed_protected=int((diff & prot).sum()), ink=[round(float(v)) for v in ink_all],
-                  residual_ink=residual(result if False else base, clear, k, float(thr)), seconds=round(time.perf_counter() - t0, 2))
+                  residual_ink=_remember(("residual", key), lambda: residual(base, clear, k, float(thr))), seconds=round(time.perf_counter() - t0, 2))
     return result, report
 
 
@@ -334,6 +340,8 @@ def read_source(pid, page_id, only=None):
         area = detect.polygon_mask(rgb.shape[:2], [r["polygon"]]) & ~prot
         for s in slots(dict(lines=[l if l["kind"] == "text" else dict(l, x1=l["x0"]) for l in r["lines"]]), area, k):
             up, dn = 1.38 * k * XH, 0.62 * k * XH
+            if s["x0"] < r["lines"][s["line"]]["x0"] + 2:  # capitals often start a little before the line does
+                s["x0"] = max(0, s["x0"] - 0.25 * k * XH)
             jobs.append(dict(id=f"{r['lines'][s['line']]['id']}/{len(jobs)}", baseline=[[round(s["x0"]), round(s["y0"])], [round(s["x1"]), round(s["y1"])]],
                              polygon=[[max(0, round(s["x0"] - 5 * k)), max(0, round(s["y0"] - up))], [round(s["x1"] + 5 * k), max(0, round(s["y1"] - up))],
                                       [round(s["x1"] + 5 * k), round(s["y1"] + dn)], [max(0, round(s["x0"] - 5 * k)), round(s["y0"] + dn)]]))

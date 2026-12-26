@@ -326,6 +326,45 @@
    "finder": "kraken",
    "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W211/data/W.211/sap/W211_000324_sap.jpg",
    "credit": "Walters Art Museum, Ms. W.211, Book of Hours, Bruges, ca. 1440"
+  },
+  {
+   "id": "p160r",
+   "name": "W.211 fol. 160r (left untouched)",
+   "image": "pages/160r.jpg",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W211/data/W.211/sap/W211_000323_sap.jpg",
+   "credit": "Walters Art Museum, Ms. W.211, Book of Hours, Bruges, ca. 1440",
+   "sha256": "363b4e5b253515efad7ae89707ba45b70ea8761313a219362024a3ca5469cfa4",
+   "width": 1299,
+   "height": 1800,
+   "letter_height": 34.0,
+   "regions": [],
+   "protected": [
+    {
+     "id": "k160r",
+     "kind": "manual",
+     "polygon": [
+      [
+       60,
+       60
+      ],
+      [
+       1240,
+       60
+      ],
+      [
+       1240,
+       1560
+      ],
+      [
+       60,
+       1560
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "This page is kept as it is. It exports pixel for pixel like the scan."
+   ]
   }
  ],
  "updated": "2026-12-26T06:48:17-0500"

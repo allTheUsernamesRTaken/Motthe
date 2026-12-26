@@ -1,0 +1,543 @@
+{
+ "format": "motthe-project",
+ "version": 1,
+ "name": "W.172, verses on the Passion (outside the development set)",
+ "created": "2026-12-26T06:48:56-0500",
+ "rev": 0,
+ "settings": {
+  "size": "fit",
+  "one_size": true,
+  "letters": "modern",
+  "align": "justify",
+  "red_touches": true,
+  "seed": 7
+ },
+ "pages": [
+  {
+   "id": "p7675a91d",
+   "name": "W.172 image 120",
+   "image": "pages/w172-000120.jpg",
+   "sha256": "d5c414af632f8b350c27395aac68aa886d52be4316beff8ec16cfb12ad847486",
+   "width": 1242,
+   "height": 1800,
+   "letter_height": 40.6,
+   "regions": [
+    {
+     "id": "r4320c86f",
+     "polygon": [
+      [
+       315,
+       247
+      ],
+      [
+       1046,
+       247
+      ],
+      [
+       1046,
+       1382
+      ],
+      [
+       315,
+       1382
+      ]
+     ],
+     "mode": "replace",
+     "english": "Hail, Christ, Son of God. In the last hour of the day you went apart three times and on bended knee poured out a humble prayer to the Father. In dread you sweated blood. You were sorrowful unto death, as you then told your own. An angel came from heaven to comfort you, the Lord. Lord Jesus, we ask you, hear us, we pray. Make us so humble and so sorry for our sins that you grant us pardon and glory. Now, your work complete, as the day too was ending, by men who feared God",
+     "english_status": "edited",
+     "source_status": "edited",
+     "lines": [
+      {
+       "kind": "text",
+       "x0": 554,
+       "y0": 318.2,
+       "x1": 909,
+       "y1": 310.9,
+       "id": "l61244c46",
+       "source": "alue xp̄e fili dei."
+      },
+      {
+       "kind": "text",
+       "x0": 558,
+       "y0": 372.8,
+       "x1": 1028,
+       "y1": 369,
+       "id": "l6d7bc3b3",
+       "source": "Postrema hora qui diei.",
+       "conf": [
+        0.919,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.996,
+        1,
+        1,
+        1,
+        1,
+        0.999,
+        1,
+        1,
+        1,
+        0.999,
+        1,
+        1,
+        1,
+        0.999,
+        0.982
+       ]
+      },
+      {
+       "kind": "text",
+       "x0": 538,
+       "y0": 433.8,
+       "x1": 1002,
+       "y1": 429,
+       "id": "l6738d3e5",
+       "source": "Seorsum tribꝫ uicibus"
+      },
+      {
+       "kind": "text",
+       "x0": 348,
+       "y0": 492.1,
+       "x1": 909,
+       "y1": 488.8,
+       "id": "lbc1cd4fa",
+       "source": "Ad patrem flexis genibꝫ."
+      },
+      {
+       "kind": "text",
+       "x0": 348,
+       "y0": 552.1,
+       "x1": 909,
+       "y1": 544.8,
+       "id": "l5cff4e71",
+       "source": "Fudisti precem supplicem."
+      },
+      {
+       "kind": "text",
+       "x0": 348,
+       "y0": 611,
+       "x1": 913,
+       "y1": 607,
+       "id": "lad20e3c6",
+       "source": "Pauens sudasti sanguinẽ.",
+       "conf": [
+        0.981,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.998,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.999,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.998,
+        1,
+        1,
+        0.959,
+        0.989
+       ]
+      },
+      {
+       "kind": "text",
+       "x0": 348,
+       "y0": 670.9,
+       "x1": 909,
+       "y1": 666.7,
+       "id": "l759955d6",
+       "source": "Ad mortē tristis tu fuisti."
+      },
+      {
+       "kind": "text",
+       "x0": 348,
+       "y0": 727.9,
+       "x1": 909,
+       "y1": 723.6,
+       "id": "l39e22305",
+       "source": "Sicut tuis tunc dixisti."
+      },
+      {
+       "kind": "text",
+       "x0": 348,
+       "y0": 784,
+       "x1": 909,
+       "y1": 784,
+       "id": "l78c87cac",
+       "source": "De celo uenit angelus.",
+       "conf": [
+        1,
+        1,
+        0.999,
+        1,
+        1,
+        1,
+        1,
+        0.987,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.995,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.978
+       ]
+      },
+      {
+       "kind": "text",
+       "x0": 348,
+       "y0": 843,
+       "x1": 909,
+       "y1": 843,
+       "id": "l48ce1af7",
+       "source": "Quo confortaris dñs.",
+       "conf": [
+        0.999,
+        1,
+        1,
+        0.966,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.988,
+        1,
+        0.998,
+        0.967,
+        1,
+        0.96
+       ]
+      },
+      {
+       "kind": "text",
+       "x0": 348,
+       "y0": 905.6,
+       "x1": 909,
+       "y1": 898,
+       "id": "la13dc934",
+       "source": "Dñe ih̾u te rogamus.",
+       "conf": [
+        0.994,
+        0.998,
+        0.996,
+        1,
+        1,
+        1,
+        0.977,
+        0.745,
+        1,
+        0.996,
+        1,
+        1,
+        0.999,
+        1,
+        1,
+        1,
+        1,
+        0.999,
+        1,
+        1,
+        0.986
+       ]
+      },
+      {
+       "kind": "text",
+       "x0": 348,
+       "y0": 959,
+       "x1": 909,
+       "y1": 959,
+       "id": "ld0a0ae61",
+       "source": "Exaudi supplicamus.",
+       "conf": [
+        1,
+        1,
+        1,
+        0.975,
+        1,
+        1,
+        0.998,
+        1,
+        1,
+        0.999,
+        1,
+        1,
+        1,
+        0.945,
+        1,
+        0.991,
+        1,
+        1,
+        0.859
+       ]
+      },
+      {
+       "kind": "text",
+       "x0": 348,
+       "y0": 1018,
+       "x1": 909,
+       "y1": 1013.4,
+       "id": "l6d27b101",
+       "source": "Fac nos sic humiliari.",
+       "conf": [
+        0.979,
+        1,
+        0.999,
+        0.965,
+        1,
+        1,
+        1,
+        0.999,
+        0.996,
+        1,
+        0.996,
+        0.995,
+        1,
+        1,
+        1,
+        1,
+        0.999,
+        0.998,
+        1,
+        1,
+        1,
+        0.936
+       ]
+      },
+      {
+       "kind": "text",
+       "x0": 348,
+       "y0": 1075.9,
+       "x1": 909,
+       "y1": 1071.4,
+       "id": "l4cc35656",
+       "source": "Pro peccatis et tristari."
+      },
+      {
+       "kind": "text",
+       "x0": 348,
+       "y0": 1133,
+       "x1": 909,
+       "y1": 1128.2,
+       "id": "l9fa6d695",
+       "source": "Ut peccatoꝵ ueniam.",
+       "conf": [
+        0.96,
+        1,
+        0.997,
+        1,
+        1,
+        0.995,
+        0.505,
+        1,
+        0.998,
+        1,
+        1,
+        0.997,
+        1,
+        1,
+        1,
+        0.999,
+        1,
+        1,
+        0.927
+       ]
+      },
+      {
+       "kind": "text",
+       "x0": 348,
+       "y0": 1189,
+       "x1": 909,
+       "y1": 1191.4,
+       "id": "leb93cea8",
+       "source": "Nobis des et gloriam.",
+       "conf": [
+        0.997,
+        1,
+        1,
+        1,
+        1,
+        0.996,
+        1,
+        1,
+        1,
+        0.998,
+        1,
+        1,
+        0.979,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.994
+       ]
+      },
+      {
+       "kind": "text",
+       "x0": 348,
+       "y0": 1249,
+       "x1": 909,
+       "y1": 1251.3,
+       "id": "l79497ad6",
+       "source": "Tu iam completo oꝑe.",
+       "conf": [
+        1,
+        1,
+        0.999,
+        1,
+        1,
+        0.999,
+        0.993,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.999,
+        1,
+        0.994,
+        1,
+        0.898
+       ]
+      },
+      {
+       "kind": "text",
+       "x0": 348,
+       "y0": 1306,
+       "x1": 909,
+       "y1": 1306,
+       "id": "l69ba46e6",
+       "source": "Simul diei temporẽ.",
+       "conf": [
+        0.999,
+        0.959,
+        0.761,
+        1,
+        1,
+        0.998,
+        1,
+        1,
+        0.999,
+        0.999,
+        0.981,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.962,
+        0.959
+       ]
+      },
+      {
+       "kind": "text",
+       "x0": 348,
+       "y0": 1361.1,
+       "x1": 909,
+       "y1": 1365.3,
+       "id": "l81879f66",
+       "source": "Atimoratis uiris.",
+       "conf": [
+        0.998,
+        1,
+        0.999,
+        1,
+        1,
+        1,
+        0.999,
+        1,
+        1,
+        1,
+        0.999,
+        0.995,
+        1,
+        1,
+        1,
+        1,
+        0.986
+       ]
+      }
+     ],
+     "source_by": "Kraken with the CATMuS medieval model, corrected by an AI agent",
+     "english_by": "AI agent, from a claude-sonnet-5 draft",
+     "language": "Latin",
+     "expanded": "Salve Christe fili Dei, postrema hora qui diei seorsum tribus vicibus ad patrem flexis genibus fudisti precem supplicem. Pavens sudasti sanguinem. Ad mortem tristis tu fuisti, sicut tuis tunc dixisti. De celo venit angelus, quo confortaris, Dominus. Domine Ihesu, te rogamus, exaudi, supplicamus, fac nos sic humiliari, pro peccatis et tristari, ut peccatorum veniam nobis des et gloriam. Tu iam completo opere simul diei tempore a timoratis viris",
+     "uncertain": [
+      {
+       "source": "Atimoratis uiris",
+       "note": "Read as a timoratis viris, by God-fearing men. The sentence goes on overleaf."
+      },
+      {
+       "source": "oꝑe",
+       "note": "The barred p is read as per: opere."
+      }
+     ]
+    }
+   ],
+   "protected": [
+    {
+     "id": "kf54da82a",
+     "kind": "initial",
+     "polygon": [
+      [
+       344,
+       264
+      ],
+      [
+       524,
+       264
+      ],
+      [
+       524,
+       448
+      ],
+      [
+       344,
+       448
+      ]
+     ]
+    }
+   ],
+   "notes": [],
+   "finder": "kraken",
+   "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W172/data/W.172/sap/W172_000120_sap.jpg",
+   "credit": "Walters Art Museum, Ms. W.172, Book of Hours, Flanders, ca. 1450"
+  }
+ ],
+ "updated": "2026-12-26T06:55:04-0500"
+}
