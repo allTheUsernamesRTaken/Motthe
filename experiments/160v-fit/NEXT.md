@@ -1,7 +1,7 @@
 # Automatic composition for Motthe
 
-> **Now part of the app (2026-12-30).** The composer and the choice between wordings are in `handwriting/motthe/typeset.py` and `draft.py`, results in
-> `handwriting/EXPERIMENTS.md`, E5. These files record the trial. `proof.py` and `measure.py` need the app as it was at commit 4401513.
+> **Now part of the app (2026-12-30).** The composer and the choice between wordings are in `motthe/typeset.py` and `draft.py`, results in
+> `EXPERIMENTS.md`, E5. These files record the trial. `proof.py` and `measure.py` need the app as it was at commit 4401513.
 > Still open from the list below: hyphenation, matching initials, blind reader checks, and a test on ten new folios.
 
 The first milestone is to reproduce the visual fit of the 160v proof starting with unbroken English paragraphs and the page geometry. Freeze the wording for this test. The second milestone is to reach that standard from a fresh translation on unseen pages. Keep the current app as a control.
@@ -13,9 +13,14 @@ The first milestone is to reproduce the visual fit of the 160v proof starting wi
 - [proof.py](proof.py) uses manually chosen wording and line breaks, the bank’s annotated baselines, small offsets on rows 5 and 8, and an explicit right edge. It samples up to 32 word drawings using the existing bank, searches combinations by rounded width, and adjusts word spaces. [measure.py](measure.py) includes a rough paragraph feasibility scorer for screening wording options. Its width ranges are optimistic, so use the actual renderer for acceptance.
 - The English is an editorial trial. In particular, review “pray we merit” against “pray for us … that we merit”, the agency of the opening sentence, the uncertain abbreviation for Christ, and the request implicit in “may”. The first phrase continues the preceding page. Preserve existing reviewed text. Trials belong in separate outputs.
 
-From ~/motthe/handwriting run the following to recreate the trials on the same example. Both scripts read the current local project. The assertions assume the original example settings and scan.
+The scripts belong to the app at commit 4401513, when it still lived in a folder called handwriting. To recreate the trials, check that version out
+beside this one, start it once and open the W.211 example, stop it with Ctrl+C, then run both scripts. They read that copy's own project, and their
+assertions assume the original example settings and scan.
 
 ```sh
+git worktree add ../motthe-trial 4401513
+cd ../motthe-trial/handwriting
+./run
 PYTHONPATH=. .venv/bin/python ../shared/160v-fit/proof.py
 PYTHONPATH=. .venv/bin/python ../shared/160v-fit/proof.py --incipit
 ```

@@ -1,4 +1,4 @@
-"""W.211 160v layout trial. Run from handwriting with PYTHONPATH=. .venv/bin/python ../shared/160v-fit/proof.py"""
+"""W.211 160v layout trial. Needs the app as it was at commit 4401513, see NEXT.md"""
 from pathlib import Path
 from copy import deepcopy
 import json

@@ -1,5 +1,11 @@
 __pycache__/
 .pytest_cache/
 .venv/
+.venv-ocr/
 .env
 .DS_Store
+data/
+out/
+bank/crops/
+models/
+projects/

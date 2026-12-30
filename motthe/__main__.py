@@ -20,7 +20,7 @@ def main():
         py = project.ROOT / ".venv-ocr"
         if not (py / "bin/python").exists():
             subprocess.run([sys.executable, "-m", "venv", str(py)], check=True)
-        subprocess.run([str(py / "bin/pip"), "install", "-r", str(project.ROOT / "requirements-ocr.txt")], check=True)
+        subprocess.run([str(py / "bin/python"), "-m", "pip", "install", "-r", str(project.ROOT / "requirements-ocr.txt")], check=True)
         want = "227d10f15a936c2492105b7796a6152647c742f248af117856f417008eadbc9c"
         if not MODEL.exists() or hashlib.sha256(MODEL.read_bytes()).hexdigest() != want:
             MODEL.parent.mkdir(exist_ok=True)

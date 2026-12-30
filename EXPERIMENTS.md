@@ -259,7 +259,7 @@ left to the font. Prompted by the font letters looking added.
 
 ## E5. Lines that fill the column (2026-12-30)
 
-**Result.** The layout trial in `shared/160v-fit` is now what the app does on any page, without hand-picked breaks.
+**Result.** The layout trial in `experiments/160v-fit` is now what the app does on any page, without hand-picked breaks.
 
 Each word is drawn 32 times. Letter crops differ in width, so the drawings do too ("blessed": 136 to 153 px). Line breaks, drawings
 and word gaps are chosen together so that lines end at the margin. Gaps aim at 7 px, the scribe's median, within 5.6 to 12.
