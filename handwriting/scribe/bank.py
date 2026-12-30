@@ -207,6 +207,8 @@ def build_extension(verbose=True):
         win = rgb[Y:r["ybot"] + 60, X:int(x1) + 70]
         bg = background(win)
         alpha, col = extract(win, bg, lo=20.0, hi=55.0)  # these pages have stronger show-through than 160v
+        if "red ink" in c[9]:  # take the red strokes only, not the brown writing that shows through
+            alpha = alpha * np.clip((win[..., 0] - win[..., 1] - 35) / 25, 0, 1)
         a = clean_components(alpha, cell_mask(rgb.shape[:2], r, base)[Y:r["ybot"] + 60, X:int(x1) + 70])
         ys, xs = np.where(a > 0)
         bx = [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]

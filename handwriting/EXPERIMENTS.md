@@ -238,3 +238,22 @@ about 6 s, later text edits 0.6 to 0.8 s.
 The built-in line finder got 160v and W.188/201 right, missed two lines on W.172/120, and drew W.173/131 too wide. On the
 miniature page it reports that it found no text.
 
+## E4. No more font letters (2026-12-30)
+
+**Result.** Every letter and punctuation mark the app sets now comes from strokes by the scribe of W.211. Only digits are
+left to the font. Prompted by the font letters looking added.
+
+| Page | Font letters before | After | Letter size before | After |
+|---|---|---|---|---|
+| W.211 fol. 160v | 16 | 0 | 77% | 75% |
+| W.172 image 120 | 18 | 0 | 83% | 83% |
+
+- **Sources.** Gospel readings and Passion (65v-75r) for sentence capitals, calendar (8r-12r) for names. Page ranges were chosen
+  from the catalog text and set as development before opening. 53 crops added; 5 of them and 6 older ones rejected for show-through or cut edges.
+- **New capitals:** F H J K M N Q R W Z, better A B C D G L P T V. J is the I of "Judas". K is written in red ink and set in brown.
+- **L and B** are no longer replaced by the font. L still looks like I.
+- **Stand-ins, reported as "substitution":** U uses V (one letter in this hand), X and Y use the small letter, comma and apostrophe
+  are abbreviation hooks from the litany responses, the hyphen is an abbreviation stroke, and `;` `!` `"` are put together from strokes.
+  `?` is the scribe's own, after "non bibam illum".
+- Labels are model-assisted and not checked by a palaeographer. The calendar may be by another hand; its letters look the same to an AI agent.
+- `shared/160v-fit/proof.py` checks for the old size of 77% and stops. It belongs to the letters before this change.

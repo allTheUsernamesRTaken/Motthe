@@ -16,7 +16,12 @@ ASC, DESC = 45, 20  # room above and below the baseline, bank px
 GAP, GAP_MIN, GAP_MAX = 9.25, 6.5, 16.0  # word gap: upper quartile on fol. 160v, and how far a line may squeeze or stretch it
 RESIDUAL = 0.45    # share of a letter's own ink tone that is kept; matches the variation between neighbours on fol. 160v
 SMALLEST = 0.6
-HARD_TO_READ = {"L", "B"}  # in this hand L looks like I, and B like A
+# Characters English needs and the scribe did not write as such. All are drawn with the scribe's own strokes, never recut or redrawn.
+STAND_IN = {"U": ("V", "the scribe writes U and V with one letter"), "X": ("x", "no usable capital found; the small letter is used"),
+            "Y": ("y", "the scribe writes this capital like the small letter")}
+BORROWED = {",": "an abbreviation hook by the scribe, set on the line", "'": "an abbreviation hook by the scribe, set high",
+            "-": "an abbreviation stroke by the scribe, set lower"}
+BUILT = {";": ((".", 0, 17), (",", 0, 0)), "!": (("i", 0, 13), (".", 2, 0)), '"': (("'", 0, 0), ("'", 11, 0))}  # (form, right, up) in px
 AMBIGUOUS = {"b_02", "l_01", "l_02",  # short ascenders: b reads as v, l as i. Clearer examples exist on other folios.
              "c_o_03"}  # carries a piece of the margin rule
 
@@ -82,18 +87,44 @@ def _fallback(ch):
     return Image.fromarray(out.round().astype(np.uint8), "RGBA"), adv, lsb - 2, bl + 2
 
 
+def _built(c, src, rng):
+    """A mark put together from whole strokes of the scribe, such as a semicolon from a full stop over a comma."""
+    b = bank()
+    parts = []
+    for form, right, up in BUILT[c]:
+        g = rng.choice(b["forms"][form])
+        im = _original(g["crop"], False)
+        parts.append((im, right, round(up + g["baseline"]), g))
+    top = max(y for _, _, y, _ in parts)
+    w, h = max(x + im.width for im, x, _, _ in parts), max(top - y + im.height for im, _, y, _ in parts)
+    can = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    for im, x, y, _ in parts:
+        can.alpha_composite(im, (x, top - y))
+    rec = dict(char=src, status="substitution", reason="put together from strokes by the scribe", glyph="+".join(g["id"] for *_, g in parts), folio=parts[0][3]["folio"])
+    return dict(im=can, bl=top, lsb=1.0, rsb=1.0, bar=False, rec=rec)
+
+
 def _glyph(src, label, status, why, rng, last, red_caps, orthography):
     b = bank()
     rec = dict(char=src, status=status, reason=why)
-    if label in HARD_TO_READ and orthography == "modern":
-        label, rec = None, dict(char=src, status="fallback", reason="the scribe's form reads as another letter today")
+    if not label:
+        c = src if src in b["forms"] or src in STAND_IN or src in BUILT else R.FONT_SUBST.get(src, src)  # curly quotes, dashes
+        if c in BUILT:
+            return _built(c, src, rng)
+        if c in STAND_IN:
+            label, why = STAND_IN[c]
+            rec.update(status="substitution", reason=why)
+        elif c in b["forms"]:
+            label = c
+    if label in BORROWED:
+        rec.update(status="substitution", reason=BORROWED[label])
     if label:
         pool = [g for k in label.split("|") for g in b["forms"].get(k, [])]
         fresh = [g for g in pool if g["id"] not in last.get(label, ())] or pool
         g = rng.choice(fresh)
         last[label] = (last.get(label, ()) + (g["id"],))[-2:]
         rec.update(glyph=g["id"], folio=g["folio"])
-        return dict(im=_original(g["crop"], red_caps), bl=g["baseline"], lsb=b["lsb"][g["label"]], rsb=b["rsb"][g["label"]],
+        return dict(im=_original(g["crop"], red_caps and "red ink" not in g["note"]), bl=g["baseline"], lsb=b["lsb"][g["label"]], rsb=b["rsb"][g["label"]],
                     bar=SP.has_bar(g), rec=rec)
     _, cmap = R.font_setup(b["metrics"]["x_height"])
     c = src

@@ -23,7 +23,29 @@
    "173v": "development-extension",
    "174r": "development-extension",
    "119r": "development-extension",
-   "115r": "development-extension"
+   "115r": "development-extension",
+   "8r": "development-extension",
+   "9r": "development-extension",
+   "10v": "development-extension",
+   "11r": "development-extension",
+   "12r": "development-extension",
+   "65v": "development-extension",
+   "66r": "development-extension",
+   "66v": "development-extension",
+   "67r": "development-extension",
+   "69r": "development-extension",
+   "69v": "development-extension",
+   "70r": "development-extension",
+   "70v": "development-extension",
+   "71r": "development-extension",
+   "72r": "development-extension",
+   "72v": "development-extension",
+   "73r": "development-extension",
+   "73v": "development-extension",
+   "75r": "development-extension",
+   "74r": "development-extension",
+   "74v": "development-extension",
+   "71v": "development-extension"
   },
   "note": "Chosen from the catalog text only: 180r and 182v are French prayers (v, y, z likely), 195v-197r is the litany (Kyrie, many capitals). Glyphs go to a separate extension bank. 160v-only results stay unchanged.",
   "added": {
@@ -52,6 +74,34 @@
     "115r"
    ],
    "why": "Chosen after viewing six more pages (113r, 115r, 119r, 187r, 189r, 206r) for missing capitals: G and B."
+  },
+  "added_4": {
+   "at": "2026-12-30T15:09:41-05:00",
+   "folios": [
+    "8r",
+    "9r",
+    "10v",
+    "11r",
+    "12r",
+    "65v",
+    "66r",
+    "66v",
+    "67r",
+    "69r",
+    "69v",
+    "70r",
+    "70v",
+    "71r",
+    "72r",
+    "72v",
+    "73r",
+    "73v",
+    "75r",
+    "74r",
+    "74v",
+    "71v"
+   ],
+   "why": "Gospel readings and Passion (65v-80v) and calendar (1v-13r), chosen from the catalog text for sentence and name capitals. The whole ranges were set as development-extension before opening; listed here are the pages used."
   }
  }
 }

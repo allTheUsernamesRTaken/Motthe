@@ -34,8 +34,8 @@ Optional, for automatic line finding and reading (about 1.5 GB):
 | `examples/` | example projects; their scans are fetched and checked by hash when first opened |
 | `projects/` | your projects (not in Git) |
 
-The letters come from Walters Art Museum Ms. W.211, a Book of Hours made in Bruges around 1440. Characters the scribe's
-pages do not offer come from Missaali (SIL OFL 1.1) and are always marked.
+The letters come from Walters Art Museum Ms. W.211, a Book of Hours made in Bruges around 1440. All letters and
+punctuation are the scribe's own strokes. Only digits come from a font, Missaali (SIL OFL 1.1), and are always marked.
 
 [PROGRESS.md](PROGRESS.md) says what works and what does not. [EXPERIMENTS.md](EXPERIMENTS.md) has the measurements.
 

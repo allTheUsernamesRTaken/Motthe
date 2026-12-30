@@ -38,7 +38,7 @@ when you draft again.
 | Letters are set at ...% | the same; the text fits, but smaller than the original writing |
 | Touches a protected area or the region edge | move the box, or change a word |
 | A stroke of the original writing runs past the region edge | drag the edge outwards |
-| Letters come from the font | the scribe's pages have no usable example of that letter; reword to avoid it, or accept it |
+| Letters come from the font | only digits do; write the number as a word |
 | No glyph | nothing available can draw this character; use another |
 
 ## Optional helpers

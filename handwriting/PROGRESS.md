@@ -12,7 +12,7 @@
 - Warnings for overflow, small letters, cut words, font letters, missing characters and leftover strokes.
 - Full-size PNG export. It is read back and refused if any pixel outside the regions changed.
 
-Checked by 24 tests (`.venv/bin/python -m pytest -q tests`) and 17 steps in a real browser (`tests/browser_check.py`).
+Checked by 25 tests (`.venv/bin/python -m pytest -q tests`) and 17 steps in a real browser (`tests/browser_check.py`).
 
 ## What still needs a person
 
@@ -23,7 +23,9 @@ Checked by 24 tests (`.venv/bin/python -m pytest -q tests`) and 17 steps in a re
 
 ## Known weak spots
 
-- Capitals H M N F W Y J K R and the comma come from the font. H, M and N look unfamiliar to modern readers.
+- Only digits still come from the font. X, Y and U use another letterform by the scribe; comma, apostrophe and hyphen are
+  abbreviation strokes moved into place; `;`, `!` and `"` are put together from strokes. Reports count these as "substitution".
+- L looks like I to a modern reader, and I and J are one letter in this hand. K, W and Z have one crop each.
 - i, n, m and u look alike in this hand, so words such as "times" take a moment to read.
 - The letters suit textura pages. On other scripts the workflow runs, but the style will not match. Not tested.
 - Only pages of about 1200 x 1800 px were tested. Much larger scans would enlarge the glyph crops and look soft.
@@ -47,5 +49,4 @@ Checked by 24 tests (`.venv/bin/python -m pytest -q tests`) and 17 steps in a re
 
 ## Next
 
-**Highest value:** real capitals for H, M, N, F, W and R, found on more W.211 pages. They stand out in almost every sentence.
-Then: complete boxes for small gold initials and line fillers, and a check of the labels and readings by an expert.
+Real capitals are done (E4). Next: complete boxes for small gold initials and line fillers, and a check of the labels and readings by an expert.

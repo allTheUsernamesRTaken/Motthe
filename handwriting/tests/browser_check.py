@@ -74,7 +74,7 @@ with sync_playwright() as pw:
     s = state(pg)
     info = next(iter(s["r"]["regions"].values()))
     check("typed English is set", s["r"]["changed"] > 0 and info["lines"], str(info["lines"]))
-    check("fallback letters are reported", "," in info["fallback"] and "0" in info["missing"], f"{info['fallback']} missing {info['missing']}")
+    check("fallback letters are reported", "1" in info["fallback"] and "," not in info["fallback"] and "0" in info["missing"], f"{info['fallback']} missing {info['missing']}")
     check("nothing outside the region changed", s["r"]["changed_outside"] == 0)
     pg.click("text=Draw protected area")
     r = s["p"]["regions"][0]["polygon"]

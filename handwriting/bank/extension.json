@@ -1,12 +1,24 @@
 {
  "sources": [
   {
+   "folio": "10v",
+   "sha256": "dd3e4e1e39e4cc491a2a2c2e614fc44e0298b334a2ec1549c27e05f1f8064cdf"
+  },
+  {
    "folio": "115r",
    "sha256": "883a56e4134e9202b7cfead912b725907c7985825e9706cdc08f20307cbac106"
   },
   {
    "folio": "119r",
    "sha256": "8c59fd332638507cf050af03149353b0bc5923deb45b6693b3ecb2b55e078a5c"
+  },
+  {
+   "folio": "11r",
+   "sha256": "7e094b6eacafef4ee365dd244b7493e4d518dbd37a2b241e3b9549bef327d8d7"
+  },
+  {
+   "folio": "12r",
+   "sha256": "057e6b0c59a64d75c9bdda472e72ff3cf1555265188495ddc9820b9f69050aff"
   },
   {
    "folio": "169r",
@@ -39,9 +51,85 @@
   {
    "folio": "198r",
    "sha256": "053dc0afe2960831a275cdabe75a46fb17b5daff1e156573efc9e62b12ccb6d0"
+  },
+  {
+   "folio": "65v",
+   "sha256": "1e2fd98a1de06573ab2a45349d6cad5741f6c6fb4a4caf7365ce7df2b91440b8"
+  },
+  {
+   "folio": "66r",
+   "sha256": "f5fad6f404fa6290f6c7fc2398e8c9d45e24fa6b6cf12e86cc016af2d96e0344"
+  },
+  {
+   "folio": "66v",
+   "sha256": "097efd3f3cd636fb787a52d55eabc5d0cd8c8b40e7e9b6dee4c38770e4e6eb3a"
+  },
+  {
+   "folio": "67r",
+   "sha256": "9f83ca09f38d68db8bb0b9c5d13cfb6eb8e093e531142b253bf5fb01b27ab9a1"
+  },
+  {
+   "folio": "69r",
+   "sha256": "0604314a994f9dde3ca4a6820c5ed8255ec1d6454aaf50151b0024622379f5d3"
+  },
+  {
+   "folio": "69v",
+   "sha256": "8f45ef561f83bcd8fe3a22a48bf636b3ddba57675ac3457b20ce43899dd9ecd8"
+  },
+  {
+   "folio": "70r",
+   "sha256": "8dd138604c910a218617f7a7c78537906ec56b2de5834f639ec88094fd8d8e7e"
+  },
+  {
+   "folio": "70v",
+   "sha256": "cbb2eedea160d3a256159a4d7051fb141d25454dc5edf7a03f6e98cb7ba16536"
+  },
+  {
+   "folio": "71r",
+   "sha256": "e2296818d88e481f31c213617d09297ac889d30bd4e903e9a932dd34015a0d5a"
+  },
+  {
+   "folio": "71v",
+   "sha256": "7503a0c6ad77edfb570d950fc28f0073df20853be450d67f6bd2d1ee92a63db5"
+  },
+  {
+   "folio": "72r",
+   "sha256": "ffb058225817e4f7746d4e798ccf1044064741f2f68b63de53eb8c332a497367"
+  },
+  {
+   "folio": "72v",
+   "sha256": "b34dc8f728ca45fbd106e1850cce73a14553df1f52ae062e6ece560de97c555f"
+  },
+  {
+   "folio": "73r",
+   "sha256": "508f00def6aebe8240a61e48bedbc2c2d75528d4409e99fa964b1f703970bc55"
+  },
+  {
+   "folio": "73v",
+   "sha256": "aa97293cb9247d864d48046b61e6a16f721719a9255e221c6d7bb90fa3cb8eb7"
+  },
+  {
+   "folio": "74r",
+   "sha256": "decab436ec560058bf0bc67e8b1ddfc769ea821fa51d6cf62b23cfa09e8eb447"
+  },
+  {
+   "folio": "74v",
+   "sha256": "4d36d72a64bfd9bc883fe542686e5565edecdfdbb4efb3e272077f0fbe769c8d"
+  },
+  {
+   "folio": "75r",
+   "sha256": "a8eddaa6ee5e80a830fabc291f6511f9af24d14e10c9006bd19d308aa8ec056b"
+  },
+  {
+   "folio": "8r",
+   "sha256": "ff246cbf13bd57a85e982d5743d70cce0118601cc910e06db765761922fdad5d"
+  },
+  {
+   "folio": "9r",
+   "sha256": "68ba8a720d63f43b4c621977a0edead6bc79a1cc1fdce2c91ab78072cd8c5dd8"
   }
  ],
- "annotation_sha256": "c13a1ba0211e89261b32b83c9533550dc36270503298382cd0b28c12c549f64f",
+ "annotation_sha256": "81eced9197864c19cc11b75c5ffd6d944434180881e00d7cdfd895ba296f36a0",
  "glyphs": [
   {
    "id": "ext_0079_01",
@@ -411,7 +499,7 @@
    "id": "ext_0044_01",
    "label": "D",
    "char": "D",
-   "quality": "B",
+   "quality": "R",
    "folio": "180r",
    "line": 0,
    "bbox": [
@@ -749,7 +837,7 @@
    "id": "ext_0056_01",
    "label": "V",
    "char": "V",
-   "quality": "B",
+   "quality": "R",
    "folio": "172r",
    "line": 0,
    "bbox": [
@@ -775,7 +863,7 @@
    "id": "ext_0050_01",
    "label": "P",
    "char": "P",
-   "quality": "B",
+   "quality": "R",
    "folio": "172r",
    "line": 0,
    "bbox": [
@@ -801,7 +889,7 @@
    "id": "ext_0050_02",
    "label": "P",
    "char": "P",
-   "quality": "B",
+   "quality": "R",
    "folio": "172r",
    "line": 0,
    "bbox": [
@@ -853,7 +941,7 @@
    "id": "ext_0043_01",
    "label": "C",
    "char": "C",
-   "quality": "B",
+   "quality": "R",
    "folio": "169r",
    "line": 0,
    "bbox": [
@@ -1113,7 +1201,7 @@
    "id": "ext_0047_01",
    "label": "G",
    "char": "G",
-   "quality": "B",
+   "quality": "R",
    "folio": "119r",
    "line": 0,
    "bbox": [
@@ -1186,6 +1274,1384 @@
    "provenance": "model-assisted",
    "crop": "crops/ext_0042_01.png",
    "crop_sha256": "c1a9e60d443d21755d2f2405e096705e722737b96eb798cf5413b30077989d92"
+  },
+  {
+   "id": "ext_0048_01",
+   "label": "H",
+   "char": "H",
+   "quality": "A",
+   "folio": "65v",
+   "line": 0,
+   "bbox": [
+    628,
+    1064,
+    666,
+    1109
+   ],
+   "cut": [
+    628.0,
+    667.0
+   ],
+   "advance": 39.0,
+   "lsb": 0.0,
+   "baseline_page_y": 1103.0,
+   "baseline": 39.0,
+   "note": "red-touched capital of \"Hoc\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0048_01.png",
+   "crop_sha256": "a8b348fa9a6a8c1bc2f0842f169149ac579b0ae73d9fdebcc781bb83c4396ed9"
+  },
+  {
+   "id": "ext_0048_02",
+   "label": "H",
+   "char": "H",
+   "quality": "R",
+   "folio": "66r",
+   "line": 0,
+   "bbox": [
+    203,
+    626,
+    241,
+    674
+   ],
+   "cut": [
+    203.0,
+    241.0
+   ],
+   "advance": 38.0,
+   "lsb": 0.0,
+   "baseline_page_y": 664.0,
+   "baseline": 38.0,
+   "note": "red-touched capital of \"Hic\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0048_02.png",
+   "crop_sha256": "06235bc7dd9b257a3aee298341cf90955b31a87025b56763bfa2820e65882fc0"
+  },
+  {
+   "id": "ext_0048_03",
+   "label": "H",
+   "char": "H",
+   "quality": "A",
+   "folio": "67r",
+   "line": 0,
+   "bbox": [
+    326,
+    946,
+    368,
+    996
+   ],
+   "cut": [
+    326.0,
+    368.0
+   ],
+   "advance": 42.0,
+   "lsb": 0.0,
+   "baseline_page_y": 988.0,
+   "baseline": 42.0,
+   "note": "red-touched capital of \"Hic\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0048_03.png",
+   "crop_sha256": "76c3218016d3f628e1de20fa082aa29c5d5d9f2bf1b37b019fecd136dbd9a6da"
+  },
+  {
+   "id": "ext_0048_04",
+   "label": "H",
+   "char": "H",
+   "quality": "A",
+   "folio": "72r",
+   "line": 0,
+   "bbox": [
+    417,
+    953,
+    456,
+    1000
+   ],
+   "cut": [
+    416.0,
+    455.5
+   ],
+   "advance": 39.5,
+   "lsb": 1.0,
+   "baseline_page_y": 990.0,
+   "baseline": 37.0,
+   "note": "red-touched capital of \"Hec\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0048_04.png",
+   "crop_sha256": "c8216a6239b145793c166076cc8f8a7a514ff2e5f1628f81db83f498ba579eab"
+  },
+  {
+   "id": "ext_0046_01",
+   "label": "F",
+   "char": "F",
+   "quality": "A",
+   "folio": "66r",
+   "line": 0,
+   "bbox": [
+    439,
+    506,
+    470,
+    556
+   ],
+   "cut": [
+    439.0,
+    470.0
+   ],
+   "advance": 31.0,
+   "lsb": 0.0,
+   "baseline_page_y": 552.0,
+   "baseline": 46.0,
+   "note": "red-touched capital of \"Fuit\"; flourish to the left of the foot cut",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0046_01.png",
+   "crop_sha256": "a03df1acc4f0b509e96529aeb8c77f72726d04affffedb52be02c5b298cd33b0"
+  },
+  {
+   "id": "ext_0046_02",
+   "label": "F",
+   "char": "F",
+   "quality": "A",
+   "folio": "10v",
+   "line": 0,
+   "bbox": [
+    642,
+    616,
+    674,
+    665
+   ],
+   "cut": [
+    642.0,
+    666.0
+   ],
+   "advance": 24.0,
+   "lsb": 0.0,
+   "baseline_page_y": 658.0,
+   "baseline": 42.0,
+   "note": "red-touched capital of \"Francisci\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0046_02.png",
+   "crop_sha256": "3a101c593ff2e3eb476aa49bd1cda2e36e144beb1ed667ac2a716b73cdbe899d"
+  },
+  {
+   "id": "ext_004e_01",
+   "label": "N",
+   "char": "N",
+   "quality": "A",
+   "folio": "72v",
+   "line": 0,
+   "bbox": [
+    409,
+    736,
+    480,
+    792
+   ],
+   "cut": [
+    427.0,
+    479.5
+   ],
+   "advance": 52.5,
+   "lsb": -18.0,
+   "baseline_page_y": 778.0,
+   "baseline": 42.0,
+   "note": "red-touched capital of \"Non\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_004e_01.png",
+   "crop_sha256": "236bd3ec1d8a7cf03cc3904e7b462a916ac97a1cb9ae285f889b1fbe1fee33d9"
+  },
+  {
+   "id": "ext_004e_02",
+   "label": "N",
+   "char": "N",
+   "quality": "A",
+   "folio": "73v",
+   "line": 0,
+   "bbox": [
+    894,
+    998,
+    955,
+    1057
+   ],
+   "cut": [
+    907.0,
+    955.0
+   ],
+   "advance": 48.0,
+   "lsb": -13.0,
+   "baseline_page_y": 1043.0,
+   "baseline": 45.0,
+   "note": "red-touched capital of \"Nunc\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_004e_02.png",
+   "crop_sha256": "dc9e09f927ec22ab29e714cec2c839a4744058e18be25d9ff48aa86be7387cef"
+  },
+  {
+   "id": "ext_004e_03",
+   "label": "N",
+   "char": "N",
+   "quality": "A",
+   "folio": "75r",
+   "line": 0,
+   "bbox": [
+    190,
+    634,
+    255,
+    691
+   ],
+   "cut": [
+    206.0,
+    255.0
+   ],
+   "advance": 49.0,
+   "lsb": -16.0,
+   "baseline_page_y": 679.0,
+   "baseline": 45.0,
+   "note": "red-touched capital of \"Nos\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_004e_03.png",
+   "crop_sha256": "b7c96875e1293864ce786424bdf688cfdf5923497a34c6815cab4ec2a6d5e9b6"
+  },
+  {
+   "id": "ext_004e_04",
+   "label": "N",
+   "char": "N",
+   "quality": "A",
+   "folio": "75r",
+   "line": 0,
+   "bbox": [
+    517,
+    1119,
+    582,
+    1176
+   ],
+   "cut": [
+    529.0,
+    582.0
+   ],
+   "advance": 53.0,
+   "lsb": -12.0,
+   "baseline_page_y": 1163.0,
+   "baseline": 44.0,
+   "note": "red-touched capital of \"Nescis\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_004e_04.png",
+   "crop_sha256": "2cc2f73ee4c1eecf5e5490afb3eb7380f045053f7888e75c06ae47b8c7a42d6c"
+  },
+  {
+   "id": "ext_004d_01",
+   "label": "M",
+   "char": "M",
+   "quality": "A",
+   "folio": "71r",
+   "line": 0,
+   "bbox": [
+    689,
+    587,
+    748,
+    641
+   ],
+   "cut": [
+    703.0,
+    748.0
+   ],
+   "advance": 45.0,
+   "lsb": -14.0,
+   "baseline_page_y": 627.0,
+   "baseline": 40.0,
+   "note": "red-touched capital of \"Mitte\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_004d_01.png",
+   "crop_sha256": "d8089e7a316591abf7764e867b340f41a9503b5ea8d01d859cd142f88b5b2e49"
+  },
+  {
+   "id": "ext_004d_02",
+   "label": "M",
+   "char": "M",
+   "quality": "A",
+   "folio": "75r",
+   "line": 0,
+   "bbox": [
+    658,
+    1074,
+    717,
+    1120
+   ],
+   "cut": [
+    667.0,
+    717.0
+   ],
+   "advance": 50.0,
+   "lsb": -9.0,
+   "baseline_page_y": 1116.0,
+   "baseline": 42.0,
+   "note": "red-touched capital of \"Michi\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_004d_02.png",
+   "crop_sha256": "30dfbbbe54838ccfca207c77e0f9c39a4cf61826ea0bc165497bf60059d025da"
+  },
+  {
+   "id": "ext_004d_03",
+   "label": "M",
+   "char": "M",
+   "quality": "A",
+   "folio": "10v",
+   "line": 0,
+   "bbox": [
+    710,
+    794,
+    752,
+    840
+   ],
+   "cut": [
+    709.0,
+    752.0
+   ],
+   "advance": 43.0,
+   "lsb": 1.0,
+   "baseline_page_y": 829.0,
+   "baseline": 35.0,
+   "note": "red-touched capital of \"Marcij\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_004d_03.png",
+   "crop_sha256": "724eb10233b73324b809a40b4d5e8b26ed434cc996466d9cf3fe8658b85dc86d"
+  },
+  {
+   "id": "ext_0051_01",
+   "label": "Q",
+   "char": "Q",
+   "quality": "A",
+   "folio": "70v",
+   "line": 0,
+   "bbox": [
+    425,
+    414,
+    470,
+    455
+   ],
+   "cut": [
+    424.0,
+    470.0
+   ],
+   "advance": 46.0,
+   "lsb": 1.0,
+   "baseline_page_y": 451.0,
+   "baseline": 37.0,
+   "note": "red-touched capital of \"Quem\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0051_01.png",
+   "crop_sha256": "f55250002f15a17c6a3463678411a7d88008301547becd7d35d80e442c0be8f8"
+  },
+  {
+   "id": "ext_0051_02",
+   "label": "Q",
+   "char": "Q",
+   "quality": "A",
+   "folio": "66v",
+   "line": 0,
+   "bbox": [
+    685,
+    314,
+    735,
+    357
+   ],
+   "cut": [
+    685.0,
+    735.5
+   ],
+   "advance": 50.5,
+   "lsb": 0.0,
+   "baseline_page_y": 351.0,
+   "baseline": 37.0,
+   "note": "red-touched capital of \"Quotquot\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0051_02.png",
+   "crop_sha256": "e5888d559c6843e1def16eb1acb786708e3630f4cdc725afa85b14b3ee354476"
+  },
+  {
+   "id": "ext_0051_03",
+   "label": "Q",
+   "char": "Q",
+   "quality": "A",
+   "folio": "65v",
+   "line": 0,
+   "bbox": [
+    433,
+    573,
+    473,
+    611
+   ],
+   "cut": [
+    432.0,
+    473.0
+   ],
+   "advance": 41.0,
+   "lsb": 1.0,
+   "baseline_page_y": 607.0,
+   "baseline": 34.0,
+   "note": "red-touched capital of \"Qui\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0051_03.png",
+   "crop_sha256": "6058cc2143d64924d9c98c110dec54ece45dccf1886fd78e35c445b89a925fbb"
+  },
+  {
+   "id": "ext_0052_01",
+   "label": "R",
+   "char": "R",
+   "quality": "A",
+   "folio": "70v",
+   "line": 0,
+   "bbox": [
+    776,
+    413,
+    809,
+    458
+   ],
+   "cut": [
+    776.0,
+    809.0
+   ],
+   "advance": 33.0,
+   "lsb": 0.0,
+   "baseline_page_y": 454.0,
+   "baseline": 41.0,
+   "note": "red-touched capital of \"Respondit\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0052_01.png",
+   "crop_sha256": "bd2b06e898ac8c80024cc9bfa04e5983485df0a2c277cbdd7a1743e38c2cecbf"
+  },
+  {
+   "id": "ext_0052_02",
+   "label": "R",
+   "char": "R",
+   "quality": "A",
+   "folio": "73v",
+   "line": 0,
+   "bbox": [
+    778,
+    419,
+    839,
+    470
+   ],
+   "cut": [
+    793.0,
+    838.5
+   ],
+   "advance": 45.5,
+   "lsb": -15.0,
+   "baseline_page_y": 461.0,
+   "baseline": 42.0,
+   "note": "red-touched capital of \"Respondit\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0052_02.png",
+   "crop_sha256": "83c8fd65e5bdb646319c3dea55eadbf2acc30c37c118ece3b658aa2e85103594"
+  },
+  {
+   "id": "ext_0052_03",
+   "label": "R",
+   "char": "R",
+   "quality": "A",
+   "folio": "73r",
+   "line": 0,
+   "bbox": [
+    662,
+    566,
+    710,
+    613
+   ],
+   "cut": [
+    668.0,
+    710.0
+   ],
+   "advance": 42.0,
+   "lsb": -6.0,
+   "baseline_page_y": 609.0,
+   "baseline": 43.0,
+   "note": "red-touched capital of \"Respondit\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0052_03.png",
+   "crop_sha256": "e1d3a04187a48e0e9a45c07c367cae89a613116a3d76dbeac2bb96f409b01250"
+  },
+  {
+   "id": "ext_0052_04",
+   "label": "R",
+   "char": "R",
+   "quality": "A",
+   "folio": "69r",
+   "line": 0,
+   "bbox": [
+    664,
+    849,
+    696,
+    891
+   ],
+   "cut": [
+    664.0,
+    695.5
+   ],
+   "advance": 31.5,
+   "lsb": 0.0,
+   "baseline_page_y": 888.0,
+   "baseline": 39.0,
+   "note": "red-touched capital of \"Recumbentibus\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0052_04.png",
+   "crop_sha256": "c709b34cfa83cf5b8549fb49441c5f2f4378d9781d036f64fb307e843025ccd8"
+  },
+  {
+   "id": "ext_004a_01",
+   "label": "J",
+   "char": "J",
+   "quality": "A",
+   "folio": "70r",
+   "line": 0,
+   "bbox": [
+    527,
+    953,
+    553,
+    1001
+   ],
+   "cut": [
+    532.0,
+    553.0
+   ],
+   "advance": 21.0,
+   "lsb": -5.0,
+   "baseline_page_y": 993.0,
+   "baseline": 40.0,
+   "note": "red-touched capital of \"Judas\"; the scribe writes I and J alike",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_004a_01.png",
+   "crop_sha256": "a5e7221065977bc0fe674f90094c37b201a94234f5399abf57bf124e56d33f09"
+  },
+  {
+   "id": "ext_004a_02",
+   "label": "J",
+   "char": "J",
+   "quality": "R",
+   "folio": "66r",
+   "line": 0,
+   "bbox": [
+    402,
+    998,
+    430,
+    1055
+   ],
+   "cut": [
+    406.0,
+    430.0
+   ],
+   "advance": 24.0,
+   "lsb": -4.0,
+   "baseline_page_y": 1039.0,
+   "baseline": 41.0,
+   "note": "red-touched capital of \"In\"; the scribe writes I and J alike",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_004a_02.png",
+   "crop_sha256": "2a96a772517786d76b4f2ba392aba3469f30d558c89a3a47b1a2beb6bc2427a9"
+  },
+  {
+   "id": "ext_0049_02",
+   "label": "I",
+   "char": "I",
+   "quality": "R",
+   "folio": "66r",
+   "line": 0,
+   "bbox": [
+    214,
+    1158,
+    237,
+    1212
+   ],
+   "cut": [
+    214.0,
+    237.0
+   ],
+   "advance": 23.0,
+   "lsb": 0.0,
+   "baseline_page_y": 1199.0,
+   "baseline": 41.0,
+   "note": "red-touched capital of \"In\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0049_02.png",
+   "crop_sha256": "44b5a788ac4664c4e460646b07bee2c8460c3709ccfbceec85c37af4814bee50"
+  },
+  {
+   "id": "ext_0047_03",
+   "label": "G",
+   "char": "G",
+   "quality": "A",
+   "folio": "73v",
+   "line": 0,
+   "bbox": [
+    775,
+    629,
+    833,
+    671
+   ],
+   "cut": [
+    775.0,
+    826.0
+   ],
+   "advance": 51.0,
+   "lsb": 0.0,
+   "baseline_page_y": 667.0,
+   "baseline": 38.0,
+   "note": "red-touched capital of \"Gens\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0047_03.png",
+   "crop_sha256": "27ed0d6580552f589f1e09b67694f184198642e06b62f7923ebb526ad7b07f07"
+  },
+  {
+   "id": "ext_0056_02",
+   "label": "V",
+   "char": "V",
+   "quality": "A",
+   "folio": "70v",
+   "line": 0,
+   "bbox": [
+    712,
+    621,
+    757,
+    665
+   ],
+   "cut": [
+    711.0,
+    757.0
+   ],
+   "advance": 46.0,
+   "lsb": 1.0,
+   "baseline_page_y": 662.0,
+   "baseline": 41.0,
+   "note": "red-touched capital of \"Ut\"; the scribe writes U and V alike",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0056_02.png",
+   "crop_sha256": "b6d2d46cf3ee203e829d73f00f6daa553b2f22639b39a1ec5cbd0e7e0850f35f"
+  },
+  {
+   "id": "ext_0056_03",
+   "label": "V",
+   "char": "V",
+   "quality": "A",
+   "folio": "73r",
+   "line": 0,
+   "bbox": [
+    434,
+    1007,
+    492,
+    1048
+   ],
+   "cut": [
+    434.0,
+    493.0
+   ],
+   "advance": 59.0,
+   "lsb": 0.0,
+   "baseline_page_y": 1044.0,
+   "baseline": 37.0,
+   "note": "red-touched capital of \"Ut\"; the scribe writes U and V alike",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0056_03.png",
+   "crop_sha256": "02e0ae48e1a12ef28d61ffe2d6c4d177ec15d8afadd0ac57219d5384c6cbf602"
+  },
+  {
+   "id": "ext_004c_03",
+   "label": "L",
+   "char": "L",
+   "quality": "A",
+   "folio": "69v",
+   "line": 0,
+   "bbox": [
+    670,
+    748,
+    694,
+    792
+   ],
+   "cut": [
+    672.0,
+    694.5
+   ],
+   "advance": 22.5,
+   "lsb": -2.0,
+   "baseline_page_y": 787.0,
+   "baseline": 39.0,
+   "note": "red-touched capital of \"Linguis\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_004c_03.png",
+   "crop_sha256": "a6b58ed8c6311c63e43c7508c08b7925ffefcfa5f44978b8ad95d152d4260e57"
+  },
+  {
+   "id": "ext_0042_02",
+   "label": "B",
+   "char": "B",
+   "quality": "A",
+   "folio": "10v",
+   "line": 0,
+   "bbox": [
+    633,
+    840,
+    669,
+    884
+   ],
+   "cut": [
+    639.0,
+    669.0
+   ],
+   "advance": 30.0,
+   "lsb": -6.0,
+   "baseline_page_y": 881.0,
+   "baseline": 41.0,
+   "note": "red-touched capital of \"Benedicte\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0042_02.png",
+   "crop_sha256": "fc0ee9039957c40a33ada8413a5022c9124b250053c4af89a642faca29a0a152"
+  },
+  {
+   "id": "ext_0057_01",
+   "label": "W",
+   "char": "W",
+   "quality": "A",
+   "folio": "11r",
+   "line": 0,
+   "bbox": [
+    521,
+    314,
+    564,
+    353
+   ],
+   "cut": [
+    521.0,
+    565.5
+   ],
+   "advance": 44.5,
+   "lsb": 0.0,
+   "baseline_page_y": 347.0,
+   "baseline": 33.0,
+   "note": "red-touched capital of \"Wulframi\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0057_01.png",
+   "crop_sha256": "02abd9d2cc829d46cba7bbb66077fa68b1ad41690f5a89cb18001754a5e3bc84"
+  },
+  {
+   "id": "ext_0058_01",
+   "label": "X",
+   "char": "X",
+   "quality": "R",
+   "folio": "8r",
+   "line": 0,
+   "bbox": [
+    509,
+    785,
+    535,
+    820
+   ],
+   "cut": [
+    509.0,
+    534.5
+   ],
+   "advance": 25.5,
+   "lsb": 0.0,
+   "baseline_page_y": 815.0,
+   "baseline": 30.0,
+   "note": "red-touched capital of \"Xpine\", on show-through",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0058_01.png",
+   "crop_sha256": "a5d96aa905c39ada282c5bd353b6e2523b2f3eb6ccb2909e829929db03e19487"
+  },
+  {
+   "id": "ext_005a_01",
+   "label": "Z",
+   "char": "Z",
+   "quality": "B",
+   "folio": "9r",
+   "line": 0,
+   "bbox": [
+    514,
+    906,
+    537,
+    940
+   ],
+   "cut": [
+    514.0,
+    537.5
+   ],
+   "advance": 23.5,
+   "lsb": 0.0,
+   "baseline_page_y": 936.0,
+   "baseline": 30.0,
+   "note": "red-touched capital of \"Zepherini\", on show-through",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_005a_01.png",
+   "crop_sha256": "7c085e924ea4d7865fa2edd333f2ba46ad292d4b42a1c8e55c48ffe375a204d5"
+  },
+  {
+   "id": "ext_004b_01",
+   "label": "K",
+   "char": "K",
+   "quality": "B",
+   "folio": "12r",
+   "line": 0,
+   "bbox": [
+    454,
+    843,
+    486,
+    882
+   ],
+   "cut": [
+    453.5,
+    486.0
+   ],
+   "advance": 32.5,
+   "lsb": 0.5,
+   "baseline_page_y": 880.0,
+   "baseline": 37.0,
+   "note": "capital of \"Katherine\", written in red ink",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_004b_01.png",
+   "crop_sha256": "6fce0e29840fb3069ba43034899f57c1b3bf128028d070566880c16e1a073c73"
+  },
+  {
+   "id": "ext_002c_01",
+   "label": ",",
+   "char": ",",
+   "quality": "A",
+   "folio": "198r",
+   "line": 0,
+   "bbox": [
+    807,
+    640,
+    816,
+    658
+   ],
+   "cut": [
+    804.5,
+    815.5
+   ],
+   "advance": 11.0,
+   "lsb": 2.5,
+   "baseline_page_y": 651.0,
+   "baseline": 11.0,
+   "note": "hook of an abbreviation (response sign), set on the line as a comma",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_002c_01.png",
+   "crop_sha256": "66068401d563ed6af16f834d02bc9ae548175538e35f42960227d01d292256d6"
+  },
+  {
+   "id": "ext_002c_02",
+   "label": ",",
+   "char": ",",
+   "quality": "A",
+   "folio": "198r",
+   "line": 0,
+   "bbox": [
+    799,
+    967,
+    809,
+    985
+   ],
+   "cut": [
+    799.0,
+    810.5
+   ],
+   "advance": 11.5,
+   "lsb": 0.0,
+   "baseline_page_y": 979.0,
+   "baseline": 12.0,
+   "note": "hook of an abbreviation (response sign), set on the line as a comma",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_002c_02.png",
+   "crop_sha256": "db20e876f09ce87b9ea0a884969441eb3faf80d76d642813db3248a8b8360a42"
+  },
+  {
+   "id": "ext_002c_03",
+   "label": ",",
+   "char": ",",
+   "quality": "R",
+   "folio": "198r",
+   "line": 0,
+   "bbox": [
+    802,
+    694,
+    812,
+    714
+   ],
+   "cut": [
+    800.5,
+    812.0
+   ],
+   "advance": 11.5,
+   "lsb": 1.5,
+   "baseline_page_y": 706.0,
+   "baseline": 12.0,
+   "note": "hook of an abbreviation (response sign), set on the line as a comma",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_002c_03.png",
+   "crop_sha256": "53672e1c51e4b025479c82dea18d14b2b638d2beb5ee034fd72120ce1267a001"
+  },
+  {
+   "id": "ext_0027_01",
+   "label": "'",
+   "char": "'",
+   "quality": "A",
+   "folio": "198r",
+   "line": 0,
+   "bbox": [
+    807,
+    640,
+    816,
+    658
+   ],
+   "cut": [
+    804.5,
+    815.5
+   ],
+   "advance": 11.0,
+   "lsb": 2.5,
+   "baseline_page_y": 681.0,
+   "baseline": 41.0,
+   "note": "same hook as the comma, set high as an apostrophe",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0027_01.png",
+   "crop_sha256": "66068401d563ed6af16f834d02bc9ae548175538e35f42960227d01d292256d6"
+  },
+  {
+   "id": "ext_0027_02",
+   "label": "'",
+   "char": "'",
+   "quality": "A",
+   "folio": "198r",
+   "line": 0,
+   "bbox": [
+    799,
+    967,
+    809,
+    985
+   ],
+   "cut": [
+    799.0,
+    810.5
+   ],
+   "advance": 11.5,
+   "lsb": 0.0,
+   "baseline_page_y": 1008.0,
+   "baseline": 41.0,
+   "note": "same hook as the comma, set high as an apostrophe",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0027_02.png",
+   "crop_sha256": "db20e876f09ce87b9ea0a884969441eb3faf80d76d642813db3248a8b8360a42"
+  },
+  {
+   "id": "ext_003f_01",
+   "label": "?",
+   "char": "?",
+   "quality": "A",
+   "folio": "71r",
+   "line": 0,
+   "bbox": [
+    428,
+    750,
+    462,
+    783
+   ],
+   "cut": [
+    426.0,
+    463.0
+   ],
+   "advance": 37.0,
+   "lsb": 2.0,
+   "baseline_page_y": 787.0,
+   "baseline": 37.0,
+   "note": "the scribe's own question mark, after \"non bibam illum\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_003f_01.png",
+   "crop_sha256": "f54c3cb05e284c77e9fa08d7687000f7ecb55c40b3f67fdb9d13cdb1f2476c61"
+  },
+  {
+   "id": "ext_002d_01",
+   "label": "-",
+   "char": "-",
+   "quality": "A",
+   "folio": "197v",
+   "line": 0,
+   "bbox": [
+    606,
+    927,
+    623,
+    937
+   ],
+   "cut": [
+    606.0,
+    623.0
+   ],
+   "advance": 17.0,
+   "lsb": 0.0,
+   "baseline_page_y": 948.0,
+   "baseline": 21.0,
+   "note": "flat abbreviation stroke, set lower as a hyphen",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_002d_01.png",
+   "crop_sha256": "53b7ad5df0276eb55a5a3c159386f56f549dbf42722e93355b24f3f5815966d0"
+  },
+  {
+   "id": "ext_0043_02",
+   "label": "C",
+   "char": "C",
+   "quality": "A",
+   "folio": "71r",
+   "line": 0,
+   "bbox": [
+    468,
+    753,
+    502,
+    789
+   ],
+   "cut": [
+    467.0,
+    501.5
+   ],
+   "advance": 34.5,
+   "lsb": 1.0,
+   "baseline_page_y": 788.0,
+   "baseline": 35.0,
+   "note": "red-touched capital of \"Cohors\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0043_02.png",
+   "crop_sha256": "2d602c65c13da6e24a24851454b9b1e218febff49e7d702395a749f2dc1b33bb"
+  },
+  {
+   "id": "ext_0043_03",
+   "label": "C",
+   "char": "C",
+   "quality": "A",
+   "folio": "75r",
+   "line": 0,
+   "bbox": [
+    532,
+    378,
+    563,
+    420
+   ],
+   "cut": [
+    532.0,
+    562.5
+   ],
+   "advance": 30.5,
+   "lsb": 0.0,
+   "baseline_page_y": 418.0,
+   "baseline": 40.0,
+   "note": "red-touched capital of \"Crucifige\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0043_03.png",
+   "crop_sha256": "2316f22561abee491950c13c339be126b14ef7d9254eef203803eb7e1ce9433e"
+  },
+  {
+   "id": "ext_0044_02",
+   "label": "D",
+   "char": "D",
+   "quality": "A",
+   "folio": "70v",
+   "line": 0,
+   "bbox": [
+    918,
+    465,
+    967,
+    510
+   ],
+   "cut": [
+    918.0,
+    967.0
+   ],
+   "advance": 49.0,
+   "lsb": 0.0,
+   "baseline_page_y": 508.0,
+   "baseline": 43.0,
+   "note": "red-touched capital of \"Dicit\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0044_02.png",
+   "crop_sha256": "7801c38d832caa8edf87cb3b962f11ca88a5146141f0ebea11516e59314397f8"
+  },
+  {
+   "id": "ext_0054_02",
+   "label": "T",
+   "char": "T",
+   "quality": "A",
+   "folio": "74r",
+   "line": 0,
+   "bbox": [
+    366,
+    296,
+    408,
+    342
+   ],
+   "cut": [
+    366.0,
+    400.5
+   ],
+   "advance": 34.5,
+   "lsb": 0.0,
+   "baseline_page_y": 337.0,
+   "baseline": 41.0,
+   "note": "red-touched capital of \"Tu\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0054_02.png",
+   "crop_sha256": "a1e3c13d03aa0a2bd0ae1c5d8f9beb46ef90db3959b9b7efbd75fc9c8b1919c0"
+  },
+  {
+   "id": "ext_0054_03",
+   "label": "T",
+   "char": "T",
+   "quality": "A",
+   "folio": "74v",
+   "line": 0,
+   "bbox": [
+    856,
+    310,
+    896,
+    356
+   ],
+   "cut": [
+    856.0,
+    888.0
+   ],
+   "advance": 32.0,
+   "lsb": 0.0,
+   "baseline_page_y": 356.0,
+   "baseline": 46.0,
+   "note": "red-touched capital of \"Tunc\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0054_03.png",
+   "crop_sha256": "fca594e4330cb2997c65788160fba73690526f7dd6edad33cf951e395eb32d6d"
+  },
+  {
+   "id": "ext_002c_04",
+   "label": ",",
+   "char": ",",
+   "quality": "A",
+   "folio": "197v",
+   "line": 0,
+   "bbox": [
+    981,
+    1186,
+    990,
+    1203
+   ],
+   "cut": [
+    980.5,
+    991.5
+   ],
+   "advance": 11.0,
+   "lsb": 0.5,
+   "baseline_page_y": 1199.0,
+   "baseline": 13.0,
+   "note": "hook of an abbreviation (response sign), set on the line as a comma",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_002c_04.png",
+   "crop_sha256": "3c28ade526f9bc47dfe6897b178f96b063f9d641de6ea4324dabf7cb5b366696"
+  },
+  {
+   "id": "ext_002c_05",
+   "label": ",",
+   "char": ",",
+   "quality": "A",
+   "folio": "198r",
+   "line": 0,
+   "bbox": [
+    806,
+    588,
+    818,
+    605
+   ],
+   "cut": [
+    806.0,
+    817.5
+   ],
+   "advance": 11.5,
+   "lsb": 0.0,
+   "baseline_page_y": 600.0,
+   "baseline": 12.0,
+   "note": "hook of an abbreviation (response sign), set on the line as a comma",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_002c_05.png",
+   "crop_sha256": "a978ea83a504c4c3ddca3ca47ebcf5a535bd229af8e53e1bb329b84ac7e3fe7c"
+  },
+  {
+   "id": "ext_002c_06",
+   "label": ",",
+   "char": ",",
+   "quality": "A",
+   "folio": "198r",
+   "line": 0,
+   "bbox": [
+    807,
+    534,
+    817,
+    553
+   ],
+   "cut": [
+    806.5,
+    818.0
+   ],
+   "advance": 11.5,
+   "lsb": 0.5,
+   "baseline_page_y": 550.0,
+   "baseline": 16.0,
+   "note": "hook of an abbreviation (response sign), set on the line as a comma",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_002c_06.png",
+   "crop_sha256": "ac7b61bb53735ab427c95742213a0318523235a62eaba5c9cb4494437f6870af"
+  },
+  {
+   "id": "ext_0027_03",
+   "label": "'",
+   "char": "'",
+   "quality": "A",
+   "folio": "197v",
+   "line": 0,
+   "bbox": [
+    981,
+    1186,
+    990,
+    1203
+   ],
+   "cut": [
+    980.5,
+    991.5
+   ],
+   "advance": 11.0,
+   "lsb": 0.5,
+   "baseline_page_y": 1228.0,
+   "baseline": 42.0,
+   "note": "same hook as the comma, set high as an apostrophe",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0027_03.png",
+   "crop_sha256": "3c28ade526f9bc47dfe6897b178f96b063f9d641de6ea4324dabf7cb5b366696"
+  },
+  {
+   "id": "ext_0027_04",
+   "label": "'",
+   "char": "'",
+   "quality": "A",
+   "folio": "198r",
+   "line": 0,
+   "bbox": [
+    806,
+    588,
+    818,
+    605
+   ],
+   "cut": [
+    806.0,
+    817.5
+   ],
+   "advance": 11.5,
+   "lsb": 0.0,
+   "baseline_page_y": 630.0,
+   "baseline": 42.0,
+   "note": "same hook as the comma, set high as an apostrophe",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0027_04.png",
+   "crop_sha256": "a978ea83a504c4c3ddca3ca47ebcf5a535bd229af8e53e1bb329b84ac7e3fe7c"
+  },
+  {
+   "id": "ext_0050_03",
+   "label": "P",
+   "char": "P",
+   "quality": "A",
+   "folio": "72r",
+   "line": 0,
+   "bbox": [
+    201,
+    366,
+    260,
+    422
+   ],
+   "cut": [
+    213.0,
+    260.0
+   ],
+   "advance": 47.0,
+   "lsb": -12.0,
+   "baseline_page_y": 405.0,
+   "baseline": 39.0,
+   "note": "red-touched capital of \"Pontifex\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0050_03.png",
+   "crop_sha256": "c9f8c677f7cdd4fd55b11392462b7314296b88a776d3b5f7a85db2695e6972a3"
+  },
+  {
+   "id": "ext_0044_03",
+   "label": "D",
+   "char": "D",
+   "quality": "A",
+   "folio": "71v",
+   "line": 0,
+   "bbox": [
+    902,
+    953,
+    959,
+    1007
+   ],
+   "cut": [
+    912.0,
+    959.5
+   ],
+   "advance": 47.5,
+   "lsb": -10.0,
+   "baseline_page_y": 1000.0,
+   "baseline": 47.0,
+   "note": "red-touched capital of \"Dicit\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0044_03.png",
+   "crop_sha256": "a4f38f8ed87e750a5f9defb2b338ff7bf4b9fd6f521f839fd7c46f0a8df9e95b"
+  },
+  {
+   "id": "ext_0044_04",
+   "label": "D",
+   "char": "D",
+   "quality": "A",
+   "folio": "71r",
+   "line": 0,
+   "bbox": [
+    203,
+    580,
+    259,
+    634
+   ],
+   "cut": [
+    214.0,
+    260.5
+   ],
+   "advance": 46.5,
+   "lsb": -11.0,
+   "baseline_page_y": 625.0,
+   "baseline": 45.0,
+   "note": "red-touched capital of \"Dixit\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0044_04.png",
+   "crop_sha256": "300d22c37336a402481180042d61cbd38aa1cfcf9b621b6f62d4bae0572c4c70"
+  },
+  {
+   "id": "ext_0041_01",
+   "label": "A",
+   "char": "A",
+   "quality": "A",
+   "folio": "74v",
+   "line": 0,
+   "bbox": [
+    572,
+    694,
+    611,
+    737
+   ],
+   "cut": [
+    578.5,
+    611.0
+   ],
+   "advance": 32.5,
+   "lsb": -6.5,
+   "baseline_page_y": 731.0,
+   "baseline": 37.0,
+   "note": "red-touched capital of \"Ave\"",
+   "provenance": "model-assisted",
+   "crop": "crops/ext_0041_01.png",
+   "crop_sha256": "9159e2c8271d3599e237e5ab97c74644d4187b3232fb403e46831824b0c01db3"
   }
  ]
 }

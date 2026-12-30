@@ -15,7 +15,7 @@
 180r	l	380	397.5	462	A	422	465		from "la"
 182v	⁊	622	642	519	A	484	522		
 180r	T	390	421.5	892	B	851	894	421:851:425:861	red-touched capital, foot cut from r
-180r	D	333	378.5	1107	B	1067	1112		red-touched capital, bowl fused with o
+180r	D	333	378.5	1107	R	1067	1112		red-touched capital, bowl fused with o
 182v	S	905	951	950	R	908	954		broken up by show-through; replaced by 172r
 197r	k	383	413	1122	A	1080	1126		from "katherina"
 197v	w	557.5	598	544	A	507	548		from "walburgis"
@@ -28,11 +28,11 @@
 172r	S	230	266	556	A	517	559		red-touched capital of "Sanctissime"
 172r	I	532	551.5	711	A	670	722		red-touched capital of "Iustus"
 172r	E	476	503	765	A	727	767		red-touched capital of "Et"
-172r	V	231	268.5	1193	B	1156	1199		red-touched capital of "Vox", bowl touches o
-172r	P	463.5	498.5	506	B	465	521		red-touched capital of "Per", bowl fused with e
-172r	P	663.5	695.5	1139	B	1092	1153		red-touched capital of "Per", bowl fused with e
+172r	V	231	268.5	1193	R	1156	1199		red-touched capital of "Vox", bowl touches o
+172r	P	463.5	498.5	506	R	465	521		red-touched capital of "Per", bowl fused with e
+172r	P	663.5	695.5	1139	R	1092	1153		red-touched capital of "Per", bowl fused with e
 172r	O	581.5	622.5	823	A	787	826		red-touched capital of "Oremus"
-169r	C	787	818	1150	B	1114	1152		red-touched capital of "Cui", on show-through
+169r	C	787	818	1150	R	1114	1152		red-touched capital of "Cui", on show-through
 172r	g	539	562	454	B	418	466		from "ignis"; bar cut from n
 172r	g	654.5	675	711	B	680	724		from "germinabit"; bar cut from e
 172r	y	344	365.5	766	R	736	771		from "lylium"; tail ends at a painted frame
@@ -42,6 +42,59 @@
 172r	l	339	352	660	A	621	664		from "leonarde"
 197r	l	389.5	402.5	363	A	318	367		from "leonarde"
 197r	y	583.5	603	746	B	707	757		from "egypciaca"; long tail
-119r	G	253	291.5	406	B	367	410		red-touched capital of "Genuisti"
+119r	G	253	291.5	406	R	367	410		red-touched capital of "Genuisti"
 119r	G	806.5	838	522	B	484	523		red-touched capital of "Genuisti", second time
 115r	B	644	680	618	B	576	622		red-touched capital of "Benedicta"; reads as A today
+65v	H	628	667	1103	A	1063	1112		red-touched capital of "Hoc"
+66r	H	203	241	664	R	624	681		red-touched capital of "Hic"
+67r	H	326	368	988	A	946	1003		red-touched capital of "Hic"
+72r	H	416	455.5	990	A	953	1000		red-touched capital of "Hec"
+66r	F	439	470	552	A	505	524	441:524:462:556	red-touched capital of "Fuit"; flourish to the left of the foot cut
+10v	F	642	666	658	A	614	668	666:614:675:631	red-touched capital of "Francisci"
+72v	N	427	479.5	778	A	735	784	409:776:433:793	red-touched capital of "Non"
+73v	N	907	955	1043	A	997	1047	894:1040:920:1058	red-touched capital of "Nunc"
+75r	N	206	255	679	A	633	684	190:679:216:692	red-touched capital of "Nos"
+75r	N	529	582	1163	A	1118	1168	517:1163:541:1177	red-touched capital of "Nescis"
+71r	M	703	748	627	A	587	631	689:624:709:641	red-touched capital of "Mitte"
+75r	M	667	717	1116	A	1074	1118	658:1108:678:1121	red-touched capital of "Michi"
+10v	M	709	752	829	A	793	846		red-touched capital of "Marcij"
+70v	Q	424	470	451	A	412	458		red-touched capital of "Quem"
+66v	Q	685	735.5	351	A	314	358		red-touched capital of "Quotquot"
+65v	Q	432	473	607	A	571	613		red-touched capital of "Qui"
+70v	R	776	809	454	A	411	459		red-touched capital of "Respondit"
+73v	R	793	838.5	461	A	419	468	775:452:796:470	red-touched capital of "Respondit"
+73r	R	668	710	609	A	565	614	661:600:670:614	red-touched capital of "Respondit"
+69r	R	664	695.5	888	A	847	892		red-touched capital of "Recumbentibus"
+70r	J	532	553	993	A	951	1004	525:951:534:963	red-touched capital of "Judas"; the scribe writes I and J alike
+66r	J	406	430	1039	R	997	1057	400:996:408:1006	red-touched capital of "In"; the scribe writes I and J alike
+66r	I	214	237	1199	R	1158	1212		red-touched capital of "In"
+73v	G	775	826	667	A	629	671	826:627:833:642	red-touched capital of "Gens"
+70v	V	711	757	662	A	620	667		red-touched capital of "Ut"; the scribe writes U and V alike
+73r	V	434	493	1044	A	1005	1049		red-touched capital of "Ut"; the scribe writes U and V alike
+69v	L	672	694.5	787	A	747	793	667:780:674:790	red-touched capital of "Linguis"
+10v	B	639	669	881	A	839	884	628:874:640:887	red-touched capital of "Benedicte"
+11r	W	521	565.5	347	A	312	354		red-touched capital of "Wulframi"
+8r	X	509	534.5	815	R	785	820		red-touched capital of "Xpine", on show-through
+9r	Z	514	537.5	936	B	905	941		red-touched capital of "Zepherini", on show-through
+12r	K	453.5	486	880	B	837	882		capital of "Katherine", written in red ink
+198r	,	804.5	815.5	651	A	639	659		hook of an abbreviation (response sign), set on the line as a comma
+198r	,	799	810.5	979	A	966	987		hook of an abbreviation (response sign), set on the line as a comma
+198r	,	800.5	812	706	R	693	714		hook of an abbreviation (response sign), set on the line as a comma
+198r	'	804.5	815.5	681	A	639	659		same hook as the comma, set high as an apostrophe
+198r	'	799	810.5	1008	A	966	987		same hook as the comma, set high as an apostrophe
+71r	?	426	463	787	A	746	785		the scribe's own question mark, after "non bibam illum"
+197v	-	606	623	948	A	925	937		flat abbreviation stroke, set lower as a hyphen
+71r	C	467	501.5	788	A	750	791		red-touched capital of "Cohors"
+75r	C	532	562.5	418	A	377	421		red-touched capital of "Crucifige"
+70v	D	918	967	508	A	463	512		red-touched capital of "Dicit"
+74r	T	366	400.5	337	A	295	342	400:299:408:310	red-touched capital of "Tu"
+74v	T	856	888	356	A	309	358	888:312:896:323	red-touched capital of "Tunc"
+197v	,	980.5	991.5	1199	A	1186	1205		hook of an abbreviation (response sign), set on the line as a comma
+198r	,	806	817.5	600	A	588	606		hook of an abbreviation (response sign), set on the line as a comma
+198r	,	806.5	818	550	A	534	555		hook of an abbreviation (response sign), set on the line as a comma
+197v	'	980.5	991.5	1228	A	1186	1205		same hook as the comma, set high as an apostrophe
+198r	'	806	817.5	630	A	588	606		same hook as the comma, set high as an apostrophe
+72r	P	213	260	405	A	365	422	200:398:214:408	red-touched capital of "Pontifex"
+71v	D	912	959.5	1000	A	951	1003	901:990:913:1007	red-touched capital of "Dicit"
+71r	D	214	260.5	625	A	580	627	202:617:215:634	red-touched capital of "Dixit"
+74v	A	578.5	611	731	A	693	737	570:722:579:736	red-touched capital of "Ave"

@@ -105,11 +105,21 @@ def test_overflow_fallback_and_missing_are_reported(opened):
     _, rep = pipeline.render(pid, p["pages"][0], p["settings"])
     r = next(iter(rep["regions"].values()))
     assert r["overflow"] and any(i["kind"] == "overflow" and i["level"] == "error" for i in rep["issues"])
-    set_english(pid, "Who? 100 men, he said.")
+    set_english(pid, "Who? 100 men, he said.")  # only digits are left to the font
     p = project.load(pid)
     _, rep = pipeline.render(pid, p["pages"][0], p["settings"])
     r = next(iter(rep["regions"].values()))
-    assert r["fallback"].get("?") == 1 and r["fallback"].get(",") == 1 and r["missing"].get("0") == 2 and not r["overflow"]
+    assert r["fallback"] == {"1": 1} and r["missing"].get("0") == 2 and not r["overflow"]
+
+
+def test_letters_and_punctuation_never_come_from_the_font():
+    text = "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz . , : ; ! ? ' \" - \u2019 \u201c \u201d \u2013 &"
+    for orth in ("modern", "scribal"):
+        for seed in range(4):
+            recs = [g["rec"] for w in typeset.words(text, seed, orth) for g in w["glyphs"]]
+            assert "".join(r["char"] for r in recs) == text.replace(" ", "")
+            assert {r["status"] for r in recs} <= {"original", "ligature", "substitution"}
+            assert {r["char"] for r in recs if r["status"] == "substitution"} >= set("U,;'")  # borrowed strokes are reported as such
 
 
 def test_words_are_never_split_and_typed_breaks_hold():
