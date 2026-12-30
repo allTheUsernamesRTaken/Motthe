@@ -3,6 +3,11 @@
 Opens a scan of a manuscript page, takes the old writing out, and sets modern English in its place in a scribe's own
 letters. Artwork, parchment and everything outside the regions you choose stay pixel for pixel as they were.
 
+![Left: a page of Latin prayers in brown medieval handwriting beside a painted initial Q. Right: the same page with the Latin replaced by English in the same handwriting; the artwork is unchanged.](images/w211-160v-before-after.jpg)
+
+*Left: the scan, Walters Art Museum, Ms. W.211, fol. 160v. Right: the page made with Motthe. The English is a modern composite, and its
+translation has not been checked by an expert.*
+
 ## Run it
 
 ```
