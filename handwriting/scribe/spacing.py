@@ -9,8 +9,20 @@ from .bank import BANK
 CAP = 12  # px: white beyond this no longer reads as part of the letter gap (open sides of c, e, r)
 
 
+_seen = {}
+
+
 def edges(im, bl, xh):
-    """Left and right ink edge per row of the minim zone. NaN where the row has no ink."""
+    """Left and right ink edge per row of the minim zone. NaN where the row has no ink. Remembered per crop: fitting asks often."""
+    key = (id(im), round(bl), xh)
+    if key not in _seen:
+        if len(_seen) > 4000:
+            _seen.clear()
+        _seen[key] = (im, *_edges(im, bl, xh))  # holding the image keeps its id from being used again
+    return _seen[key][1:]
+
+
+def _edges(im, bl, xh):
     a = np.asarray(im)[..., 3] > 127
     left, right = np.full(xh, np.nan), np.full(xh, np.nan)
     top = round(bl) - xh

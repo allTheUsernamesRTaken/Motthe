@@ -13,7 +13,11 @@ from scribe import spacing as SP
 W = np.array([0.30, 0.40, 0.30])
 XH = 34            # minim height of the glyph bank, px
 ASC, DESC = 45, 20  # room above and below the baseline, bank px
-GAP, GAP_MIN, GAP_MAX = 9.25, 6.5, 16.0  # word gap: upper quartile on fol. 160v, and how far a line may squeeze or stretch it
+GAP, GAP_MIN, GAP_MAX = 7.0, 5.6, 12.0  # word gap: median on fol. 160v, and how far a line may squeeze or stretch it
+GAP_GIVE = 2.2      # a gap this many px off costs as much as a word at its narrowest or widest
+DRAWS = 32          # how often each word is drawn; the scribe's letters vary in width, so the drawings do too
+EXTRA_ROW = 8.0     # price of going on to a ruled line the scribe left blank
+SIZE_PRICE = 30.0   # price of smaller letters: 1% of size weighs as much as 0.3 of a line's cost
 RESIDUAL = 0.45    # share of a letter's own ink tone that is kept; matches the variation between neighbours on fol. 160v
 SMALLEST = 0.6
 # Characters English needs and the scribe did not write as such. All are drawn with the scribe's own strokes, never recut or redrawn.
@@ -192,38 +196,63 @@ def _word(text, index, seed, orthography, red_caps, last):
     return dict(text=text, glyphs=gs, width=float(hi - lo))
 
 
+@lru_cache(maxsize=4096)
+def _draws(text, nth, seed, orthography, red_caps):
+    """The same word drawn many times with different letter crops, one drawing per whole pixel of width, narrow to wide."""
+    d = {}
+    for i in range(DRAWS):
+        w = _word(text, nth, f"{seed}.{i}", orthography, red_caps, {})
+        d.setdefault(round(w["width"]), w)
+    return tuple(d[k] for k in sorted(d))
+
+
 def words(text, seed=0, orthography="modern", red_caps=True):
-    """Tokens in order: word dicts, and None for a line break the user typed."""
-    out, last, k = [], {}, 0
+    """Tokens in order: word dicts, and None for a line break the user typed.
+
+    A word dict holds its drawings and their narrowest, usual and widest width. "glyphs" and "width" are those of the usual one.
+    """
+    out, seen = [], {}
     for para in re.split(r"\r?\n", unicodedata.normalize("NFC", text).strip()):
         for w in para.split():
-            out.append(_word(w, k, seed, orthography, red_caps, last))
-            k += 1
+            n = seen[w] = seen.get(w, 0) + 1  # a repeated word gets drawings of its own
+            ds = _draws(w, n, seed, orthography, red_caps)
+            usual = ds[len(ds) // 2]
+            out.append(dict(text=w, draws=ds, lo=ds[0]["width"], hi=ds[-1]["width"], width=usual["width"], glyphs=usual["glyphs"]))
         out.append(None)
     return out[:-1]
 
 
-def _cost(line, slot, last):
-    """How unnatural a line looks: 0 with the scribe's usual word gap, growing as gaps stretch or shrink. None if it cannot fit."""
-    total = sum(w["width"] for w in line)
-    if len(line) == 1:
-        return None if total > slot else 0.0 if last else 0.5 + 9 * (1 - total / slot) ** 2
-    g = (slot - total) / (len(line) - 1)
-    if g < GAP_MIN:
+def _span(w):
+    return max(2.0, w["hi"] - w["lo"])
+
+
+def _slack(n, usual, hi, slot):
+    """Room a line has beyond its usual width, and the most that wider letters and gaps can take up."""
+    return slot - usual - GAP * n, hi - usual + (GAP_MAX - GAP) * n
+
+
+def _cost(n, lo, usual, hi, give, slot, last):
+    """How unnatural a line of n + 1 words looks: 0 at usual letter widths and word gaps, growing as both must stretch or shrink
+    to reach the margin. None if it cannot fit. give = how readily the words change width, sum of their spans squared."""
+    if lo + GAP_MIN * n > slot:
         return None
-    if g >= GAP and last:
+    slack, most = _slack(n, usual, hi, slot)
+    if last and slack >= 0:
         return 0.0
-    if g <= GAP_MAX:
-        return ((g - GAP) / GAP) ** 2
-    return 0.5 + 9 * (1 - (total + GAP * (len(line) - 1)) / slot) ** 2
+    give += (GAP_GIVE * n) ** 2
+    if slack <= most:
+        return slack * slack / give
+    return most * most / give + 1 + ((slack - most) / 12) ** 1.5  # ends short of the margin
 
 
-def flow(tokens, widths, scale):
+def flow(tokens, widths, scale, written=None):
     """Break words into lines so the whole block looks even. Returns (lines, words left over, cost).
 
     Words are never split. Breaks the user typed are kept. If not everything fits, lines are filled from the top.
+    written: how many of the slots carried text on the page; the ones after them are used only if that pays off.
     """
     slots = [w / scale for w in widths]
+    written = len(slots) if written is None else written
     paras, cur = [], []
     for t in tokens:
         if t is None:
@@ -235,6 +264,10 @@ def flow(tokens, widths, scale):
     # best[k] = (cost, lines) after placing all earlier paragraphs in the first k slots
     best = {0: (0.0, [])}
     for words_ in paras:
+        sums = [(0.0, 0.0, 0.0, 0.0)]
+        for w in words_:
+            a = sums[-1]
+            sums.append((a[0] + w["lo"], a[1] + w["width"], a[2] + w["hi"], a[3] + _span(w) ** 2))
         nxt = {}
         for k0, (c0, l0) in best.items():
             if not words_:
@@ -245,15 +278,19 @@ def flow(tokens, widths, scale):
             k = k0
             while state and k < len(slots):
                 step = {}
+                more = EXTRA_ROW if k >= written else 0.0
                 for i, (c, ls) in state.items():
+                    a = sums[i]
                     for j in range(i + 1, len(words_) + 1):
-                        v = _cost(words_[i:j], slots[k], j == len(words_))
+                        z = sums[j]
+                        v = _cost(j - i - 1, z[0] - a[0], z[1] - a[1], z[2] - a[2], z[3] - a[3], slots[k], j == len(words_))
                         if v is None:
                             break
-                        if j not in step or c + v < step[j][0]:
-                            step[j] = (c + v, ls + [words_[i:j]])
+                        v += c + more
+                        if j not in step or v < step[j][0]:
+                            step[j] = (v, ls + [words_[i:j]])
                     # a slot too narrow for the next word is left empty
-                    if words_[i]["width"] > slots[k] and (i not in step or c + 0.3 < step[i][0]):
+                    if words_[i]["lo"] > slots[k] and (i not in step or c + 0.3 < step[i][0]):
                         step[i] = (c + 0.3, ls + [[]])
                 k += 1
                 done = step.pop(len(words_), None)
@@ -271,7 +308,7 @@ def flow(tokens, widths, scale):
     for slot in slots:
         line = []
         while rest and rest[0] is not None:
-            if sum(w["width"] for w in line) + GAP_MIN * len(line) + rest[0]["width"] > slot:
+            if sum(w["lo"] for w in line) + GAP_MIN * len(line) + rest[0]["lo"] > slot:
                 break
             line.append(rest.pop(0))
         if rest and rest[0] is None:
@@ -281,26 +318,61 @@ def flow(tokens, widths, scale):
 
 
 def best_scale(blocks, page_scale, largest=1.0, smallest=SMALLEST):
-    """One letter size for several (tokens, widths) blocks, relative to the original hand.
+    """One letter size for several (tokens, widths, written lines) blocks, relative to the original hand.
 
-    Takes the largest size at which every block fits, then up to 7% less if that gives clearly more even lines.
+    Weighs size against evenness: the largest letters win unless they force cramped or ragged lines or extra rows.
     """
-    def cost(s):
-        t = 0.0
-        for tokens, widths in blocks:
-            lines, left, c = flow(tokens, widths, s * page_scale)
+    return (rate(blocks, page_scale, largest, smallest) or (None, None))[1]
+
+
+def rate(blocks, page_scale, largest=1.0, smallest=SMALLEST):
+    """(price, size) of the best setting, lower is better. None if the text does not fit even at the smallest size."""
+    best = None
+    for d in range(round((largest - smallest) * 100) + 1):
+        s = round(largest - d / 100, 2)
+        price = SIZE_PRICE * (largest - s)
+        if best and price >= best[0]:
+            break  # smaller letters can only cost more
+        total = price
+        for tokens, widths, written in blocks:
+            lines, left, c = flow(tokens, widths, s * page_scale, written)
             if left:
-                return None
-            t += c / max(1, len(lines))
-        return t
-    s = largest
-    while s >= smallest - 1e-9 and cost(s) is None:
-        s -= 0.01
-    if s < smallest - 1e-9:
-        return None
-    options = [round(s - d / 100, 2) for d in range(0, 8) if s - d / 100 >= smallest - 1e-9]
-    scored = [(cost(o) + 1.2 * (s - o), -o) for o in options if cost(o) is not None]
-    return -min(scored)[1]
+                total = None
+                break
+            total += c / max(1, len(lines))
+        if total is not None and (best is None or total < best[0]):
+            best = (total, s)
+    return best
+
+
+def compose(line, room, last=False, align="justify"):
+    """Choose one drawing for every word of a line, and the word gap. Returns (drawings, gap, px short of the margin).
+
+    Looks through all combinations by total width, so that usual drawings and the scribe's usual gap win when they reach the margin.
+    """
+    n = len(line) - 1
+    usual, hi = sum(w["width"] for w in line), sum(w["hi"] for w in line)
+    slack, most = _slack(n, usual, hi, room)
+    if slack >= 0 and (align != "justify" or last and slack > 0.7 * most):
+        return [w["draws"][len(w["draws"]) // 2] for w in line], GAP, slack
+    paths = {0: (0.0, 0.0, ())}
+    for w in line:
+        nxt = {}
+        for d in w["draws"]:
+            charge = ((d["width"] - w["width"]) / _span(w)) ** 2
+            for cost, used, path in paths.values():
+                u, c = used + d["width"], cost + charge
+                if round(u) not in nxt or c < nxt[round(u)][0]:
+                    nxt[round(u)] = (c, u, path + (d,))
+        paths = nxt
+    best = None
+    for cost, used, path in paths.values():
+        gap = min(max((room - used) / n, GAP_MIN), GAP_MAX) if n else GAP
+        short = room - used - gap * n
+        c = cost + ((gap - GAP) / GAP_GIVE) ** 2 + short * short * (100 if short < 0 else 1)
+        if best is None or c < best[0]:
+            best = (c, path, gap, short)
+    return list(best[1]), best[2], best[3]
 
 
 def budget(widths, page_scale, scale=1.0, sample=19.6):
@@ -309,22 +381,22 @@ def budget(widths, page_scale, scale=1.0, sample=19.6):
 
 
 def _tile(word, k):
-    """One word drawn at bank size, then resampled by k. Returns (RGBA array, x offset, y offset) relative to pen and baseline."""
+    """One word drawn at bank size, then resampled by k. Returns (RGBA array, x offset, y offset, letter boxes) relative to pen and baseline."""
     pad = 24
     w, up, down = int(np.ceil(word["width"])) + 2 * pad, 60 + pad, 40 + pad
-    can = Image.new("RGBA", (w + 8, up + down), (0, 0, 0, 0))
+    can, boxes = Image.new("RGBA", (w + 8, up + down), (0, 0, 0, 0)), []
     for g in word["glyphs"]:
         if g["im"] is not None:
             x, y = round(g["x"]) + pad, round(up - g["bl"])
             can.alpha_composite(g["im"], (max(0, x), max(0, y)))
-            g["box"] = [(x - pad) * k, (y - up) * k, (x - pad + g["im"].width) * k, (y - up + g["im"].height) * k]
+            boxes.append((g["rec"], [(x - pad) * k, (y - up) * k, (x - pad + g["im"].width) * k, (y - up + g["im"].height) * k]))
     x0, x1 = int(np.floor(-pad * k)) + 1, int(np.ceil((can.width - pad) * k)) - 1
     y0, y1 = int(np.floor(-up * k)) + 1, int(np.ceil(down * k)) - 1
     t = can.resize((x1 - x0, y1 - y0), Image.BICUBIC if k > 1 else Image.HAMMING,
                    box=(pad + x0 / k, up + y0 / k, pad + x1 / k, up + y1 / k))
     a = np.asarray(t, float)
     a = np.where(a[..., 3:] < 6, 0, a)
-    return a, x0, y0
+    return a, x0, y0, boxes
 
 
 def _lost(allowed, a, x, y):
@@ -336,40 +408,45 @@ def _lost(allowed, a, x, y):
     return int((~ok).sum() + (~allowed[ys[ok], xs[ok]]).sum())
 
 
-def draw(page, allowed, tokens, slots, page_scale, scale, ink_rgb, align="justify"):
+def draw(page, allowed, tokens, slots, page_scale, scale, ink_rgb, align="justify", written=None):
     """Paint the words on a float page array in place.
 
     slots: dicts with x0, x1, y0, y1 = baseline from left to right end. ink_rgb: ink colour of the page being edited.
-    Returns a report with one record per drawn character, lines of text, words that did not fit and clipped pixels.
+    Returns a report with one record per drawn character, lines of text, words that did not fit, clipped pixels, and for each
+    line its word gap and how far from the margin it ends, in px of the glyph bank.
     """
     k = scale * page_scale
-    lines, left, _ = flow(tokens, [s["x1"] - s["x0"] for s in slots], k)
+    lines, left, _ = flow(tokens, [s["x1"] - s["x0"] for s in slots], k, written)
     ref = np.array(bank()["metrics"]["parchment_rgb"], float)
     own = np.array(bank()["metrics"]["ink_rgb"], float) / ref
-    chars, texts, clipped = [], [], []
+    ends = {id(w) for w, nxt in zip(tokens, list(tokens[1:]) + [None]) if w and nxt is None}  # words that close a paragraph
+    chars, texts, clipped, fit = [], [], [], []
     H, WW = allowed.shape
     for n, (line, slot) in enumerate(zip(lines, slots)):
         texts.append(" ".join(w["text"] for w in line))
         if not line:
             continue
-        total = sum(w["width"] for w in line)
         room = (slot["x1"] - slot["x0"]) / k
-        last_line = n == len(lines) - 1 or all(not l for l in lines[n + 1:])
-        gap = GAP
-        if len(line) > 1 and align == "justify" and not last_line:
-            want = (room - total) / (len(line) - 1)
-            gap = want if want <= GAP_MAX else GAP
-        elif len(line) > 1:
-            gap = min(GAP, max(GAP_MIN, (room - total) / (len(line) - 1)))
+        last = id(line[-1]) in ends
         slope = (slot["y1"] - slot["y0"]) / max(1, slot["x1"] - slot["x0"])
-        x = slot["x0"] + (max(0, room - total - gap * (len(line) - 1)) * k / 2 if align == "center" else 0)
-        placed = []
-        for w in line:
-            placed.append((w, *_tile(w, k), round(x), slot["y0"] + slope * (x + w["width"] * k / 2 - slot["x0"])))
-            x += (w["width"] + gap) * k
-        # move the whole line a little if that keeps tails and hooks clear of protected areas
-        nudge = min((0, -1, 1, -2, 2, -3, -4, -5), key=lambda d: (sum(_lost(allowed, a, px + dx, round(by + d * k) + dy) for _, a, dx, dy, px, by in placed) + abs(d) * 1.5))
-        for w, a, dx, dy, px, by in placed:
+        best = None
+        for inset in (0, 3, 6, 10):  # end a little earlier if the line would touch something protected
+            drawn, gap, short = compose(line, room - inset, last, align)
+            x = slot["x0"] + (max(0, short) * k / 2 if align == "center" else 0)
+            placed = []
+            for w in drawn:
+                placed.append((w, *_tile(w, k), round(x), slot["y0"] + slope * (x + w["width"] * k / 2 - slot["x0"])))
+                x += (w["width"] + gap) * k
+            # move the whole line a little if that keeps tails and hooks clear of protected areas
+            nudge, cut = min(((d, sum(_lost(allowed, a, px + dx, round(by + d * k) + dy) for _, a, dx, dy, _, px, by in placed)) for d in (0, -1, 1, -2, 2, -3, -4, -5)),
+                             key=lambda v: v[1] + abs(v[0]) * 1.5)
+            if best is None or cut + 3 * k * k < best[0]:
+                best = (cut, placed, nudge, gap, short + inset)
+            if cut <= 3 * k * k:
+                break
+        _, placed, nudge, gap, short = best
+        fit.append(dict(line=n, last=last, gap=round(float(gap), 2), short=round(float(short), 1)))
+        for w, a, dx, dy, boxes, px, by in placed:
             by += nudge * k
             y0, x0 = round(by) + dy, px + dx
             ty, tx = slice(max(0, -y0), max(0, min(a.shape[0], H - y0))), slice(max(0, -x0), max(0, min(a.shape[1], WW - x0)))
@@ -390,8 +467,6 @@ def draw(page, allowed, tokens, slots, page_scale, scale, ink_rgb, align="justif
             red = _is_red(t[..., :3])[..., None]
             ratio = np.where(red, ratio, ratio * gain)
             page[py, pxs] = reg * (1 - al + al * np.clip(ratio, 0, 1.05))
-            for g in w["glyphs"]:
-                if "box" in g:
-                    bx = g["box"]
-                    chars.append(dict(g["rec"], line=n, box=[round(px + bx[0]), round(by + bx[1]), round(px + bx[2]), round(by + bx[3])]))
-    return dict(lines=texts, overflow=" ".join(w["text"] for w in left), characters=chars, clipped=clipped)
+            for rec, bx in boxes:
+                chars.append(dict(rec, line=n, box=[round(px + bx[0]), round(by + bx[1]), round(px + bx[2]), round(by + bx[3])]))
+    return dict(lines=texts, overflow=" ".join(w["text"] for w in left), characters=chars, clipped=clipped, fit=fit)

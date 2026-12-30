@@ -256,4 +256,34 @@ left to the font. Prompted by the font letters looking added.
   are abbreviation hooks from the litany responses, the hyphen is an abbreviation stroke, and `;` `!` `"` are put together from strokes.
   `?` is the scribe's own, after "non bibam illum".
 - Labels are model-assisted and not checked by a palaeographer. The calendar may be by another hand; its letters look the same to an AI agent.
-- `shared/160v-fit/proof.py` checks for the old size of 77% and stops. It belongs to the letters before this change.
+
+## E5. Lines that fill the column (2026-12-30)
+
+**Result.** The layout trial in `shared/160v-fit` is now what the app does on any page, without hand-picked breaks.
+
+Each word is drawn 32 times. Letter crops differ in width, so the drawings do too ("blessed": 136 to 153 px). Line breaks, drawings
+and word gaps are chosen together so that lines end at the margin. Gaps aim at 7 px, the scribe's median, within 5.6 to 12.
+Letter size is weighed against evenness, and a ruled line the scribe left blank is used only if it pays off.
+
+Same English and same letters, old layout against new. "At the margin" = within a quarter of a letter height, lines that close a
+paragraph not counted.
+
+| Page | Letter size | Lines at the margin | Extra ruled lines |
+|---|---|---|---|
+| W.211 fol. 160v, old wording | 75% to 84% | 5 of 9 to 8 of 9 | 1 to 1 |
+| W.211 fol. 160v, wording of the trial | 89% to 92% | 7 of 9 to 7 of 8 | 1 to 0 |
+| W.172 image 120 | 83% to 88% | 12 of 18 to 17 of 18 | 0 |
+| W.173 image 131 | 78% to 83% | 10 of 20 to 17 of 20 | 0 |
+| W.166 image 151 | 73% to 81% | 7 of 13 to 14 of 14 | 0 |
+| W.168 image 80 | 79% to 86% | 11 of 13 to 14 of 14 | 0 |
+| W.197 image 90 | 100% to 77% | 3 of 9 to 6 of 6 | 4 to 1 |
+
+W.197 is the exception on size: large letters there meant ragged lines and four extra rows. *Letter size* can be set by hand.
+The balance between size and evenness was tuned on these same pages, so they are not an independent test.
+
+**Wording.** Drafts now ask for three complete translations, set each in the real letters and keep the best. If that is still under
+88%, a second request asks for tighter ones. One run each: W.172 96%, fol. 160v 76%. The other wordings stay on offer. A tighter wording can
+lose nuance ("went apart" became "alone"), so the text still needs a reader.
+
+**Also fixed.** Touching letters in a red heading could be taken for a painted initial, leaving the rest of the word unprotected.
+Proposals on 11 real pages are unchanged by the fix.

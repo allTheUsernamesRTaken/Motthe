@@ -190,11 +190,11 @@ def render(pid, page, settings, want_erased=False):
         tk = _remember(("words", r["english"], settings["seed"], i, settings["letters"], settings["red_touches"]),
                        lambda r=r, i=i: typeset.words(r["english"], f"{settings['seed']}-{i}", settings["letters"], settings["red_touches"]), 60)
         sl = slots(r, write, k)
-        blocks[r["id"]] = (tk, sl, [s["x1"] - s["x0"] for s in sl])
+        blocks[r["id"]] = (tk, sl, [s["x1"] - s["x0"] for s in sl], sum(r["lines"][s["line"]]["kind"] == "text" for s in sl))
     size = {}
     if settings["size"] == "fit":
-        whole = typeset.best_scale([(b[0], b[2]) for b in blocks.values()], k) if settings["one_size"] else None
-        own = {rid: whole or typeset.best_scale([(b[0], b[2])], k) for rid, b in blocks.items()}
+        whole = typeset.best_scale([(b[0], *b[2:]) for b in blocks.values()], k) if settings["one_size"] else None
+        own = {rid: whole or typeset.best_scale([(b[0], *b[2:])], k) for rid, b in blocks.items()}
         if settings["one_size"] and not whole and any(own.values()):  # a region that cannot fit must not shrink the others
             own = {rid: v and min(o for o in own.values() if o) for rid, v in own.items()}
         size = {rid: v or typeset.SMALLEST for rid, v in own.items()}
@@ -206,15 +206,15 @@ def render(pid, page, settings, want_erased=False):
     if ink_all is None:
         ink_all = np.array([112.0, 103, 60])
     for r in active:
-        tk, sl, widths = blocks[r["id"]]
-        res = typeset.draw(out, write, tk, sl, k, size[r["id"]], ink_all, settings["align"])
+        tk, sl, widths, written = blocks[r["id"]]
+        res = typeset.draw(out, write, tk, sl, k, size[r["id"]], ink_all, settings["align"], written)
         st = Counter()
         for c in res["characters"]:
             st[c["status"]] += len(c["char"])
         soft = Counter(c["char"] for c in res["characters"] if c["status"] == "fallback")
         gone_ = Counter(c["char"] for c in res["characters"] if c["status"] == "missing")
         info = dict(size=size[r["id"]], lines=res["lines"], overflow=res["overflow"], letters=dict(st), fallback=dict(soft), missing=dict(gone_),
-                    characters=len(r["english"]), room=typeset.budget(widths, k), clipped=res["clipped"],
+                    fit=res["fit"], characters=len(r["english"]), room=typeset.budget(widths, k), clipped=res["clipped"],
                     unused_lines=max(0, len(sl) - len(res["lines"])),
                     from_folios=dict(Counter(c["folio"] for c in res["characters"] if "folio" in c)))
         report["regions"][r["id"]] = info

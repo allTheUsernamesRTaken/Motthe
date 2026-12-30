@@ -43,7 +43,7 @@
       ]
      ],
      "mode": "replace",
-     "english": "so that we, weighed down by sin, may rise by your blessed glory and, led by you, gain eternal rewards.\nPray for us, blessed Judoc, that we merit Christ's promise. Let us pray.",
+     "english": "that your blessed glory may lift us from the weight of sin and you may lead us to eternal rewards.\nBlessed Judoc, pray we merit Christ's promise. Let us pray.",
      "english_status": "edited",
      "source_status": "edited",
      "lines": [
@@ -105,7 +105,14 @@
       {
        "source": "ut qui",
        "note": "The sentence begins on the page before (160r)."
+      },
+      {
+       "source": "Ora pro nobis beate iudoce. Ut digni efficiamur",
+       "note": "\"pray we merit\" shortens \"pray for us, that we may be made worthy\"."
       }
+     ],
+     "alternatives": [
+      "so that we, weighed down by sin, may rise by your blessed glory and, led by you, gain eternal rewards.\nPray for us, blessed Judoc, that we merit Christ's promise. Let us pray."
      ]
     },
     {
@@ -129,7 +136,7 @@
       ]
      ],
      "mode": "replace",
-     "english": "We pray you, almighty God, that we who receive this food of heaven may, by the prayers of your blessed confessor Judoc, be guarded by it against every harm. Through Christ our Lord. Amen.",
+     "english": "O almighty God, through the prayers of blessed Judoc, your confessor, may the heavenly food we have received guard us from all harm. Through Christ our Lord. Amen.",
      "english_status": "edited",
      "source_status": "edited",
      "lines": [
@@ -250,7 +257,14 @@
       {
        "source": "ꝑcepimus",
        "note": "Percepimus, we have received. The prayer is also known with percipimus, we receive."
+      },
+      {
+       "source": "Quesumus omnipotens deus",
+       "note": "\"We pray you\" is only implied by \"O almighty God, may\"."
       }
+     ],
+     "alternatives": [
+      "We pray you, almighty God, that we who receive this food of heaven may, by the prayers of your blessed confessor Judoc, be guarded by it against every harm. Through Christ our Lord. Amen."
      ]
     }
    ],

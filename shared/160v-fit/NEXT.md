@@ -1,5 +1,9 @@
 # Automatic composition for Motthe
 
+> **Now part of the app (2026-12-30).** The composer and the choice between wordings are in `handwriting/motthe/typeset.py` and `draft.py`, results in
+> `handwriting/EXPERIMENTS.md`, E5. These files record the trial. `proof.py` and `measure.py` need the app as it was at commit 4401513.
+> Still open from the list below: hyphenation, matching initials, blind reader checks, and a test on ten new folios.
+
 The first milestone is to reproduce the visual fit of the 160v proof starting with unbroken English paragraphs and the page geometry. Freeze the wording for this test. The second milestone is to reach that standard from a fresh translation on unseen pages. Keep the current app as a control.
 
 ## Starting material

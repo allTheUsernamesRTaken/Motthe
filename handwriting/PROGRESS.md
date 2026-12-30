@@ -1,6 +1,6 @@
 # Progress
 
-**State (2026-12-26):** Motthe runs from this repo alone. Start it with `./run`. Nothing is running in the background.
+**State (2026-12-30):** Motthe runs from this repo alone. Start it with `./run`. Nothing is running in the background.
 
 ## What works
 
@@ -9,15 +9,18 @@
 - Transcription drafts on this computer (Kraken), English drafts through the `claude` command, or typed text with neither.
   Machine drafts, edited text and checked text are marked differently. Uncertain letters and readings are shown.
 - Ink removal that keeps ruling, grain and show-through. English in the scribe's letters, in the ink colour of the page.
+- Lines that fill the column like the scribe's: letters and word gaps are chosen together, blank ruled lines are left alone
+  unless needed (E5). English drafts come in several wordings, and the one that sits best is kept.
 - Warnings for overflow, small letters, cut words, font letters, missing characters and leftover strokes.
 - Full-size PNG export. It is read back and refused if any pixel outside the regions changed.
 
-Checked by 25 tests (`.venv/bin/python -m pytest -q tests`) and 17 steps in a real browser (`tests/browser_check.py`).
+Checked by 29 tests (`.venv/bin/python -m pytest -q tests`) and 17 steps in a real browser (`tests/browser_check.py`).
 
 ## What still needs a person
 
 - Transcription and English. On the outside test page 4 of 19 lines had misreadings, and the draft lost two details.
-- Shortening. English runs longer than abbreviated Latin, so letters often end up at 75 to 85% of the original size.
+- Shortening. English runs longer than abbreviated Latin, so letters often end up at 77 to 88% of the original size.
+  On fol. 160v a wording fitted by hand reaches 92%, the automatic draft 76%.
 - Some artwork. Small gold initials and line fillers can be boxed only in part. Check the red boxes before exporting.
 - Readings, translations and glyph labels in this repo come from an AI agent. No expert has checked them.
 

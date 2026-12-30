@@ -482,8 +482,14 @@ def propose(path, rgb, use_ocr=True):
             kind = "rubric" if isred and h < 1.9 * xh else "initial" if h > 1.3 * xh or w > 1.3 * xh else "mark"
             if kind == "mark" and not isred:
                 continue
-            if any(min(bx[2], b["box"][2]) > max(bx[0], b["box"][0]) and min(bx[3], b["box"][3]) > max(bx[1], b["box"][1]) for b in found[:nblocks]):
-                continue  # already covered by a painted block; what sticks out is pen-work and is kept with it
+            hit = [b for b in found[:nblocks] if min(bx[2], b["box"][2]) > max(bx[0], b["box"][0]) and min(bx[3], b["box"][3]) > max(bx[1], b["box"][1])]
+            if hit:
+                m = 0.15 * xh
+                if not (isred and h < 1.9 * xh and all(bx[0] - m < b["box"][0] and bx[1] - m < b["box"][1] and b["box"][2] < bx[2] + m and b["box"][3] < bx[3] + m for b in hit)):
+                    continue  # already covered by a painted block; what sticks out is pen-work and is kept with it
+                for b in hit:  # letters of a red heading that touch were taken for a painted shape: the whole word counts
+                    found.remove(b)
+                    nblocks -= 1
             found.append(dict(box=bx, kind="rubric" if kind == "mark" else kind))
         # join the words of one rubric line
         found.sort(key=lambda f: (f["kind"], round((f["box"][1] + f["box"][3]) / 2 / pitch), f["box"][0]))

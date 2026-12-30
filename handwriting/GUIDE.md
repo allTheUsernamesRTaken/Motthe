@@ -10,7 +10,8 @@ Start it with `./run`. It opens http://127.0.0.1:8211 in your browser. Stop it w
    yellow ones are red-ink headings, both kept as they are. Pink lines mark written lines, dashed ones blank ruled lines.
 3. **Read the source text.** Letters the reader was unsure of are highlighted. Click a line to see it enlarged, then
    correct it. You can also type or paste the text, several lines at once.
-4. **Draft the English**, or type or paste it. The note under the box says how many characters fit at full size.
+4. **Draft the English**, or type or paste it. A draft is written in several wordings; the one that fits the lines best is used,
+   and the rest are under *other wordings*. Compare them with the source: a shorter one may say less. The note under the box says how many characters fit at full size.
 5. **Look at the result** on the right and fix what is marked. Click a warning to jump to its place.
 6. **Export PNG.** The file has the size of the scan. A JSON report with the same name is saved beside it.
 

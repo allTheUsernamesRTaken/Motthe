@@ -290,7 +290,9 @@ function regionPanel(r) {
     r.expanded && el("details", {}, el("summary", {}, `Expanded reading${r.language ? " (" + r.language + ")" : ""}`), el("p", {}, r.expanded)),
     unsure.length > 0 && el("details", { open: r.english_status !== "checked" }, el("summary", {}, `${unsure.length} uncertain reading${unsure.length > 1 ? "s" : ""}`), ...unsure.map(u => el("p", { class: "note" }, el("b", {}, u.source), " ", u.note))),
     el("div", { class: "head", style: "margin-top:12px" }, el("h3", {}, "Modern English"), engChip, check("english_status", engChip, "Mark checked")),
-    ta, el("div", { class: "meter", id: "meter" }), el("p", { class: "hint" }, "Press Enter to force a line break. Everything else is broken evenly for you."),
+    ta, (r.alternatives || []).length > 0 && el("details", {}, el("summary", {}, `${r.alternatives.length} other wording${r.alternatives.length > 1 ? "s" : ""}`),
+      ...r.alternatives.map((a, i) => el("p", {}, a, " ", el("button", { class: "mini", onclick: () => { snap(); r.alternatives[i] = r.english; r.english = a; r.english_status = "draft"; changed(); panel(); } }, "Use this")))),
+    el("div", { class: "meter", id: "meter" }), el("p", { class: "hint" }, "Press Enter to force a line break. Everything else is broken evenly for you."),
     el("div", { id: "live" }), el("div", { class: "row", style: "margin-top:10px;flex-wrap:wrap" }, S.info.translators[0] && el("button", { onclick: () => run("Translating", "translate", { backend: S.info.translators[0].id, region: r.id }) }, "Redraft region"), S.info.translators[0] && (r.english || "").trim() && el("button", { onclick: () => run("Shortening", "shorten", { region: r.id }) }, "Make it shorter"), el("button", { onclick: remove }, "Delete region"))].filter(Boolean));
   return box;
 }

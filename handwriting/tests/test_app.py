@@ -130,6 +130,34 @@ def test_words_are_never_split_and_typed_breaks_hold():
     assert left and all(w["text"] in "alpha beta gamma delta epsilon".split() for w in left)
 
 
+PRAYER = "that your blessed glory may lift us from the weight of sin and you may lead us to eternal rewards."
+
+
+def test_lines_reach_the_margin_with_gaps_a_scribe_would_leave():
+    widths, k = [630.0, 627.0, 630.0], 36.2 / 34  # the first three lines of fol. 160v
+    tk = typeset.words(PRAYER, "7-0")
+    size = typeset.best_scale([(tk, widths, 3)], k)
+    page, slots = np.full((400, 700, 3), 170.0), [dict(x0=20, x1=20 + w, y0=80 + 60 * i, y1=80 + 60 * i) for i, w in enumerate(widths)]
+    res = typeset.draw(page, np.ones((400, 700), bool), tk, slots, k, size, np.array([100.0, 88, 50]), written=3)
+    assert size >= 0.88 and " ".join(res["lines"]) == PRAYER and not res["overflow"]
+    assert all(abs(f["short"]) < 8.5 and typeset.GAP_MIN <= f["gap"] <= typeset.GAP_MAX for f in res["fit"])
+    ends = [max(c["box"][2] for c in res["characters"] if c["line"] == i) for i in range(3)]
+    assert all(abs(e - s["x1"]) < 10 for e, s in zip(ends, slots))
+
+
+def test_blank_ruled_lines_are_used_only_when_needed():
+    tk = typeset.words(PRAYER, "7-0")
+    lines, left, _ = typeset.flow(tk, [630.0] * 6, 0.9 * 36.2 / 34, written=3)
+    assert not left and sum(map(bool, lines)) == 3
+    lines, left, _ = typeset.flow(typeset.words(PRAYER + " " + PRAYER, "7-0"), [630.0] * 6, 0.9 * 36.2 / 34, written=3)
+    assert not left and sum(map(bool, lines)) > 3
+
+
+def test_repeated_words_are_not_copies():
+    a, b = [tuple(g["rec"]["glyph"] for g in w["glyphs"]) for w in typeset.words("blessed blessed", 1)]
+    assert a != b
+
+
 def test_erasing_leaves_parchment_like_its_surroundings(scan):
     rgb = np.asarray(Image.open(scan).convert("RGB"), float)
     allowed = np.zeros((900, 900), bool)
@@ -178,6 +206,21 @@ def test_draft_keeps_checked_text_and_marks_its_own(opened, monkeypatch):
     now = project.load(pid)["pages"][0]["regions"]
     assert (now[0]["english"], now[0]["english_status"], now[0]["english_by"]) == ("God who", "draft", "test-model")
     assert all(r["english"] == "Checked words." and r["english_status"] == "checked" for r in now[1:])
+
+
+def test_draft_keeps_the_wording_that_fits_and_offers_the_others(opened, monkeypatch):
+    pid, pg = opened
+    p = project.load(pid)
+    p["pages"][0]["regions"][0]["lines"][0]["source"] = "deus qui"
+    project.save(p, pid)
+    long = "God, who left us in this wonderful sacrament a memory of your passion, grant that we may honour it. " * 6
+    good = "God, who left us in this wonderful sacrament a memory of your passion, grant that we may honour it and so feel its fruit."
+    monkeypatch.setattr(draft.shutil, "which", lambda n: "/bin/true")
+    monkeypatch.setattr(draft, "_claude", lambda prompt, model="", system=None: (json.dumps(dict(regions=[
+        dict(id=r["id"], english=[long, good], expanded="Deus qui") for r in json.loads(prompt)["regions"]])), "test-model"))
+    draft.translate(pid, pg)
+    r = project.load(pid)["pages"][0]["regions"][0]
+    assert r["english"] == good and r["alternatives"] == [long.strip()]
 
 
 def test_server_answers_only_this_computer(opened):
