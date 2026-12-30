@@ -1,0 +1,243 @@
+{
+ "page": "W.211 fol. 160v",
+ "width": 1283,
+ "height": 1800,
+ "letter_height": 36.2,
+ "regions": {
+  "r76274f7a": {
+   "size": 0.85,
+   "lines": [
+    "that your blessed glory may lift",
+    "us from the weight of sin and you",
+    "may lead us to eternal rewards.",
+    "Blessed Judoc, pray we merit",
+    "Christ's promise. Let us pray."
+   ],
+   "overflow": "",
+   "letters": {
+    "original": 122,
+    "fallback": 5,
+    "ligature": 2
+   },
+   "fallback": {
+    "B": 1,
+    "J": 1,
+    ",": 1,
+    "'": 1,
+    "L": 1
+   },
+   "missing": {},
+   "characters": 158,
+   "room": 140,
+   "clipped": [],
+   "unused_lines": 0,
+   "from_folios": {
+    "160v": 104,
+    "198r": 3,
+    "172r": 3,
+    "197r": 2,
+    "180r": 4,
+    "182v": 2,
+    "196r": 1,
+    "197v": 3,
+    "169r": 1
+   }
+  },
+  "r8a25d25a": {
+   "size": 0.85,
+   "lines": [
+    "O almighty God,",
+    "through the prayers of",
+    "blessed Judoc, your confessor, may",
+    "the heavenly food we have received",
+    "guard us from all harm. Through",
+    "Christ our Lord. Amen."
+   ],
+   "overflow": "",
+   "letters": {
+    "original": 123,
+    "fallback": 5,
+    "ligature": 8
+   },
+   "fallback": {
+    ",": 3,
+    "J": 1,
+    "L": 1
+   },
+   "missing": {},
+   "characters": 163,
+   "room": 318,
+   "clipped": [
+    {
+     "word": "Judoc,",
+     "line": 2,
+     "pixels": 22,
+     "box": [
+      582,
+      693,
+      596,
+      698
+     ]
+    }
+   ],
+   "unused_lines": 6,
+   "from_folios": {
+    "160v": 101,
+    "197r": 2,
+    "172r": 4,
+    "180r": 11,
+    "182v": 2,
+    "119r": 1,
+    "196r": 3,
+    "198r": 1,
+    "197v": 1,
+    "169r": 1
+   }
+  }
+ },
+ "issues": [
+  {
+   "region": "r76274f7a",
+   "kind": "fallback",
+   "text": "B comes from the font: the scribe's form reads as another letter today",
+   "box": [
+    492,
+    472,
+    539,
+    524
+   ],
+   "level": "info"
+  },
+  {
+   "region": "r76274f7a",
+   "kind": "fallback",
+   "text": "J comes from the font: not in the glyph bank",
+   "box": [
+    653,
+    478,
+    694,
+    531
+   ],
+   "level": "info"
+  },
+  {
+   "region": "r76274f7a",
+   "kind": "fallback",
+   "text": ", comes from the font: not in the glyph bank",
+   "box": [
+    766,
+    509,
+    782,
+    526
+   ],
+   "level": "info"
+  },
+  {
+   "region": "r76274f7a",
+   "kind": "fallback",
+   "text": "' comes from the font: not in the glyph bank",
+   "box": [
+    546,
+    524,
+    569,
+    571
+   ],
+   "level": "info"
+  },
+  {
+   "region": "r76274f7a",
+   "kind": "fallback",
+   "text": "L comes from the font: the scribe's form reads as another letter today",
+   "box": [
+    759,
+    525,
+    804,
+    573
+   ],
+   "level": "info"
+  },
+  {
+   "region": "r8a25d25a",
+   "kind": "clipped",
+   "text": "\u201cJudoc,\u201d touches a protected area or the region edge (22 px cut)",
+   "box": [
+    582,
+    693,
+    596,
+    698
+   ],
+   "level": "warn"
+  },
+  {
+   "region": "r8a25d25a",
+   "kind": "fallback",
+   "text": ", comes from the font: not in the glyph bank",
+   "box": [
+    904,
+    614,
+    920,
+    630
+   ],
+   "level": "info"
+  },
+  {
+   "region": "r8a25d25a",
+   "kind": "fallback",
+   "text": "J comes from the font: not in the glyph bank",
+   "box": [
+    560,
+    689,
+    601,
+    743
+   ],
+   "level": "info"
+  },
+  {
+   "region": "r8a25d25a",
+   "kind": "fallback",
+   "text": ", comes from the font: not in the glyph bank",
+   "box": [
+    664,
+    721,
+    680,
+    737
+   ],
+   "level": "info"
+  },
+  {
+   "region": "r8a25d25a",
+   "kind": "fallback",
+   "text": ", comes from the font: not in the glyph bank",
+   "box": [
+    953,
+    722,
+    969,
+    738
+   ],
+   "level": "info"
+  },
+  {
+   "region": "r8a25d25a",
+   "kind": "fallback",
+   "text": "L comes from the font: the scribe's form reads as another letter today",
+   "box": [
+    641,
+    852,
+    686,
+    900
+   ],
+   "level": "info"
+  }
+ ],
+ "size": 0.85,
+ "changed": 278846,
+ "changed_outside": 0,
+ "changed_protected": 0,
+ "ink": [
+  109,
+  99,
+  57
+ ],
+ "residual_ink": 1e-05,
+ "seconds": 0.67
+}

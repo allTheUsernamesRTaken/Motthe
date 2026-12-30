@@ -1,0 +1,3869 @@
+{
+ "xheight": 32.64,
+ "changed_protected": 0,
+ "changed_outside": 0,
+ "lines": [
+  {
+   "line": "that your blessed glory may lift",
+   "first": 431,
+   "last": 1053,
+   "slot": {
+    "x0": 431,
+    "x1": 1055,
+    "y0": 359.0,
+    "y1": 359.0
+   },
+   "gap": 7.452185662501188,
+   "error_px": 0.0,
+   "report": {
+    "lines": [
+     "that your blessed glory may lift"
+    ],
+    "overflow": "",
+    "characters": [
+     {
+      "char": "t",
+      "status": "original",
+      "reason": "",
+      "glyph": "t_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       431,
+       326,
+       445,
+       360
+      ]
+     },
+     {
+      "char": "h",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0068_02",
+      "folio": "196r",
+      "line": 0,
+      "box": [
+       445,
+       322,
+       471,
+       366
+      ]
+     },
+     {
+      "char": "a",
+      "status": "original",
+      "reason": "",
+      "glyph": "a_002e_h_a_i_r_04",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       472,
+       324,
+       498,
+       360
+      ]
+     },
+     {
+      "char": "t",
+      "status": "original",
+      "reason": "word-final form",
+      "glyph": "t_002e_f_i_n_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       498,
+       325,
+       520,
+       359
+      ]
+     },
+     {
+      "char": "y",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0079_01",
+      "folio": "180r",
+      "line": 0,
+      "box": [
+       526,
+       328,
+       550,
+       371
+      ]
+     },
+     {
+      "char": "o",
+      "status": "original",
+      "reason": "",
+      "glyph": "o_06",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       550,
+       324,
+       573,
+       359
+      ]
+     },
+     {
+      "char": "u",
+      "status": "original",
+      "reason": "",
+      "glyph": "u_18",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       574,
+       325,
+       604,
+       361
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       604,
+       324,
+       625,
+       360
+      ]
+     },
+     {
+      "char": "b",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0062_02",
+      "folio": "172r",
+      "line": 0,
+      "box": [
+       631,
+       323,
+       654,
+       362
+      ]
+     },
+     {
+      "char": "l",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_006c_01",
+      "folio": "180r",
+      "line": 0,
+      "box": [
+       653,
+       323,
+       670,
+       360
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_12",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       670,
+       323,
+       688,
+       359
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       689,
+       323,
+       712,
+       357
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       712,
+       329,
+       734,
+       359
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_05",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       735,
+       327,
+       752,
+       357
+      ]
+     },
+     {
+      "char": "d",
+      "status": "original",
+      "reason": "",
+      "glyph": "d_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       752,
+       323,
+       772,
+       361
+      ]
+     },
+     {
+      "char": "g",
+      "status": "original",
+      "reason": "",
+      "glyph": "g_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       778,
+       327,
+       804,
+       369
+      ]
+     },
+     {
+      "char": "l",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_006c_03",
+      "folio": "197r",
+      "line": 0,
+      "box": [
+       804,
+       320,
+       816,
+       362
+      ]
+     },
+     {
+      "char": "o",
+      "status": "original",
+      "reason": "",
+      "glyph": "o_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       816,
+       328,
+       839,
+       359
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       839,
+       328,
+       862,
+       361
+      ]
+     },
+     {
+      "char": "y",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0079_03",
+      "folio": "182v",
+      "line": 0,
+      "box": [
+       862,
+       326,
+       886,
+       364
+      ]
+     },
+     {
+      "char": "m",
+      "status": "original",
+      "reason": "",
+      "glyph": "m_12",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       893,
+       323,
+       940,
+       361
+      ]
+     },
+     {
+      "char": "a",
+      "status": "original",
+      "reason": "",
+      "glyph": "a_05",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       940,
+       329,
+       963,
+       360
+      ]
+     },
+     {
+      "char": "y",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0079_05",
+      "folio": "198r",
+      "line": 0,
+      "box": [
+       963,
+       325,
+       985,
+       371
+      ]
+     },
+     {
+      "char": "l",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_006c_02",
+      "folio": "172r",
+      "line": 0,
+      "box": [
+       991,
+       324,
+       1003,
+       360
+      ]
+     },
+     {
+      "char": "i",
+      "status": "original",
+      "reason": "",
+      "glyph": "i_17",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1003,
+       327,
+       1017,
+       360
+      ]
+     },
+     {
+      "char": "f",
+      "status": "original",
+      "reason": "",
+      "glyph": "f_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1018,
+       317,
+       1040,
+       357
+      ]
+     },
+     {
+      "char": "t",
+      "status": "original",
+      "reason": "word-final form",
+      "glyph": "t_002e_f_i_n_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1033,
+       325,
+       1055,
+       359
+      ]
+     }
+    ],
+    "clipped": []
+   }
+  },
+  {
+   "line": "us from the weight of sin and you",
+   "first": 433,
+   "last": 1054,
+   "slot": {
+    "x0": 433.344,
+    "x1": 1055,
+    "y0": 415.01596864000004,
+    "y1": 413.1883
+   },
+   "gap": 5.723743289946681,
+   "error_px": 0.0,
+   "report": {
+    "lines": [
+     "us from the weight of sin and you"
+    ],
+    "overflow": "",
+    "characters": [
+     {
+      "char": "u",
+      "status": "original",
+      "reason": "",
+      "glyph": "u_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       433,
+       383,
+       458,
+       415
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_06",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       458,
+       380,
+       480,
+       415
+      ]
+     },
+     {
+      "char": "f",
+      "status": "original",
+      "reason": "",
+      "glyph": "f_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       486,
+       372,
+       508,
+       413
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       501,
+       380,
+       522,
+       416
+      ]
+     },
+     {
+      "char": "o",
+      "status": "original",
+      "reason": "",
+      "glyph": "o_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       522,
+       382,
+       542,
+       413
+      ]
+     },
+     {
+      "char": "m",
+      "status": "original",
+      "reason": "",
+      "glyph": "m_13",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       542,
+       381,
+       585,
+       417
+      ]
+     },
+     {
+      "char": "t",
+      "status": "original",
+      "reason": "",
+      "glyph": "t_05",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       590,
+       382,
+       603,
+       414
+      ]
+     },
+     {
+      "char": "h",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0068_02",
+      "folio": "196r",
+      "line": 0,
+      "box": [
+       603,
+       377,
+       629,
+       421
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_06",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       630,
+       383,
+       646,
+       413
+      ]
+     },
+     {
+      "char": "w",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0077_01",
+      "folio": "197v",
+      "line": 0,
+      "box": [
+       650,
+       380,
+       688,
+       416
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_08",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       689,
+       378,
+       708,
+       414
+      ]
+     },
+     {
+      "char": "i",
+      "status": "original",
+      "reason": "",
+      "glyph": "i_11",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       708,
+       383,
+       722,
+       414
+      ]
+     },
+     {
+      "char": "g",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0067_02",
+      "folio": "172r",
+      "line": 0,
+      "box": [
+       722,
+       385,
+       741,
+       426
+      ]
+     },
+     {
+      "char": "h",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0068_02",
+      "folio": "196r",
+      "line": 0,
+      "box": [
+       739,
+       377,
+       765,
+       421
+      ]
+     },
+     {
+      "char": "t",
+      "status": "original",
+      "reason": "word-final form",
+      "glyph": "t_002e_f_i_n_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       765,
+       384,
+       782,
+       417
+      ]
+     },
+     {
+      "char": "o",
+      "status": "original",
+      "reason": "",
+      "glyph": "o_07",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       788,
+       378,
+       809,
+       413
+      ]
+     },
+     {
+      "char": "f",
+      "status": "original",
+      "reason": "",
+      "glyph": "f_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       810,
+       372,
+       832,
+       412
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_04",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       837,
+       381,
+       859,
+       415
+      ]
+     },
+     {
+      "char": "i",
+      "status": "original",
+      "reason": "",
+      "glyph": "i_18",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       859,
+       379,
+       873,
+       413
+      ]
+     },
+     {
+      "char": "n",
+      "status": "original",
+      "reason": "",
+      "glyph": "n_06",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       873,
+       381,
+       900,
+       415
+      ]
+     },
+     {
+      "char": "a",
+      "status": "original",
+      "reason": "",
+      "glyph": "a_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       906,
+       383,
+       932,
+       415
+      ]
+     },
+     {
+      "char": "n",
+      "status": "original",
+      "reason": "",
+      "glyph": "n_11",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       932,
+       380,
+       959,
+       414
+      ]
+     },
+     {
+      "char": "d",
+      "status": "original",
+      "reason": "",
+      "glyph": "d_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       959,
+       378,
+       979,
+       415
+      ]
+     },
+     {
+      "char": "y",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0079_05",
+      "folio": "198r",
+      "line": 0,
+      "box": [
+       984,
+       380,
+       1006,
+       425
+      ]
+     },
+     {
+      "char": "o",
+      "status": "original",
+      "reason": "",
+      "glyph": "o_09",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1006,
+       380,
+       1029,
+       413
+      ]
+     },
+     {
+      "char": "u",
+      "status": "original",
+      "reason": "",
+      "glyph": "u_08",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1029,
+       385,
+       1055,
+       415
+      ]
+     }
+    ],
+    "clipped": []
+   }
+  },
+  {
+   "line": "may lead us to eternal rewards.",
+   "first": 431,
+   "last": 1055,
+   "slot": {
+    "x0": 431,
+    "x1": 1055,
+    "y0": 466.49685,
+    "y1": 470.45925
+   },
+   "gap": 7.861781537960747,
+   "error_px": 0.0,
+   "report": {
+    "lines": [
+     "may lead us to eternal rewards."
+    ],
+    "overflow": "",
+    "characters": [
+     {
+      "char": "m",
+      "status": "original",
+      "reason": "",
+      "glyph": "m_12",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       431,
+       430,
+       478,
+       469
+      ]
+     },
+     {
+      "char": "a",
+      "status": "original",
+      "reason": "",
+      "glyph": "a_05",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       478,
+       437,
+       501,
+       468
+      ]
+     },
+     {
+      "char": "y",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0079_05",
+      "folio": "198r",
+      "line": 0,
+      "box": [
+       501,
+       433,
+       523,
+       478
+      ]
+     },
+     {
+      "char": "l",
+      "status": "original",
+      "reason": "",
+      "glyph": "l_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       530,
+       428,
+       543,
+       469
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_09",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       543,
+       433,
+       564,
+       469
+      ]
+     },
+     {
+      "char": "a",
+      "status": "original",
+      "reason": "",
+      "glyph": "a_06",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       564,
+       433,
+       592,
+       469
+      ]
+     },
+     {
+      "char": "d",
+      "status": "original",
+      "reason": "",
+      "glyph": "d_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       593,
+       432,
+       612,
+       467
+      ]
+     },
+     {
+      "char": "u",
+      "status": "original",
+      "reason": "",
+      "glyph": "u_17",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       620,
+       433,
+       646,
+       470
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       647,
+       431,
+       670,
+       466
+      ]
+     },
+     {
+      "char": "t",
+      "status": "original",
+      "reason": "",
+      "glyph": "t_08",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       675,
+       433,
+       691,
+       467
+      ]
+     },
+     {
+      "char": "o",
+      "status": "original",
+      "reason": "",
+      "glyph": "o_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       691,
+       437,
+       713,
+       468
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       720,
+       440,
+       737,
+       473
+      ]
+     },
+     {
+      "char": "t",
+      "status": "original",
+      "reason": "",
+      "glyph": "t_06",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       737,
+       434,
+       753,
+       470
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_07",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       753,
+       437,
+       771,
+       469
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       771,
+       435,
+       794,
+       468
+      ]
+     },
+     {
+      "char": "n",
+      "status": "original",
+      "reason": "",
+      "glyph": "n_09",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       793,
+       435,
+       824,
+       470
+      ]
+     },
+     {
+      "char": "a",
+      "status": "original",
+      "reason": "",
+      "glyph": "a_002e_h_a_i_r_05",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       824,
+       434,
+       852,
+       471
+      ]
+     },
+     {
+      "char": "l",
+      "status": "original",
+      "reason": "",
+      "glyph": "l_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       852,
+       429,
+       865,
+       471
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       873,
+       439,
+       896,
+       472
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_12",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       896,
+       434,
+       913,
+       470
+      ]
+     },
+     {
+      "char": "w",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0077_01",
+      "folio": "197v",
+      "line": 0,
+      "box": [
+       914,
+       435,
+       953,
+       472
+      ]
+     },
+     {
+      "char": "a",
+      "status": "original",
+      "reason": "",
+      "glyph": "a_002e_h_a_i_r_05",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       953,
+       435,
+       981,
+       472
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       981,
+       436,
+       1005,
+       469
+      ]
+     },
+     {
+      "char": "d",
+      "status": "original",
+      "reason": "",
+      "glyph": "d_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1003,
+       435,
+       1023,
+       471
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1023,
+       440,
+       1045,
+       470
+      ]
+     },
+     {
+      "char": ".",
+      "status": "original",
+      "reason": "",
+      "glyph": "002e_04",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1047,
+       454,
+       1056,
+       468
+      ]
+     }
+    ],
+    "clipped": []
+   }
+  },
+  {
+   "line": "Blessed Judoc, pray we merit",
+   "first": 496,
+   "last": 1054,
+   "slot": {
+    "x0": 496.0,
+    "x1": 1055,
+    "y0": 521.86352,
+    "y1": 520.6728499999999
+   },
+   "gap": 6.221802153666488,
+   "error_px": 0.0,
+   "report": {
+    "lines": [
+     "Blessed Judoc, pray we merit"
+    ],
+    "overflow": "",
+    "characters": [
+     {
+      "char": "B",
+      "status": "fallback",
+      "reason": "the scribe's form reads as another letter today",
+      "line": 0,
+      "box": [
+       492,
+       472,
+       542,
+       526
+      ]
+     },
+     {
+      "char": "l",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_006c_03",
+      "folio": "197r",
+      "line": 0,
+      "box": [
+       539,
+       482,
+       552,
+       525
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       552,
+       490,
+       570,
+       521
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_05",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       570,
+       487,
+       593,
+       523
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_04",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       594,
+       489,
+       616,
+       523
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_06",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       617,
+       490,
+       632,
+       520
+      ]
+     },
+     {
+      "char": "d",
+      "status": "original",
+      "reason": "",
+      "glyph": "d_04",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       632,
+       483,
+       652,
+       523
+      ]
+     },
+     {
+      "char": "J",
+      "status": "fallback",
+      "reason": "not in the glyph bank",
+      "line": 0,
+      "box": [
+       655,
+       476,
+       698,
+       533
+      ]
+     },
+     {
+      "char": "u",
+      "status": "original",
+      "reason": "",
+      "glyph": "u_09",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       695,
+       492,
+       721,
+       522
+      ]
+     },
+     {
+      "char": "do",
+      "status": "ligature",
+      "reason": "fused form written by the scribe",
+      "glyph": "d_o_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       721,
+       482,
+       755,
+       522
+      ]
+     },
+     {
+      "char": "c",
+      "status": "original",
+      "reason": "",
+      "glyph": "c_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       756,
+       491,
+       770,
+       521
+      ]
+     },
+     {
+      "char": ",",
+      "status": "fallback",
+      "reason": "not in the glyph bank",
+      "line": 0,
+      "box": [
+       767,
+       510,
+       784,
+       527
+      ]
+     },
+     {
+      "char": "p",
+      "status": "original",
+      "reason": "",
+      "glyph": "p_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       786,
+       491,
+       809,
+       530
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       810,
+       487,
+       831,
+       522
+      ]
+     },
+     {
+      "char": "a",
+      "status": "original",
+      "reason": "",
+      "glyph": "a_08",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       830,
+       487,
+       856,
+       521
+      ]
+     },
+     {
+      "char": "y",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0079_05",
+      "folio": "198r",
+      "line": 0,
+      "box": [
+       855,
+       488,
+       877,
+       533
+      ]
+     },
+     {
+      "char": "w",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0077_01",
+      "folio": "197v",
+      "line": 0,
+      "box": [
+       883,
+       486,
+       921,
+       523
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       922,
+       492,
+       940,
+       525
+      ]
+     },
+     {
+      "char": "m",
+      "status": "original",
+      "reason": "",
+      "glyph": "m_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       945,
+       490,
+       984,
+       521
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       984,
+       489,
+       1003,
+       520
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1003,
+       487,
+       1026,
+       520
+      ]
+     },
+     {
+      "char": "i",
+      "status": "original",
+      "reason": "",
+      "glyph": "i_15",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1025,
+       490,
+       1038,
+       525
+      ]
+     },
+     {
+      "char": "t",
+      "status": "original",
+      "reason": "word-final form",
+      "glyph": "t_002e_f_i_n_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1038,
+       491,
+       1054,
+       524
+      ]
+     }
+    ],
+    "clipped": []
+   }
+  },
+  {
+   "line": "Christ's promise. Let us pray.",
+   "first": 431,
+   "last": 1055,
+   "slot": {
+    "x0": 431,
+    "x1": 1055,
+    "y0": 571.0,
+    "y1": 571.0
+   },
+   "gap": 8.57307988047421,
+   "error_px": 0.0,
+   "report": {
+    "lines": [
+     "Christ's promise. Let us pray."
+    ],
+    "overflow": "",
+    "characters": [
+     {
+      "char": "C",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0043_01",
+      "folio": "169r",
+      "line": 0,
+      "box": [
+       431,
+       533,
+       461,
+       568
+      ]
+     },
+     {
+      "char": "h",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0068_01",
+      "folio": "180r",
+      "line": 0,
+      "box": [
+       461,
+       531,
+       488,
+       577
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       488,
+       534,
+       511,
+       566
+      ]
+     },
+     {
+      "char": "i",
+      "status": "original",
+      "reason": "",
+      "glyph": "i_19",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       511,
+       534,
+       524,
+       567
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       524,
+       531,
+       547,
+       565
+      ]
+     },
+     {
+      "char": "t",
+      "status": "original",
+      "reason": "",
+      "glyph": "t_08",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       546,
+       532,
+       563,
+       566
+      ]
+     },
+     {
+      "char": "'",
+      "status": "fallback",
+      "reason": "not in the glyph bank",
+      "line": 0,
+      "box": [
+       561,
+       520,
+       586,
+       570
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       584,
+       537,
+       605,
+       566
+      ]
+     },
+     {
+      "char": "p",
+      "status": "original",
+      "reason": "",
+      "glyph": "p_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       613,
+       535,
+       637,
+       575
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       637,
+       534,
+       660,
+       566
+      ]
+     },
+     {
+      "char": "o",
+      "status": "original",
+      "reason": "",
+      "glyph": "o_08",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       660,
+       532,
+       684,
+       567
+      ]
+     },
+     {
+      "char": "m",
+      "status": "original",
+      "reason": "",
+      "glyph": "m_13",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       684,
+       534,
+       727,
+       569
+      ]
+     },
+     {
+      "char": "i",
+      "status": "original",
+      "reason": "",
+      "glyph": "i_08",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       727,
+       536,
+       741,
+       567
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       741,
+       537,
+       763,
+       567
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_12",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       764,
+       532,
+       781,
+       567
+      ]
+     },
+     {
+      "char": ".",
+      "status": "original",
+      "reason": "",
+      "glyph": "002e_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       783,
+       558,
+       793,
+       570
+      ]
+     },
+     {
+      "char": "L",
+      "status": "fallback",
+      "reason": "the scribe's form reads as another letter today",
+      "line": 0,
+      "box": [
+       797,
+       522,
+       844,
+       573
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       841,
+       535,
+       860,
+       566
+      ]
+     },
+     {
+      "char": "t",
+      "status": "original",
+      "reason": "word-final form",
+      "glyph": "t_002e_f_i_n_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       859,
+       534,
+       881,
+       567
+      ]
+     },
+     {
+      "char": "u",
+      "status": "original",
+      "reason": "",
+      "glyph": "u_18",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       888,
+       534,
+       918,
+       569
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       918,
+       537,
+       939,
+       566
+      ]
+     },
+     {
+      "char": "p",
+      "status": "original",
+      "reason": "",
+      "glyph": "p_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       947,
+       535,
+       971,
+       575
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       972,
+       533,
+       993,
+       568
+      ]
+     },
+     {
+      "char": "a",
+      "status": "original",
+      "reason": "",
+      "glyph": "a_07",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       991,
+       533,
+       1022,
+       570
+      ]
+     },
+     {
+      "char": "y",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0079_01",
+      "folio": "180r",
+      "line": 0,
+      "box": [
+       1021,
+       536,
+       1045,
+       579
+      ]
+     },
+     {
+      "char": ".",
+      "status": "original",
+      "reason": "",
+      "glyph": "002e_04",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1047,
+       551,
+       1056,
+       565
+      ]
+     }
+    ],
+    "clipped": []
+   }
+  },
+  {
+   "line": "O almighty God,",
+   "first": 599,
+   "last": 916,
+   "slot": {
+    "x0": 599.344,
+    "x1": 917.0,
+    "y0": 626.5,
+    "y1": 626.5
+   },
+   "gap": 7.026087153047797,
+   "error_px": 0.0,
+   "report": {
+    "lines": [
+     "O almighty God,"
+    ],
+    "overflow": "",
+    "characters": [
+     {
+      "char": "O",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_004f_01",
+      "folio": "172r",
+      "line": 0,
+      "box": [
+       599,
+       593,
+       638,
+       628
+      ]
+     },
+     {
+      "char": "a",
+      "status": "original",
+      "reason": "",
+      "glyph": "a_07",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       643,
+       592,
+       674,
+       629
+      ]
+     },
+     {
+      "char": "l",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_006c_03",
+      "folio": "197r",
+      "line": 0,
+      "box": [
+       674,
+       587,
+       686,
+       629
+      ]
+     },
+     {
+      "char": "m",
+      "status": "original",
+      "reason": "",
+      "glyph": "m_14",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       686,
+       593,
+       728,
+       628
+      ]
+     },
+     {
+      "char": "i",
+      "status": "original",
+      "reason": "",
+      "glyph": "i_05",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       729,
+       596,
+       741,
+       626
+      ]
+     },
+     {
+      "char": "g",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0067_02",
+      "folio": "172r",
+      "line": 0,
+      "box": [
+       741,
+       598,
+       760,
+       638
+      ]
+     },
+     {
+      "char": "h",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0068_01",
+      "folio": "180r",
+      "line": 0,
+      "box": [
+       759,
+       590,
+       786,
+       636
+      ]
+     },
+     {
+      "char": "t",
+      "status": "original",
+      "reason": "",
+      "glyph": "t_05",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       786,
+       594,
+       800,
+       626
+      ]
+     },
+     {
+      "char": "y",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0079_01",
+      "folio": "180r",
+      "line": 0,
+      "box": [
+       800,
+       596,
+       824,
+       638
+      ]
+     },
+     {
+      "char": "G",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0047_02",
+      "folio": "119r",
+      "line": 0,
+      "box": [
+       830,
+       592,
+       860,
+       627
+      ]
+     },
+     {
+      "char": "o",
+      "status": "original",
+      "reason": "",
+      "glyph": "o_06",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       861,
+       592,
+       884,
+       626
+      ]
+     },
+     {
+      "char": "d",
+      "status": "original",
+      "reason": "",
+      "glyph": "d_04",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       884,
+       588,
+       904,
+       627
+      ]
+     },
+     {
+      "char": ",",
+      "status": "fallback",
+      "reason": "not in the glyph bank",
+      "line": 0,
+      "box": [
+       903,
+       615,
+       920,
+       632
+      ]
+     }
+    ],
+    "clipped": []
+   }
+  },
+  {
+   "line": "through the prayers of",
+   "first": 598,
+   "last": 1054,
+   "slot": {
+    "x0": 599.344,
+    "x1": 1055,
+    "y0": 678.0,
+    "y1": 678.0
+   },
+   "gap": 7.552347140842016,
+   "error_px": 0.0,
+   "report": {
+    "lines": [
+     "through the prayers of"
+    ],
+    "overflow": "",
+    "characters": [
+     {
+      "char": "t",
+      "status": "original",
+      "reason": "",
+      "glyph": "t_08",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       598,
+       643,
+       614,
+       678
+      ]
+     },
+     {
+      "char": "h",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0068_01",
+      "folio": "180r",
+      "line": 0,
+      "box": [
+       614,
+       642,
+       641,
+       689
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       641,
+       645,
+       664,
+       678
+      ]
+     },
+     {
+      "char": "o",
+      "status": "original",
+      "reason": "",
+      "glyph": "o_07",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       664,
+       643,
+       685,
+       678
+      ]
+     },
+     {
+      "char": "u",
+      "status": "original",
+      "reason": "",
+      "glyph": "u_11",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       685,
+       644,
+       715,
+       680
+      ]
+     },
+     {
+      "char": "g",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0067_01",
+      "folio": "172r",
+      "line": 0,
+      "box": [
+       715,
+       645,
+       737,
+       689
+      ]
+     },
+     {
+      "char": "h",
+      "status": "original",
+      "reason": "",
+      "glyph": "h_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       737,
+       641,
+       765,
+       689
+      ]
+     },
+     {
+      "char": "t",
+      "status": "original",
+      "reason": "",
+      "glyph": "t_06",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       772,
+       644,
+       787,
+       680
+      ]
+     },
+     {
+      "char": "h",
+      "status": "original",
+      "reason": "",
+      "glyph": "h_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       787,
+       641,
+       815,
+       689
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_09",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       815,
+       644,
+       835,
+       681
+      ]
+     },
+     {
+      "char": "p",
+      "status": "original",
+      "reason": "",
+      "glyph": "p_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       842,
+       647,
+       866,
+       687
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       867,
+       644,
+       888,
+       680
+      ]
+     },
+     {
+      "char": "a",
+      "status": "original",
+      "reason": "",
+      "glyph": "a_002e_h_a_i_r_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       887,
+       644,
+       917,
+       681
+      ]
+     },
+     {
+      "char": "y",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0079_03",
+      "folio": "182v",
+      "line": 0,
+      "box": [
+       915,
+       646,
+       939,
+       684
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_05",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       940,
+       647,
+       957,
+       677
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       957,
+       648,
+       980,
+       681
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_06",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       980,
+       644,
+       1002,
+       679
+      ]
+     },
+     {
+      "char": "o",
+      "status": "original",
+      "reason": "",
+      "glyph": "o_09",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1010,
+       645,
+       1033,
+       679
+      ]
+     },
+     {
+      "char": "f",
+      "status": "original",
+      "reason": "",
+      "glyph": "f_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1033,
+       637,
+       1055,
+       677
+      ]
+     }
+    ],
+    "clipped": []
+   }
+  },
+  {
+   "line": "blessed Judoc, your confessor,",
+   "first": 431,
+   "last": 1049,
+   "slot": {
+    "x0": 431,
+    "x1": 1055,
+    "y0": 734.17,
+    "y1": 734.17
+   },
+   "gap": 12.0,
+   "error_px": -5.6312792968750705,
+   "report": {
+    "lines": [
+     "blessed Judoc, your confessor,"
+    ],
+    "overflow": "",
+    "characters": [
+     {
+      "char": "b",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0062_02",
+      "folio": "172r",
+      "line": 0,
+      "box": [
+       431,
+       699,
+       454,
+       737
+      ]
+     },
+     {
+      "char": "l",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_006c_01",
+      "folio": "180r",
+      "line": 0,
+      "box": [
+       453,
+       698,
+       470,
+       735
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_12",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       470,
+       699,
+       488,
+       734
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       488,
+       704,
+       510,
+       734
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_04",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       511,
+       702,
+       533,
+       735
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_09",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       534,
+       700,
+       554,
+       736
+      ]
+     },
+     {
+      "char": "d",
+      "status": "original",
+      "reason": "",
+      "glyph": "d_05",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       554,
+       694,
+       578,
+       735
+      ]
+     },
+     {
+      "char": "J",
+      "status": "fallback",
+      "reason": "not in the glyph bank",
+      "line": 0,
+      "box": [
+       585,
+       689,
+       628,
+       746
+      ]
+     },
+     {
+      "char": "u",
+      "status": "original",
+      "reason": "",
+      "glyph": "u_18",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       625,
+       701,
+       654,
+       736
+      ]
+     },
+     {
+      "char": "do",
+      "status": "ligature",
+      "reason": "fused form written by the scribe",
+      "glyph": "d_o_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       654,
+       699,
+       695,
+       734
+      ]
+     },
+     {
+      "char": "c",
+      "status": "original",
+      "reason": "",
+      "glyph": "c_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       695,
+       700,
+       712,
+       735
+      ]
+     },
+     {
+      "char": ",",
+      "status": "fallback",
+      "reason": "not in the glyph bank",
+      "line": 0,
+      "box": [
+       710,
+       723,
+       727,
+       740
+      ]
+     },
+     {
+      "char": "y",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0079_03",
+      "folio": "182v",
+      "line": 0,
+      "box": [
+       736,
+       702,
+       760,
+       739
+      ]
+     },
+     {
+      "char": "o",
+      "status": "original",
+      "reason": "",
+      "glyph": "o_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       760,
+       703,
+       785,
+       734
+      ]
+     },
+     {
+      "char": "u",
+      "status": "original",
+      "reason": "",
+      "glyph": "u_19",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       785,
+       702,
+       817,
+       735
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       817,
+       703,
+       840,
+       736
+      ]
+     },
+     {
+      "char": "co",
+      "status": "ligature",
+      "reason": "fused form written by the scribe",
+      "glyph": "c_o_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       850,
+       700,
+       886,
+       734
+      ]
+     },
+     {
+      "char": "n",
+      "status": "original",
+      "reason": "",
+      "glyph": "n_09",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       886,
+       701,
+       917,
+       735
+      ]
+     },
+     {
+      "char": "fe",
+      "status": "ligature",
+      "reason": "fused form written by the scribe",
+      "glyph": "f_e_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       917,
+       692,
+       950,
+       734
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_05",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       950,
+       700,
+       973,
+       735
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       974,
+       698,
+       997,
+       732
+      ]
+     },
+     {
+      "char": "o",
+      "status": "original",
+      "reason": "",
+      "glyph": "o_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       998,
+       703,
+       1020,
+       734
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1020,
+       701,
+       1043,
+       733
+      ]
+     },
+     {
+      "char": ",",
+      "status": "fallback",
+      "reason": "not in the glyph bank",
+      "line": 0,
+      "box": [
+       1036,
+       723,
+       1054,
+       740
+      ]
+     }
+    ],
+    "clipped": []
+   }
+  },
+  {
+   "line": "may the heavenly food we have",
+   "first": 434,
+   "last": 1054,
+   "slot": {
+    "x0": 434.0,
+    "x1": 1055,
+    "y0": 786.0,
+    "y1": 786.0
+   },
+   "gap": 8.043441694210742,
+   "error_px": 0.0,
+   "report": {
+    "lines": [
+     "may the heavenly food we have"
+    ],
+    "overflow": "",
+    "characters": [
+     {
+      "char": "m",
+      "status": "original",
+      "reason": "",
+      "glyph": "m_10",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       433,
+       752,
+       478,
+       788
+      ]
+     },
+     {
+      "char": "a",
+      "status": "original",
+      "reason": "",
+      "glyph": "a_04",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       478,
+       753,
+       506,
+       787
+      ]
+     },
+     {
+      "char": "y",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0079_01",
+      "folio": "180r",
+      "line": 0,
+      "box": [
+       505,
+       755,
+       529,
+       798
+      ]
+     },
+     {
+      "char": "t",
+      "status": "original",
+      "reason": "",
+      "glyph": "t_06",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       536,
+       751,
+       551,
+       787
+      ]
+     },
+     {
+      "char": "h",
+      "status": "original",
+      "reason": "",
+      "glyph": "h_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       551,
+       748,
+       579,
+       796
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_09",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       579,
+       751,
+       599,
+       788
+      ]
+     },
+     {
+      "char": "h",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0068_02",
+      "folio": "196r",
+      "line": 0,
+      "box": [
+       606,
+       749,
+       632,
+       793
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_07",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       633,
+       754,
+       651,
+       786
+      ]
+     },
+     {
+      "char": "a",
+      "status": "original",
+      "reason": "",
+      "glyph": "a_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       650,
+       755,
+       676,
+       788
+      ]
+     },
+     {
+      "char": "v",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0076_02",
+      "folio": "180r",
+      "line": 0,
+      "box": [
+       676,
+       751,
+       703,
+       787
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_09",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       703,
+       751,
+       723,
+       788
+      ]
+     },
+     {
+      "char": "n",
+      "status": "original",
+      "reason": "",
+      "glyph": "n_10",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       723,
+       751,
+       752,
+       788
+      ]
+     },
+     {
+      "char": "l",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_006c_02",
+      "folio": "172r",
+      "line": 0,
+      "box": [
+       752,
+       751,
+       764,
+       787
+      ]
+     },
+     {
+      "char": "y",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0079_03",
+      "folio": "182v",
+      "line": 0,
+      "box": [
+       764,
+       753,
+       788,
+       791
+      ]
+     },
+     {
+      "char": "f",
+      "status": "original",
+      "reason": "",
+      "glyph": "f_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       797,
+       744,
+       819,
+       784
+      ]
+     },
+     {
+      "char": "o",
+      "status": "original",
+      "reason": "",
+      "glyph": "o_06",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       812,
+       751,
+       835,
+       786
+      ]
+     },
+     {
+      "char": "o",
+      "status": "original",
+      "reason": "",
+      "glyph": "o_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       836,
+       755,
+       861,
+       786
+      ]
+     },
+     {
+      "char": "d",
+      "status": "original",
+      "reason": "",
+      "glyph": "d_04",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       861,
+       748,
+       881,
+       787
+      ]
+     },
+     {
+      "char": "w",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0077_01",
+      "folio": "197v",
+      "line": 0,
+      "box": [
+       889,
+       751,
+       927,
+       788
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_08",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       928,
+       750,
+       947,
+       786
+      ]
+     },
+     {
+      "char": "h",
+      "status": "original",
+      "reason": "",
+      "glyph": "h_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       954,
+       748,
+       982,
+       796
+      ]
+     },
+     {
+      "char": "a",
+      "status": "original",
+      "reason": "",
+      "glyph": "a_07",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       982,
+       751,
+       1013,
+       789
+      ]
+     },
+     {
+      "char": "v",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0076_01",
+      "folio": "180r",
+      "line": 0,
+      "box": [
+       1009,
+       753,
+       1038,
+       787
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1038,
+       757,
+       1055,
+       790
+      ]
+     }
+    ],
+    "clipped": []
+   }
+  },
+  {
+   "line": "received guard us from all harm.",
+   "first": 433,
+   "last": 1054,
+   "slot": {
+    "x0": 433.0,
+    "x1": 1055,
+    "y0": 838.89373,
+    "y1": 840.01955
+   },
+   "gap": 6.5320182015489765,
+   "error_px": 0.0,
+   "report": {
+    "lines": [
+     "received guard us from all harm."
+    ],
+    "overflow": "",
+    "characters": [
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       433,
+       804,
+       454,
+       840
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_05",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       454,
+       807,
+       471,
+       837
+      ]
+     },
+     {
+      "char": "ce",
+      "status": "ligature",
+      "reason": "fused form written by the scribe",
+      "glyph": "c_e_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       471,
+       804,
+       506,
+       840
+      ]
+     },
+     {
+      "char": "i",
+      "status": "original",
+      "reason": "",
+      "glyph": "i_04",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       505,
+       808,
+       517,
+       841
+      ]
+     },
+     {
+      "char": "v",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0076_02",
+      "folio": "180r",
+      "line": 0,
+      "box": [
+       516,
+       804,
+       542,
+       840
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_08",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       543,
+       803,
+       562,
+       839
+      ]
+     },
+     {
+      "char": "d",
+      "status": "original",
+      "reason": "",
+      "glyph": "d_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       562,
+       804,
+       582,
+       840
+      ]
+     },
+     {
+      "char": "g",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0067_02",
+      "folio": "172r",
+      "line": 0,
+      "box": [
+       588,
+       810,
+       607,
+       851
+      ]
+     },
+     {
+      "char": "u",
+      "status": "original",
+      "reason": "",
+      "glyph": "u_04",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       607,
+       810,
+       632,
+       840
+      ]
+     },
+     {
+      "char": "a",
+      "status": "original",
+      "reason": "",
+      "glyph": "a_06",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       632,
+       805,
+       661,
+       841
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       662,
+       805,
+       683,
+       840
+      ]
+     },
+     {
+      "char": "d",
+      "status": "original",
+      "reason": "",
+      "glyph": "d_04",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       682,
+       801,
+       702,
+       840
+      ]
+     },
+     {
+      "char": "u",
+      "status": "original",
+      "reason": "",
+      "glyph": "u_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       709,
+       809,
+       736,
+       840
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       735,
+       803,
+       758,
+       838
+      ]
+     },
+     {
+      "char": "f",
+      "status": "original",
+      "reason": "",
+      "glyph": "f_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       763,
+       797,
+       785,
+       838
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       778,
+       806,
+       801,
+       839
+      ]
+     },
+     {
+      "char": "o",
+      "status": "original",
+      "reason": "",
+      "glyph": "o_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       799,
+       809,
+       823,
+       840
+      ]
+     },
+     {
+      "char": "m",
+      "status": "original",
+      "reason": "",
+      "glyph": "m_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       824,
+       811,
+       863,
+       842
+      ]
+     },
+     {
+      "char": "a",
+      "status": "original",
+      "reason": "",
+      "glyph": "a_002e_h_a_i_r_05",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       869,
+       805,
+       897,
+       842
+      ]
+     },
+     {
+      "char": "l",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_006c_02",
+      "folio": "172r",
+      "line": 0,
+      "box": [
+       897,
+       805,
+       909,
+       841
+      ]
+     },
+     {
+      "char": "l",
+      "status": "original",
+      "reason": "",
+      "glyph": "l_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       909,
+       800,
+       923,
+       842
+      ]
+     },
+     {
+      "char": "h",
+      "status": "original",
+      "reason": "",
+      "glyph": "h_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       929,
+       802,
+       957,
+       850
+      ]
+     },
+     {
+      "char": "a",
+      "status": "original",
+      "reason": "",
+      "glyph": "a_05",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       957,
+       810,
+       980,
+       841
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       979,
+       806,
+       1002,
+       839
+      ]
+     },
+     {
+      "char": "m",
+      "status": "original",
+      "reason": "",
+      "glyph": "m_15",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1002,
+       805,
+       1045,
+       841
+      ]
+     },
+     {
+      "char": ".",
+      "status": "original",
+      "reason": "",
+      "glyph": "002e_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1046,
+       826,
+       1056,
+       834
+      ]
+     }
+    ],
+    "clipped": []
+   }
+  },
+  {
+   "line": "Through Christ our Lord. Amen.",
+   "first": 432,
+   "last": 1054,
+   "slot": {
+    "x0": 432.0,
+    "x1": 1055,
+    "y0": 895.0,
+    "y1": 895.0
+   },
+   "gap": 5.654319109564284,
+   "error_px": 0.0,
+   "report": {
+    "lines": [
+     "Through Christ our Lord. Amen."
+    ],
+    "overflow": "",
+    "characters": [
+     {
+      "char": "T",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0054_01",
+      "folio": "180r",
+      "line": 0,
+      "box": [
+       432,
+       857,
+       464,
+       896
+      ]
+     },
+     {
+      "char": "h",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0068_01",
+      "folio": "180r",
+      "line": 0,
+      "box": [
+       463,
+       859,
+       490,
+       905
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       490,
+       860,
+       511,
+       896
+      ]
+     },
+     {
+      "char": "o",
+      "status": "original",
+      "reason": "",
+      "glyph": "o_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       510,
+       862,
+       529,
+       893
+      ]
+     },
+     {
+      "char": "u",
+      "status": "original",
+      "reason": "",
+      "glyph": "u_04",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       530,
+       865,
+       555,
+       896
+      ]
+     },
+     {
+      "char": "g",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0067_02",
+      "folio": "172r",
+      "line": 0,
+      "box": [
+       555,
+       866,
+       574,
+       907
+      ]
+     },
+     {
+      "char": "h",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0068_02",
+      "folio": "196r",
+      "line": 0,
+      "box": [
+       573,
+       858,
+       599,
+       902
+      ]
+     },
+     {
+      "char": "C",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0043_01",
+      "folio": "169r",
+      "line": 0,
+      "box": [
+       604,
+       860,
+       634,
+       896
+      ]
+     },
+     {
+      "char": "h",
+      "status": "original",
+      "reason": "",
+      "glyph": "ext_0068_02",
+      "folio": "196r",
+      "line": 0,
+      "box": [
+       634,
+       858,
+       660,
+       902
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       660,
+       860,
+       681,
+       896
+      ]
+     },
+     {
+      "char": "i",
+      "status": "original",
+      "reason": "",
+      "glyph": "i_04",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       681,
+       864,
+       692,
+       897
+      ]
+     },
+     {
+      "char": "s",
+      "status": "original",
+      "reason": "",
+      "glyph": "s_04",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       693,
+       862,
+       715,
+       896
+      ]
+     },
+     {
+      "char": "t",
+      "status": "original",
+      "reason": "word-final form",
+      "glyph": "t_002e_f_i_n_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       716,
+       860,
+       735,
+       896
+      ]
+     },
+     {
+      "char": "o",
+      "status": "original",
+      "reason": "",
+      "glyph": "o_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       739,
+       862,
+       758,
+       893
+      ]
+     },
+     {
+      "char": "u",
+      "status": "original",
+      "reason": "",
+      "glyph": "u_04",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       759,
+       865,
+       784,
+       896
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       784,
+       860,
+       805,
+       896
+      ]
+     },
+     {
+      "char": "L",
+      "status": "fallback",
+      "reason": "the scribe's form reads as another letter today",
+      "line": 0,
+      "box": [
+       806,
+       850,
+       853,
+       901
+      ]
+     },
+     {
+      "char": "o",
+      "status": "original",
+      "reason": "",
+      "glyph": "o_04",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       850,
+       864,
+       871,
+       895
+      ]
+     },
+     {
+      "char": "r",
+      "status": "original",
+      "reason": "",
+      "glyph": "r_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       871,
+       861,
+       894,
+       894
+      ]
+     },
+     {
+      "char": "d",
+      "status": "original",
+      "reason": "",
+      "glyph": "d_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       894,
+       859,
+       913,
+       895
+      ]
+     },
+     {
+      "char": ".",
+      "status": "original",
+      "reason": "",
+      "glyph": "002e_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       914,
+       881,
+       923,
+       889
+      ]
+     },
+     {
+      "char": "A",
+      "status": "original",
+      "reason": "",
+      "glyph": "A_up_01",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       926,
+       854,
+       961,
+       895
+      ]
+     },
+     {
+      "char": "m",
+      "status": "original",
+      "reason": "",
+      "glyph": "m_02",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       961,
+       866,
+       999,
+       897
+      ]
+     },
+     {
+      "char": "e",
+      "status": "original",
+      "reason": "",
+      "glyph": "e_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1000,
+       866,
+       1017,
+       899
+      ]
+     },
+     {
+      "char": "n",
+      "status": "original",
+      "reason": "",
+      "glyph": "n_11",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1016,
+       861,
+       1043,
+       896
+      ]
+     },
+     {
+      "char": ".",
+      "status": "original",
+      "reason": "",
+      "glyph": "002e_03",
+      "folio": "160v",
+      "line": 0,
+      "box": [
+       1045,
+       885,
+       1055,
+       898
+      ]
+     }
+    ],
+    "clipped": []
+   }
+  }
+ ]
+}

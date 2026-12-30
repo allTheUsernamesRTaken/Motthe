@@ -1,0 +1,5 @@
+# Motthe
+
+```sh
+./handwriting/run
+```

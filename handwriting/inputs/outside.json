@@ -39,7 +39,7 @@
   {
    "name": "W173_000131",
    "manuscript": "Walters W.173",
-   "role": "test 1 (opened 2026-12-26 at commit 5dced4c; used for development afterwards)",
+   "role": "test 1 (opened 2026-12-26 at commit 5275937; used for development afterwards)",
    "path": "data/outside/W173_000131_sap.jpg",
    "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W173/data/W.173/sap/W173_000131_sap.jpg",
    "rights": "CC0 (Digital Walters archive statement)",
@@ -50,7 +50,7 @@
   {
    "name": "W166_000151",
    "manuscript": "Walters W.166",
-   "role": "test 1 (opened 2026-12-26 at commit 5dced4c; used for development afterwards)",
+   "role": "test 1 (opened 2026-12-26 at commit 5275937; used for development afterwards)",
    "path": "data/outside/W166_000151_sap.jpg",
    "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W166/data/W.166/sap/W166_000151_sap.jpg",
    "rights": "CC0 (Digital Walters archive statement)",
@@ -61,7 +61,7 @@
   {
    "name": "W188_000201",
    "manuscript": "Walters W.188",
-   "role": "test 1 (opened 2026-12-26 at commit 5dced4c; used for development afterwards)",
+   "role": "test 1 (opened 2026-12-26 at commit 5275937; used for development afterwards)",
    "path": "data/outside/W188_000201_sap.jpg",
    "url": "https://download.thedigitalwalters.org/Data/WaltersManuscripts/W188/data/W.188/sap/W188_000201_sap.jpg",
    "rights": "CC0 (Digital Walters archive statement)",

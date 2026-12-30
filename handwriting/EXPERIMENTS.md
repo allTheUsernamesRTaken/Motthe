@@ -199,7 +199,7 @@ The transcription and English in the example are an AI agent's, not the machine 
 
 Image numbers were picked blind and roles recorded in `inputs/outside.json` before opening.
 
-**Test 1** (detection as of 5dced4c): W.173/131, W.166/151, W.188/201. All three gave readable drafts, but:
+**Test 1** (detection as of 5275937): W.173/131, W.166/151, W.188/201. All three gave readable drafts, but:
 - part of the vine border on W.173 was erased, because the region reached into it and its whole width was cleared
 - gold parts of initials were not recognised as paint and were damaged
 - one slanted duplicate line made two English lines overprint
@@ -207,7 +207,7 @@ Image numbers were picked blind and roles recorded in `inputs/outside.json` befo
 
 Fixes: erase only along written lines; find painted shapes by thickness, not colour alone; straighten or drop bad lines.
 
-**Test 2** (3bc09e9): W.172/120, W.197/90, W.168/80, W.173/151. No artwork was damaged. Three faults:
+**Test 2** (af2b8a9): W.172/120, W.197/90, W.168/80, W.173/151. No artwork was damaged. Three faults:
 - a catchword at the foot of W.197 was taken for text, so the last English line ran off the page
 - hairlines of capitals were left as specks at line starts
 - names came back without capitals from the translation

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1">
+<title>W.211 · 160v | Motthe proofs</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 3vw 40px;background:#f9f7f0;color:#302e24;font:16px/1.45 system-ui,sans-serif;max-width:1800px}
+h1,h2,p,figure{margin:0}h1,h2{font:normal 34px/1.14 Georgia,serif}h2{font-size:24px}small,button,select{font:500 14px/1.4 system-ui,sans-serif}
+small{color:#685d46}header,nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+nav{justify-content:flex-start;gap:6px}button,select{color:inherit;padding:7px 11px;border:1px solid #cfc6b5;background:transparent;border-radius:6px;cursor:pointer}button[aria-pressed=true]{background:#304e46;color:#fff;border-color:#304e46}button:hover{border-color:#304e46}
+main{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px auto 14px}figcaption{padding:0 0 10px;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px}
+.view{position:relative;aspect-ratio:780/705;overflow:hidden;background:#d0c59c}
+img{position:absolute;width:164.487179%;left:-42.30769%;top:-39.71631%}
+.full .view{aspect-ratio:1283/1800}.full img{width:100%;top:0;left:0}
+.guide .view:after{content:"";position:absolute;inset:4.4% 7.05% 11.7% 12.82%;border:1px dashed #8d2b19bb}
+.full.guide .view:after{inset:17.28% 17.77% 65.8% 33.52%;height:32.9%}
+footer{color:#5c5341;border-top:1px solid #ccc3ae;padding-top:14px;font-size:14px}a{color:#304e46}details{margin-top:22px}summary{cursor:pointer}article{max-width:770px;margin-top:14px}article p{margin:0 0 12px}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+</style>
+<header><h1>W.211 <span style="color:#917f5d">/</span> folio 160v</h1>
+<nav aria-label="Left proof"><button aria-pressed="true" data-n="0">Current</button><button data-n="1">Latin</button><button data-n="2">Wording only</button>
+<button data-n="3">Latin opening</button><button id="grid" aria-pressed="false">Margins</button><button id="page" aria-pressed="false">Full page</button></nav></header>
+<main>
+<figure><figcaption><h2 id="label">Current English</h2><small id="stat">12 lines · 27.9 px letter body</small></figcaption>
+<div class="view"><img id="left" src="current.png" alt="Reference page"></div></figure>
+<figure><figcaption><h2>Recomposed English</h2><small>11 lines · 32.6 px letter body</small></figcaption>
+<div class="view"><img src="trial.png" alt="English layout study with eleven lines"></div></figure>
+</main>
+<footer><span>Modern layout study · Revised English and hand-picked breaks · Translation unverified · Right panel treats Q as ornament</span><a href="trial.png">Open full resolution ↗</a></footer>
+<details><summary>Read the trial wording and method</summary>
+<article>
+<p>…that your blessed glory may lift us from the weight of sin and you may lead us to eternal rewards.</p>
+<p>Blessed Judoc, pray we merit Christ’s promise. Let us pray.</p>
+<p>O almighty God, through the prayers of blessed Judoc, your confessor, may the heavenly food we have received guard us from all harm. Through Christ our Lord. Amen.</p>
+<p>“Pray we merit” compresses “Pray for us … that we merit.” The English O is separate from the Latin Q. The original red rubric remains. This experiment tests typography and needs editorial review.</p>
+<p>The Latin opening option keeps the first line beside the Q as a cue. Under it the English reads “O almighty God, by the prayers of your blessed confessor Judoc, may the heavenly food we have received guard us from all harm. Through Christ our Lord. Amen.”</p>
+<p>The current and wording-only panels use Motthe’s automatic fit. The trial uses the same glyph bank with one size, manually chosen breaks, annotated baselines, two small vertical corrections, and width-based selection among 32 seeded drawings per word. The body sizes shown are nominal. Margin guides show the trial target, with exceptions for decoration.</p>
+</article></details>
+<script>
+const items=[["current.png","Current English","12 lines · 27.9 px letter body"],["../../handwriting/projects/w211-160v/pages/160v.jpg","Latin manuscript","11 lines · Walters Art Museum"],["wording.png","Revised wording in current app","11 lines · 30.8 px letter body"],["incipit.png","Latin opening + English","1 Latin line · 10 English lines"]];
+const el=id=>document.getElementById(id);
+document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{
+ const [url,title,meta]=items[+b.dataset.n];
+ el("left").src=url;el("label").textContent=title;el("stat").textContent=meta;
+ document.querySelectorAll("[data-n]").forEach(other=>other.setAttribute("aria-pressed",other===b));
+});
+for(const [id,cls] of [["grid","guide"],["page","full"]]) el(id).onclick=()=>el(id).setAttribute("aria-pressed",document.body.classList.toggle(cls));
+</script></html>
