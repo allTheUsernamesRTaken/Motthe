@@ -1,12 +1,11 @@
 # Motthe
 
-Opens a scan of a manuscript page, takes the old writing out, and sets modern English in its place in a scribe's own
-letters. Artwork, parchment and everything outside the regions you choose stay pixel for pixel as they were.
+this can take a scan of a manuscript page, can replace the text with modern english - while using the scribes own writing to write out the new text.
+Only the letters change (rearranged, NOT generated in any way), while everything outside of the text regions stays as it is (you can custom choose/review too)
 
 ![Left: a page of Latin prayers in brown medieval handwriting beside a painted initial Q. Right: the same page with the Latin replaced by English in the same handwriting; the artwork is unchanged.](images/w211-160v-before-after.jpg)
 
-*Left: the scan, Walters Art Museum, Ms. W.211, fol. 160v. Right: the page made with Motthe. The English is a modern composite, and its
-translation has not been checked by an expert.*
+*Left: the scan, Walters Art Museum, Ms. W.211, fol. 160v. Right: the page made with Motthe. The English is a modern composite.*
 
 ## Run it
 
@@ -45,4 +44,3 @@ punctuation are the scribe's own strokes. Only digits come from a font, Missaali
 
 [PROGRESS.md](PROGRESS.md) says what works and what does not. [EXPERIMENTS.md](EXPERIMENTS.md) has the measurements.
 
-An exported page is a modern composite. Do not present it as the scribe's writing.
